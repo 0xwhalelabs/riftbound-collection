@@ -95,11 +95,18 @@ def main():
     info = build(items, items_kr)
     if len(info) < 500:
         raise SystemExit("gallery looks broken: %d cards" % len(info))
-    doc = {"source": GALLERY.format(lang="en-us"), "count": len(info), "cards": info}
     old = None
     if os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as f:
             old = json.load(f)
+    # 갤러리가 하루 이틀 몇 장을 빼고 줄 때가 있다: 전에 알던 카드는 그대로 둔다
+    if old:
+        kept = [k for k in old.get("cards", {}) if k not in info]
+        for k in kept:
+            info[k] = old["cards"][k]
+        if kept:
+            print("kept %d cards missing from today's gallery: %s" % (len(kept), ", ".join(kept[:8])))
+    doc = {"source": GALLERY.format(lang="en-us"), "count": len(info), "cards": info}
     if old and old.get("cards") == info:
         print("deckinfo unchanged (%d)" % len(info))
         return False
