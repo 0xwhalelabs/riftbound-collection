@@ -24,6 +24,8 @@ const MIME = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
+const battle = require('./battle-server');
+
 http.createServer((req, res) => {
   let urlPath;
   try { urlPath = decodeURIComponent(req.url.split('?')[0]); }
@@ -33,6 +35,7 @@ http.createServer((req, res) => {
   if (urlPath === '/t1korean/admin' || urlPath === '/t1korean/admin/') urlPath = '/t1korean/admin.html';
   if (urlPath === '/collection' || urlPath === '/collection/') urlPath = '/collection.html';
   if (urlPath === '/deck' || urlPath === '/deck/') urlPath = '/deck.html';
+  if (urlPath === '/battle' || urlPath === '/battle/') urlPath = '/battle.html';
   if (urlPath === '/fortune' || urlPath === '/fortune/') urlPath = '/fortune.html';
   if (urlPath === '/admin' || urlPath === '/admin/') urlPath = '/admin.html';
 
@@ -89,6 +92,12 @@ http.createServer((req, res) => {
     return;
   }
 
+  // 대결 서버 (사람끼리 1v1)
+  if (urlPath.startsWith('/api/battle/')) {
+    battle.handle(req, res, urlPath).catch(() => { if (!res.headersSent) { res.writeHead(500); res.end(); } });
+    return;
+  }
+
   // Firebase 인증 핸들러 프록시
   if (urlPath.startsWith('/__/')) {
     const opts = {
@@ -108,7 +117,7 @@ http.createServer((req, res) => {
 
   // 정적 파일 서빙
   let filePath = path.normalize(path.join(ROOT, urlPath === '/' ? 'index.html' : urlPath));
-  if (!filePath.startsWith(ROOT + path.sep) || urlPath.split('/').some(part => part.startsWith('.')) || urlPath.startsWith('/firebase/') || urlPath === '/server.js' || urlPath === '/package.json' || urlPath === '/package-lock.json') { res.writeHead(403); res.end(); return; }
+  if (!filePath.startsWith(ROOT + path.sep) || urlPath.split('/').some(part => part.startsWith('.')) || urlPath.startsWith('/firebase/') || urlPath === '/server.js' || urlPath === '/battle-server.js' || urlPath === '/package.json' || urlPath === '/package-lock.json') { res.writeHead(403); res.end(); return; }
   fs.stat(filePath, (err, st) => {
     if (err || !st.isFile()) { res.writeHead(404); res.end('Not Found'); return; }
     const ext = path.extname(filePath).toLowerCase();

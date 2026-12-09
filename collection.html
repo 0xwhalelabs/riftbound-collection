@@ -524,6 +524,7 @@ footer .sns a:hover { color: var(--text); border-color: var(--line-strong); tran
   <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></symbol>
+  <symbol id="i-swords" viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
@@ -552,6 +553,7 @@ footer .sns a:hover { color: var(--text); border-color: var(--line-strong); tran
     <nav class="tb-nav" id="siteNav" aria-label="사이트 메뉴">
       <a href="/collection" aria-current="page" id="navCollection">카드 도감</a>
       <a href="/deck" id="navDeck">덱 빌더</a>
+      <a href="/battle" id="navBattle">대결</a>
       <a href="/fortune" id="navFortune">오늘의 카드 운세</a>
       <a href="/t1korean" id="navT1">T1 한국판 시리얼</a>
     </nav>
@@ -572,6 +574,7 @@ footer .sns a:hover { color: var(--text); border-color: var(--line-strong); tran
 <div class="pop" id="toolsMenu" role="menu" style="width:290px">
   <div class="pop-sec">
     <a class="pop-item" href="/deck" id="deckLink"><svg class="ico"><use href="#i-file"/></svg><span id="deckLinkLbl">덱 빌더 · 드로우 연습</span></a>
+    <a class="pop-item" href="/battle" id="battleLink"><svg class="ico"><use href="#i-swords"/></svg><span id="battleLinkLbl">온라인 대결</span></a>
   </div>
   <div class="pop-sec">
     <div class="pop-title" id="exportLangLabel">내보내기 · 카드 이름 언어</div>
@@ -823,7 +826,7 @@ const STR = {
   ko: {
     brand: '민물고래<em>도감</em>', title: '민물고래의 RIFTBOUND 도감', login: '로그인', logout: '로그아웃',
     heroTitle: '<b>RIFTBOUND</b> 카드 도감', heroSub: 'League of Legends TCG Collection Tracker · 영문판 · 한국어판 · 중문판',
-    navCollection: '카드 도감', navDeck: '덱 빌더', deckLink: '덱 빌더 · 드로우 연습', navFortune: '오늘의 카드 운세', navT1: 'T1 한국판 시리얼',
+    navCollection: '카드 도감', navDeck: '덱 빌더', navBattle: '대결', battleLink: '온라인 대결 · 사람과 1:1', deckLink: '덱 빌더 · 드로우 연습', navFortune: '오늘의 카드 운세', navT1: 'T1 한국판 시리얼',
     enPrint: '영문판', krPrint: '한국어판', cnPrint: '중문판', all: '전체', owned: '보유중', unowned: '미보유',
     domain: '도메인', rarity: '등급', clearSel: '선택 해제',
     sortNum: '넘버순', sortDomain: '도메인 색상별', sortRarity: '등급별', sortName: '이름순',
@@ -859,7 +862,7 @@ const STR = {
   en: {
     brand: 'RBWHALE<em>Collection</em>', title: "RBWHALE's RIFTBOUND Collection", login: 'Log in', logout: 'Log out',
     heroTitle: '<b>RIFTBOUND</b> Card Collection', heroSub: 'League of Legends TCG collection tracker · English, Korean and Chinese prints',
-    navCollection: 'Collection', navDeck: 'Deck Builder', deckLink: 'Deck builder · draw practice', navFortune: 'Daily card fortune', navT1: 'T1 Korean serials',
+    navCollection: 'Collection', navDeck: 'Deck Builder', navBattle: 'Battle', battleLink: 'Online battle · play people 1v1', deckLink: 'Deck builder · draw practice', navFortune: 'Daily card fortune', navT1: 'T1 Korean serials',
     enPrint: 'EN Print', krPrint: 'KR Print', cnPrint: 'CN Print', all: 'All', owned: 'Owned', unowned: 'Not owned',
     domain: 'Domain', rarity: 'Rarity', clearSel: 'Clear',
     sortNum: 'By number', sortDomain: 'By domain color', sortRarity: 'By rarity', sortName: 'By name',
@@ -895,7 +898,7 @@ const STR = {
   zh: {
     brand: 'RBWHALE<em>图鉴</em>', title: 'RBWHALE RIFTBOUND 卡牌图鉴', login: '登录', logout: '退出登录',
     heroTitle: '<b>RIFTBOUND</b> 卡牌图鉴', heroSub: '英雄联盟卡牌 收藏追踪 · 英文版 · 韩文版 · 中文版',
-    navCollection: '卡牌图鉴', navDeck: '卡组构筑', deckLink: '卡组构筑 · 抽牌练习', navFortune: '今日卡牌运势', navT1: 'T1 韩文版序列号',
+    navCollection: '卡牌图鉴', navDeck: '卡组构筑', navBattle: '对战', battleLink: '在线对战 · 真人 1v1', deckLink: '卡组构筑 · 抽牌练习', navFortune: '今日卡牌运势', navT1: 'T1 韩文版序列号',
     enPrint: '英文版', krPrint: '韩文版', cnPrint: '中文版', all: '全部', owned: '已拥有', unowned: '未拥有',
     domain: '领域', rarity: '稀有度', clearSel: '清除',
     sortNum: '按编号', sortDomain: '按领域颜色', sortRarity: '按稀有度', sortName: '按名称',
@@ -2342,7 +2345,7 @@ function applyUILang() {
   document.getElementById('heroTitle').innerHTML = t('heroTitle');
   document.getElementById('brandName').innerHTML = t('brand');
   setTxt('heroSub', 'heroSub');
-  setTxt('navCollection', 'navCollection'); setTxt('navDeck', 'navDeck'); setTxt('deckLinkLbl', 'deckLink'); setTxt('navFortune', 'navFortune'); setTxt('navT1', 'navT1');
+  setTxt('navCollection', 'navCollection'); setTxt('navDeck', 'navDeck'); setTxt('deckLinkLbl', 'deckLink'); setTxt('navBattle', 'navBattle'); setTxt('battleLinkLbl', 'battleLink'); setTxt('navFortune', 'navFortune'); setTxt('navT1', 'navT1');
   setTxt('toolsLbl', 'tools');
   setTxt('exportCsvLbl', 'exportCsv'); setTxt('exportTxtLbl', 'exportTxt');
   setTxt('exportLangLabel', 'exportLangLabel'); setTxt('exportNote', 'exportNote');

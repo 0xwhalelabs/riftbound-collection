@@ -343,6 +343,7 @@ footer.foot { border-top: 1px solid var(--line); padding: 22px 0 40px; color: va
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-swords" viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/></symbol>
   <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
 </svg>
 
@@ -352,6 +353,7 @@ footer.foot { border-top: 1px solid var(--line); padding: 22px 0 40px; color: va
     <nav class="tb-nav" aria-label="사이트 메뉴">
       <a href="/collection" id="navCollection">카드 도감</a>
       <a href="/deck" aria-current="page" id="navDeck">덱 빌더</a>
+      <a href="/battle" id="navBattle">대결</a>
       <a href="/fortune" id="navFortune">오늘의 카드 운세</a>
       <a href="/t1korean" id="navT1">T1 한국판 시리얼</a>
     </nav>
@@ -374,6 +376,7 @@ footer.foot { border-top: 1px solid var(--line); padding: 22px 0 40px; color: va
       <button class="icon-btn" id="shareBtn"><svg class="ico"><use href="#i-link"/></svg><span class="lbl" id="shareLbl">링크 복사</span></button>
       <button class="icon-btn" id="textBtn"><svg class="ico"><use href="#i-doc"/></svg><span class="lbl" id="textLbl">텍스트</span></button>
       <button class="icon-btn" id="importBtn"><svg class="ico"><use href="#i-up"/></svg><span class="lbl" id="importLbl">가져오기</span></button>
+      <button class="icon-btn" id="battleBtn"><svg class="ico"><use href="#i-swords"/></svg><span class="lbl" id="battleLbl">이 덱으로 대결</span></button>
       <button class="btn-gold" id="practiceBtn"><svg class="ico"><use href="#i-cards"/></svg><span id="practiceLbl">드로우 연습</span></button>
     </div>
   </section>
@@ -428,7 +431,7 @@ document.documentElement.lang = UI === 'zh' ? 'zh-CN' : UI;
 // ================= 문구 =================
 const STR = {
   ko: {
-    brand: '덱 빌더', navCollection: '카드 도감', navDeck: '덱 빌더', navFortune: '오늘의 카드 운세', navT1: 'T1 한국판 시리얼',
+    brand: '덱 빌더', navCollection: '카드 도감', navDeck: '덱 빌더', navBattle: '대결', battle: '이 덱으로 대결', navFortune: '오늘의 카드 운세', navT1: 'T1 한국판 시리얼',
     envKr: '한국 환경', envGlobal: '글로벌 환경', myDecks: '내 덱', newDeck: '새 덱', share: '링크 복사', text: '텍스트', import: '가져오기', practice: '드로우 연습',
     tabLegend: '전설', tabChamp: '챔피언', tabMain: '본 덱 카드', tabBf: '전장', search: '카드 이름 검색',
     all: '전체', unit: '유닛', spell: '주문', gear: '장비', signature: '시그니처', champion: '챔피언',
@@ -467,7 +470,7 @@ const STR = {
     foot: '민물고래 덱 빌더는 Riot Games의 “Legal Jibber Jabber” 정책에 따라 만든 비공식 팬 프로젝트입니다. 카드 이름과 이미지는 Riot Games 저작물입니다. 금지 목록과 규칙은 공식 사이트에서 매일 확인합니다.'
   },
   en: {
-    brand: 'Deck Builder', navCollection: 'Collection', navDeck: 'Deck Builder', navFortune: 'Daily card fortune', navT1: 'T1 Korean serials',
+    brand: 'Deck Builder', navCollection: 'Collection', navDeck: 'Deck Builder', navBattle: 'Battle', battle: 'Battle with this deck', navFortune: 'Daily card fortune', navT1: 'T1 Korean serials',
     envKr: 'Korea', envGlobal: 'Global', myDecks: 'My decks', newDeck: 'New deck', share: 'Copy link', text: 'Text', import: 'Import', practice: 'Draw practice',
     tabLegend: 'Legend', tabChamp: 'Champion', tabMain: 'Main deck', tabBf: 'Battlefields', search: 'Search cards',
     all: 'All', unit: 'Unit', spell: 'Spell', gear: 'Gear', signature: 'Signature', champion: 'Champion',
@@ -506,7 +509,7 @@ const STR = {
     foot: 'RBWHALE Deck Builder is an unofficial fan project under Riot Games\' “Legal Jibber Jabber” policy. Card names and images belong to Riot Games. Ban lists and rules are checked on the official site every day.'
   },
   zh: {
-    brand: '卡组构筑', navCollection: '卡牌图鉴', navDeck: '卡组构筑', navFortune: '今日卡牌运势', navT1: 'T1 韩文版序列号',
+    brand: '卡组构筑', navCollection: '卡牌图鉴', navDeck: '卡组构筑', navBattle: '对战', battle: '用此卡组对战', navFortune: '今日卡牌运势', navT1: 'T1 韩文版序列号',
     envKr: '韩国环境', envGlobal: '国际环境', myDecks: '我的卡组', newDeck: '新卡组', share: '复制链接', text: '文本', import: '导入', practice: '抽牌练习',
     tabLegend: '传奇', tabChamp: '英雄', tabMain: '主卡组', tabBf: '战场', search: '搜索卡牌',
     all: '全部', unit: '单位', spell: '法术', gear: '装备', signature: '专属', champion: '英雄',
@@ -835,7 +838,7 @@ function renderAll() {
 }
 function renderStatic() {
   $('brandName').innerHTML = (UI === 'en' ? 'RBWHALE' : UI === 'zh' ? '民物鲸' : '민물고래') + '<em>' + esc(t('brand')) + '</em>';
-  for (const [id, k] of [['navCollection', 'navCollection'], ['navDeck', 'navDeck'], ['navFortune', 'navFortune'], ['navT1', 'navT1'], ['myDecksLbl', 'myDecks'], ['newLbl', 'newDeck'], ['shareLbl', 'share'], ['textLbl', 'text'], ['importLbl', 'import'], ['practiceLbl', 'practice'], ['envKr', 'envKr'], ['envGlobal', 'envGlobal'], ['tabLegend', 'tabLegend'], ['tabChamp', 'tabChamp'], ['tabMain', 'tabMain'], ['tabBf', 'tabBf'], ['mTabCards', 'mCards']]) $(id).textContent = t(k);
+  for (const [id, k] of [['navCollection', 'navCollection'], ['navDeck', 'navDeck'], ['navBattle', 'navBattle'], ['battleLbl', 'battle'], ['navFortune', 'navFortune'], ['navT1', 'navT1'], ['myDecksLbl', 'myDecks'], ['newLbl', 'newDeck'], ['shareLbl', 'share'], ['textLbl', 'text'], ['importLbl', 'import'], ['practiceLbl', 'practice'], ['envKr', 'envKr'], ['envGlobal', 'envGlobal'], ['tabLegend', 'tabLegend'], ['tabChamp', 'tabChamp'], ['tabMain', 'tabMain'], ['tabBf', 'tabBf'], ['mTabCards', 'mCards']]) $(id).textContent = t(k);
   $('poolSearch').placeholder = t('search');
   $('footTxt').textContent = t('foot');
   $('langSel').value = UI === 'ko' ? 'kr' : UI === 'zh' ? 'cn' : 'en';
@@ -1172,6 +1175,7 @@ function bindEvents() {
   $('textBtn').onclick = openText;
   $('importBtn').onclick = openImport;
   $('practiceBtn').onclick = openPractice;
+  $('battleBtn').onclick = () => { persist(true); saveCurPointer(); try { localStorage.setItem('rb_battle_deck', cur.id); localStorage.setItem('rb_battle_env', cur.env === 'kr' ? 'kr' : 'global'); } catch (e) {} location.href = '/battle'; };
   $('langSel').onchange = ev => { localStorage.setItem('rb_print', ev.target.value); location.reload(); };
   $('mtabs').onclick = ev => { const b = ev.target.closest('button[data-m]'); if (b) showPane(b.dataset.m); };
   document.addEventListener('click', ev => { if (!ev.target.closest('#decksPop') && !ev.target.closest('#myDecksBtn')) closeDecksPop(); });
