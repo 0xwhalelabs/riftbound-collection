@@ -417,7 +417,7 @@ footer .sns a:hover { color: var(--text); border-color: var(--line-strong); tran
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="민물고래 홈"><img src="/profile.png" alt="" width="32" height="32"><span class="brand-name">민물고래<em>도감</em></span></a>
+    <a class="brand" href="/" aria-label="민물고래 홈"><img src="/profile.png" alt="" width="32" height="32"><span class="brand-name" id="brandName">민물고래<em>도감</em></span></a>
     <nav class="tb-nav" id="siteNav" aria-label="사이트 메뉴">
       <a href="/collection" aria-current="page" id="navCollection">카드 도감</a>
       <a href="/fortune" id="navFortune">오늘의 카드 운세</a>
@@ -469,7 +469,6 @@ footer .sns a:hover { color: var(--text); border-color: var(--line-strong); tran
     </div>
   </div>
   <div class="pop-sec">
-    <button class="pop-item" id="uiLangBtn"><svg class="ico"><use href="#i-globe"/></svg><span id="uiLangLbl">English</span></button>
     <div class="pop-sns">
       <a href="https://www.youtube.com/@riftbound-whale" target="_blank" rel="noopener"><svg class="ico sm" style="color:#ff4e45"><use href="#i-yt"/></svg>YouTube</a>
       <a href="https://www.instagram.com/riftbound_whale/" target="_blank" rel="noopener"><svg class="ico sm" style="color:#e1306c"><use href="#i-ig"/></svg>Instagram</a>
@@ -614,8 +613,10 @@ footer .sns a:hover { color: var(--text); border-color: var(--line-strong); tran
   </div>
 </div>
 <script>
-// ===== UI 언어 (한국어/영어) =====
-let UI = localStorage.getItem('rb_ui_lang') || 'ko';
+// ===== 화면 언어 = 판본 (영문판 → 영어, 한국어판 → 한국어, 중문판 → 중국어) =====
+const PRINT_UI = { en: 'en', kr: 'ko', cn: 'zh' };
+let UI = PRINT_UI[localStorage.getItem('rb_print')] || 'en';
+function L3(ko, en, zh) { return UI === 'en' ? en : UI === 'zh' ? (zh || en) : ko; }
 
 // ===== 통화 설정 + 실시간 환율 =====
 let CUR = localStorage.getItem('rb_currency') || 'USD';
@@ -642,7 +643,7 @@ function money(usd) {
 })();
 const STR = {
   ko: {
-    title: '민물고래의 RIFTBOUND 도감', login: '로그인', logout: '로그아웃',
+    brand: '민물고래<em>도감</em>', title: '민물고래의 RIFTBOUND 도감', login: '로그인', logout: '로그아웃',
     heroTitle: '<b>RIFTBOUND</b> 카드 도감', heroSub: 'League of Legends TCG Collection Tracker · 영문판 · 한국어판 · 중문판',
     navCollection: '카드 도감', navFortune: '오늘의 카드 운세', navT1: 'T1 한국판 시리얼',
     enPrint: '영문판', krPrint: '한국어판', cnPrint: '중문판', all: '전체', owned: '보유중', unowned: '미보유',
@@ -678,7 +679,7 @@ const STR = {
     err: '오류: ', close: '닫기',
   },
   en: {
-    title: "Freshwater Whale's RIFTBOUND Collection", login: 'Log in', logout: 'Log out',
+    brand: 'RBWHALE<em>Collection</em>', title: "RBWHALE's RIFTBOUND Collection", login: 'Log in', logout: 'Log out',
     heroTitle: '<b>RIFTBOUND</b> Card Collection', heroSub: 'League of Legends TCG collection tracker · English, Korean and Chinese prints',
     navCollection: 'Collection', navFortune: 'Daily card fortune', navT1: 'T1 Korean serials',
     enPrint: 'EN Print', krPrint: 'KR Print', cnPrint: 'CN Print', all: 'All', owned: 'Owned', unowned: 'Not owned',
@@ -713,33 +714,69 @@ const STR = {
     footer: 'Images: playriftbound.com (EN/KR) / playloltcg.com (CN) · Collection is saved to the cloud when logged in, otherwise in your browser.',
     err: 'Error: ', close: 'Close',
   },
+  zh: {
+    brand: 'RBWHALE<em>图鉴</em>', title: 'RBWHALE RIFTBOUND 卡牌图鉴', login: '登录', logout: '退出登录',
+    heroTitle: '<b>RIFTBOUND</b> 卡牌图鉴', heroSub: '英雄联盟卡牌 收藏追踪 · 英文版 · 韩文版 · 中文版',
+    navCollection: '卡牌图鉴', navFortune: '今日卡牌运势', navT1: 'T1 韩文版序列号',
+    enPrint: '英文版', krPrint: '韩文版', cnPrint: '中文版', all: '全部', owned: '已拥有', unowned: '未拥有',
+    domain: '领域', rarity: '稀有度', clearSel: '清除',
+    sortNum: '按编号', sortDomain: '按领域颜色', sortRarity: '按稀有度', sortName: '按名称',
+    searchPh: '搜索卡牌名称/编号...', tools: '工具', dim: '未拥有显示为灰色', reset: '重置筛选',
+    shown: '显示 <b>{n}</b> 张', kindsUnit: '种', progScope: '<b>{print}</b> · {set}', allSets: '全部系列',
+    qty: '共拥有 <b>{n}</b> 张', value: '英文版价值 <b>{v}</b> <small>TCGplayer 行情 · 每12小时更新</small>',
+    boxes: '补充包盒行情',
+    news: '新增 <b>T1 · K/DA · 全球总决赛 · 宣传卡</b> {n} 张 + <b>RBWHALE 粉丝卡</b>', newsGo: '查看 RBWHALE 卡牌',
+    fanCard: '粉丝卡', cnImg: '中文版卡图', krImg: '韩文版卡图', baseImg: '普通版卡图',
+    loading: '正在加载卡牌数据...', empty: '没有符合条件的卡牌。', noimg: '无图片',
+    buy: '在 TCGplayer 购买', buyNote: 'TCGplayer 行情(Market Price) · 英文版 · 每12小时更新', krNoPrice: '暂无行情',
+    seePrice: '查看行情', foil: '闪卡',
+    fName: '名称', fSet: '系列', fNum: '卡牌编号', fRarity: '稀有度', fType: '卡牌类型', fDomains: '领域', fKr: '韩文名', fEn: '英文名', fCn: '中文名', fQty: '拥有数量',
+    adSlot: '广告位', adContact: '广告咨询：Instagram 私信', ad: '广告',
+    loginToast: '登录后才能保存图鉴。',
+    nickPrompt: '请输入昵称（留空则显示邮箱）', nickChange: '修改昵称', user: '用户',
+    saving: '保存中...', saved: '已保存到云端', saveFail: '保存失败 - 稍后重试',
+    exportCsv: 'CSV — 完整数据（Excel 用）', exportTxt: 'TXT — TCGplayer Mass Entry', exportEmpty: '没有已拥有的卡牌。',
+    exportLangLabel: '导出 · 卡牌名称语言', eLangKr: '韩文', eLangEn: '英文', eLangCn: '中文', eLangAll: '全部',
+    exportNote: 'TCGplayer 批量录入需要英文卡名。',
+    importTitle: '导入', importNote: '可识别韩文、英文、中文卡牌名称。',
+    importFile: '选择文件 (CSV/TXT)', tmplCsv: '下载 CSV 模板', tmplTxt: '下载 TXT 模板', importConfirm: '将导入 {n} 项，这些卡牌的现有数量会被覆盖。继续吗？', importDone: '已导入 {n} 项。', importNone: '未找到可导入的项目。',
+    curTitle: '货币', uiLang: '',
+    signup: '注册', googleBtn: '使用 Google 继续', orEmail: '或使用邮箱',
+    emailPh: '邮箱', pwPh: '密码（6位以上）',
+    noAccount: '还没有账号？注册', hasAccount: '已有账号？登录', forgotPw: '忘记密码？',
+    needEmailPw: '请输入邮箱和密码。', noCloud: '未配置云端。',
+    needResetEmail: '请输入接收重置邮件的邮箱。', resetSent: '重置邮件已发送，请查收。',
+    localMode: '本地模式', loadFail: 'data/cards.json 加载失败 — 请先运行 python scrape.py。',
+    footer: '图片来源：playriftbound.com (EN/KR) / playloltcg.com (CN) · 登录时数据保存在云端，未登录时保存在浏览器中。',
+    err: '错误：', close: '关闭',
+  },
 };
 function t(k) { return STR[UI][k] || STR.ko[k] || k; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch])); }
 function ico(id, cls) { return '<svg class="ico' + (cls ? ' ' + cls : '') + '"><use href="#i-' + id + '"/></svg>'; }
 
 const DOMAIN_META = {
-  fury:  { label: '분노', en: 'Fury',  color: '#e5484d' },
-  calm:  { label: '평정', en: 'Calm',  color: '#46a758' },
-  mind:  { label: '정신', en: 'Mind',  color: '#3e8ede' },
-  body:  { label: '신체', en: 'Body',  color: '#f76b15' },
-  chaos: { label: '혼돈', en: 'Chaos', color: '#8e4ec6' },
-  order: { label: '질서', en: 'Order', color: '#f5d90a' },
+  fury:  { label: '분노', en: 'Fury', zh: '狂怒',  color: '#e5484d' },
+  calm:  { label: '평정', en: 'Calm', zh: '沉静',  color: '#46a758' },
+  mind:  { label: '정신', en: 'Mind', zh: '心智',  color: '#3e8ede' },
+  body:  { label: '신체', en: 'Body', zh: '体魄',  color: '#f76b15' },
+  chaos: { label: '혼돈', en: 'Chaos', zh: '混沌', color: '#8e4ec6' },
+  order: { label: '질서', en: 'Order', zh: '秩序', color: '#f5d90a' },
 };
-function domainLabel(id) { const m = DOMAIN_META[id]; return UI === 'en' ? m.en : m.label; }
+function domainLabel(id) { const m = DOMAIN_META[id]; return L3(m.label, m.en, m.zh); }
 function domainIcon(id, cls) { return '<img class="' + (cls || 'dm') + '" src="img/domains/' + id + '.svg" alt="' + domainLabel(id) + '" title="' + domainLabel(id) + '" width="14" height="14">'; }
 // CN color id -> EN domain id
 const CN_COLOR_MAP = { red:'fury', green:'calm', blue:'mind', orange:'body', purple:'chaos', yellow:'order' };
 const RARITY_ORDER = ['common','uncommon','rare','epic','showcase','promo'];
 const RARITY_META = {
-  common:   { ko: '커먼',      en: 'Common',   color: '#9aa4ae', icon: 'img/rarity/common.png' },
-  uncommon: { ko: '언커먼',    en: 'Uncommon', color: '#41b4d8', icon: 'img/rarity/uncommon.png' },
-  rare:     { ko: '레어',      en: 'Rare',     color: '#c86be0', icon: 'img/rarity/rare.png' },
-  epic:     { ko: '에픽',      en: 'Epic',     color: '#f78a2a', icon: 'img/rarity/epic.png' },
-  showcase: { ko: '쇼케이스',  en: 'Showcase', color: '#f5d90a', icon: 'img/rarity/showcase.png' },
-  promo:    { ko: '프로모',    en: 'Promo',    color: '#e04080', icon: '' },
+  common:   { ko: '커먼',      en: 'Common', zh: '普通',   color: '#9aa4ae', icon: 'img/rarity/common.png' },
+  uncommon: { ko: '언커먼',    en: 'Uncommon', zh: '不凡', color: '#41b4d8', icon: 'img/rarity/uncommon.png' },
+  rare:     { ko: '레어',      en: 'Rare', zh: '稀有',     color: '#c86be0', icon: 'img/rarity/rare.png' },
+  epic:     { ko: '에픽',      en: 'Epic', zh: '史诗',     color: '#f78a2a', icon: 'img/rarity/epic.png' },
+  showcase: { ko: '쇼케이스',  en: 'Showcase', zh: '异画', color: '#f5d90a', icon: 'img/rarity/showcase.png' },
+  promo:    { ko: '프로모',    en: 'Promo', zh: '宣传卡',    color: '#e04080', icon: '' },
 };
-function rarityName(k) { const m = RARITY_META[k]; return m ? (UI === 'en' ? m.en : m.ko) : k; }
+function rarityName(k) { const m = RARITY_META[k]; return m ? L3(m.ko, m.en, m.zh) : k; }
 function rarityIcon(k, cls) {
   const m = RARITY_META[k];
   if (!m) return '';
@@ -750,17 +787,18 @@ function rarityIcon(k, cls) {
 const SET_ORDER = ['OGN', 'OGS', 'SFD', 'UNL', 'VEN', 'RAD', 'T1A', 'T1S', 'KDA', 'W26', 'SGN', 'PR', 'OPP', 'JDG', 'ARC', 'FND', 'WAL'];
 const SET_NAME_KO = { OGN: '오리진', OGS: '증명의 전장', SFD: '스피릿포지드', UNL: '언리시드', VEN: '벤데타', RAD: '레디언스', W26: '2026 월즈 세트', KDA: 'K/DA 쿠튀르', T1A: 'T1 월즈 챔피언', T1S: 'T1 월즈 챔피언 시그니처', SGN: '시크릿 가든', PR: '프로모', OPP: '대회 프로모', JDG: '심판 프로모', ARC: 'Project K 아케인 콜라보', FND: 'Project K 프로모', WAL: '민물고래 팬카드' };
 const SET_NAME_EN = { OGN: 'Origins', OGS: 'Proving Grounds', SFD: 'Spiritforged', UNL: 'Unleashed', VEN: 'Vendetta', RAD: 'Radiance', W26: 'Worlds 2026 Set', KDA: 'K/DA Couture', T1A: 'T1 Worlds Champion', T1S: 'T1 Worlds Champion Signature', SGN: 'Secret Garden', PR: 'Promos', OPP: 'Organized Play Promos', JDG: 'Judge Promos', ARC: 'Project K Arcane Collab', FND: 'Project K Promo', WAL: 'RBWHALE Fan Card' };
-function setName(id, fallback) { return (UI === 'en' ? SET_NAME_EN[id] : SET_NAME_KO[id]) || fallback || id; }
+const SET_NAME_ZH = { OGN: '起源', OGS: '试炼场', SFD: '铸魂淬炼', UNL: '破限系列', VEN: '化神争锋', RAD: '辉耀群星', W26: '2026 全球总决赛系列', KDA: 'K/DA 高定系列', T1A: 'T1 全球总决赛冠军', T1S: 'T1 全球总决赛冠军签名版', SGN: '秘密花园', PR: '宣传卡', OPP: '赛事宣传卡', JDG: '裁判宣传卡', ARC: 'Project K 双城之战联动', FND: 'Project K 宣传卡', WAL: 'RBWHALE 粉丝卡' };
+function setName(id, fallback) { return L3(SET_NAME_KO[id], SET_NAME_EN[id], SET_NAME_ZH[id]) || fallback || id; }
 function setIdx(id) { const i = SET_ORDER.indexOf(id); return i < 0 ? 99 : i; }
 // 새로 들어온 판본·세트 (세트 타일 NEW 표시 + 안내 띠)
 const NEW_SETS = { kr: ['SFD', 'T1A', 'T1S', 'WAL'], en: ['T1A', 'T1S', 'KDA', 'W26', 'PR', 'OPP', 'JDG', 'WAL'] };
 const TYPE_NAMES = {
-  unit: { ko: '유닛', en: 'Unit' }, spell: { ko: '주문', en: 'Spell' }, legend: { ko: '전설', en: 'Legend' },
-  gear: { ko: '장비', en: 'Gear' }, battlefield: { ko: '전장', en: 'Battlefield' }, rune: { ko: '룬', en: 'Rune' },
-  legendary: { ko: '레전더리', en: 'Legendary' }, hero_unit: { ko: '영웅 유닛', en: 'Hero Unit' },
-  equipment: { ko: '장비', en: 'Equipment' }, indicator_unit: { ko: '토큰 유닛', en: 'Token Unit' },
+  unit: { ko: '유닛', en: 'Unit', zh: '单位' }, spell: { ko: '주문', en: 'Spell', zh: '法术' }, legend: { ko: '전설', en: 'Legend', zh: '传奇' },
+  gear: { ko: '장비', en: 'Gear', zh: '装备' }, battlefield: { ko: '전장', en: 'Battlefield', zh: '战场' }, rune: { ko: '룬', en: 'Rune', zh: '符文' },
+  legendary: { ko: '레전더리', en: 'Legendary', zh: '传奇' }, hero_unit: { ko: '영웅 유닛', en: 'Hero Unit', zh: '英雄单位' },
+  equipment: { ko: '장비', en: 'Equipment', zh: '装备' }, indicator_unit: { ko: '토큰 유닛', en: 'Token Unit', zh: '指示物单位' },
 };
-function typeName(id) { const m = TYPE_NAMES[id]; return m ? (UI === 'en' ? m.en : m.ko) : id; }
+function typeName(id) { const m = TYPE_NAMES[id]; return m ? L3(m.ko, m.en, m.zh) : id; }
 // 카드 이미지 썸네일 (공식 CDN이 크기 조절을 지원: 원본 PNG 2MB → webp 30KB 안팎)
 function thumb(u, w) {
   if (!u) return '';
@@ -1332,7 +1370,11 @@ function setPrint(lang) {
   });
 }
 document.querySelectorAll('#langTabs button').forEach(b => {
-  b.onclick = () => { setPrint(b.dataset.lang); if (DATA) { buildSetTabs(); render(); } };
+  b.onclick = () => {
+    setPrint(b.dataset.lang);
+    const nu = PRINT_UI[b.dataset.lang];
+    if (nu !== UI) { UI = nu; applyUILang(); } else if (DATA) { buildSetTabs(); render(); }
+  };
 });
 setPrint(state.lang);
 document.querySelectorAll('#ownTabs button').forEach(b => {
@@ -1428,6 +1470,15 @@ const AUTH_ERR = {
     'auth/email-already-in-use': 'This email is already registered.',
     'auth/weak-password': 'Password must be at least 6 characters.',
     'auth/popup-closed-by-user': 'Sign-in window was closed.',
+  },
+  zh: {
+    'auth/invalid-email': '邮箱格式不正确。',
+    'auth/user-not-found': '账号不存在。',
+    'auth/wrong-password': '密码错误。',
+    'auth/invalid-credential': '邮箱或密码错误。',
+    'auth/email-already-in-use': '该邮箱已注册。',
+    'auth/weak-password': '密码至少需要6位。',
+    'auth/popup-closed-by-user': '登录窗口已关闭。',
   },
 };
 function authError(e) {
@@ -1708,14 +1759,14 @@ function renderTicker() {
 
 // ===== UI 언어 토글 =====
 function applyUILang() {
-  document.documentElement.lang = UI === 'en' ? 'en' : 'ko';
+  document.documentElement.lang = UI === 'en' ? 'en' : UI === 'zh' ? 'zh-CN' : 'ko';
   document.title = t('title');
   const setTxt = (id, k) => { const el = document.getElementById(id); if (el) el.textContent = t(k); };
   document.getElementById('heroTitle').innerHTML = t('heroTitle');
+  document.getElementById('brandName').innerHTML = t('brand');
   setTxt('heroSub', 'heroSub');
   setTxt('navCollection', 'navCollection'); setTxt('navFortune', 'navFortune'); setTxt('navT1', 'navT1');
   setTxt('toolsLbl', 'tools');
-  setTxt('uiLangLbl', 'uiLang');
   setTxt('exportCsvLbl', 'exportCsv'); setTxt('exportTxtLbl', 'exportTxt');
   setTxt('exportLangLabel', 'exportLangLabel'); setTxt('exportNote', 'exportNote');
   setTxt('importTitle', 'importTitle'); setTxt('importNote', 'importNote');
@@ -1753,13 +1804,7 @@ function applyUILang() {
   renderAuthArea();
   if (DATA) { buildSetTabs(); buildChips(); renderTicker(); renderNews(); render(); }
 }
-document.getElementById('uiLangBtn').onclick = () => {
-  UI = UI === 'ko' ? 'en' : 'ko';
-  localStorage.setItem('rb_ui_lang', UI);
-  closePops();
-  applyUILang();
-  if (detailCard && document.getElementById('detailModal').classList.contains('show')) openDetail(detailCard); // 열려있는 상세 모달도 갱신
-};
+
 applyUILang();
 </script>
 <script src="firebase-config.js"></script>
