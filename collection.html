@@ -235,7 +235,8 @@ button { cursor: pointer; background: none; border: 0; }
 .own-badge .ico { width: 13px; height: 13px; stroke-width: 3; }
 .img-note { position: absolute; left: 8px; bottom: 8px; z-index: 1; max-width: calc(100% - 16px); padding: 3px 7px; border-radius: 7px; background: rgba(8,12,20,.78); border: 1px solid rgba(255,255,255,.14); color: var(--text-2); font-size: 11px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .img-note.fan { background: var(--gold); border-color: transparent; color: var(--gold-ink); }
-body.dim .card:not(.owned) .imgwrap img { filter: grayscale(.85) brightness(.55); }
+body.dim .card:not(.owned) .imgwrap img { filter: grayscale(1) brightness(.62); }
+body.dim .card:not(.owned):hover .imgwrap img { filter: grayscale(.5) brightness(.85); }
 .card-body { padding: 10px 2px 0; }
 .card-name { font-size: 14px; font-weight: 650; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card-row { display: flex; align-items: center; gap: 6px; margin-top: 4px; min-height: 30px; }
@@ -541,7 +542,7 @@ footer .sns a:hover { color: var(--text); border-color: var(--line-strong); tran
       <option value="name">이름순</option>
     </select><svg class="ico"><use href="#i-chev"/></svg></span>
     <span class="f-sep"></span>
-    <label class="switch"><input type="checkbox" id="dimToggle"><span class="track"></span><span id="dimLbl">미보유 흐리게</span></label>
+    <label class="switch"><input type="checkbox" id="dimToggle" checked><span class="track"></span><span id="dimLbl">미보유 회색으로</span></label>
     <button class="f-reset" id="resetBtn" type="button"><svg class="ico sm"><use href="#i-x"/></svg><span id="resetLbl">필터 초기화</span></button>
     <span class="f-count" id="statShownWrap"></span>
   </div>
@@ -647,7 +648,7 @@ const STR = {
     enPrint: '영문판', krPrint: '한국어판', cnPrint: '중문판', all: '전체', owned: '보유중', unowned: '미보유',
     domain: '도메인', rarity: '등급', clearSel: '선택 해제',
     sortNum: '넘버순', sortDomain: '도메인 색상별', sortRarity: '등급별', sortName: '이름순',
-    searchPh: '카드 이름/번호 검색...', tools: '도구', dim: '미보유 흐리게', reset: '필터 초기화',
+    searchPh: '카드 이름/번호 검색...', tools: '도구', dim: '미보유 회색으로', reset: '필터 초기화',
     shown: '<b>{n}</b>장 표시', kindsUnit: '종', progScope: '<b>{print}</b> · {set}', allSets: '전체 세트',
     qty: '총 보유 <b>{n}</b>장', value: '영문판 가치 <b>{v}</b> <small>TCGplayer 시세 · 12시간마다 갱신</small>',
     boxes: '부스터 박스 시세',
@@ -683,7 +684,7 @@ const STR = {
     enPrint: 'EN Print', krPrint: 'KR Print', cnPrint: 'CN Print', all: 'All', owned: 'Owned', unowned: 'Not owned',
     domain: 'Domain', rarity: 'Rarity', clearSel: 'Clear',
     sortNum: 'By number', sortDomain: 'By domain color', sortRarity: 'By rarity', sortName: 'By name',
-    searchPh: 'Search card name/number...', tools: 'Tools', dim: 'Dim unowned', reset: 'Reset filters',
+    searchPh: 'Search card name/number...', tools: 'Tools', dim: 'Gray out unowned', reset: 'Reset filters',
     shown: 'Showing <b>{n}</b>', kindsUnit: 'cards', progScope: '<b>{print}</b> · {set}', allSets: 'All sets',
     qty: '<b>{n}</b> copies owned', value: 'EN value <b>{v}</b> <small>TCGplayer market · updated every 12h</small>',
     boxes: 'Booster box prices',
@@ -1346,11 +1347,11 @@ document.getElementById('domainBtn').onclick = e => { e.stopPropagation(); toggl
 document.getElementById('rarityBtn').onclick = e => { e.stopPropagation(); togglePop(e.currentTarget, document.getElementById('rarityMenu')); };
 document.getElementById('resetBtn').onclick = resetFilters;
 const dimToggle = document.getElementById('dimToggle');
-dimToggle.checked = localStorage.getItem('rb_dim_unowned') === '1';
+dimToggle.checked = localStorage.getItem('rb_gray_unowned') !== '0';
 document.body.classList.toggle('dim', dimToggle.checked);
 dimToggle.onchange = () => {
   document.body.classList.toggle('dim', dimToggle.checked);
-  localStorage.setItem('rb_dim_unowned', dimToggle.checked ? '1' : '0');
+  localStorage.setItem('rb_gray_unowned', dimToggle.checked ? '1' : '0');
 };
 let searchTimer;
 document.getElementById('searchInput').oninput = e => {
