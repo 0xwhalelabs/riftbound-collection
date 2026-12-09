@@ -66,5 +66,28 @@
   "imgCn": "",
   "energy": null,
   "publicCode": "OGN-076b/298"
+ },
+ {
+  "code": "WAL-001",
+  "set": "WAL",
+  "num": 1,
+  "nameEn": "RBWHALE",
+  "nameKr": "민물고래",
+  "nameCn": "",
+  "typeIds": [
+   "unit"
+  ],
+  "rarity": "promo",
+  "rarityEn": "Promo",
+  "rarityCn": "",
+  "domains": [
+   "mind"
+  ],
+  "imgEn": "img/custom/WAL-001.webp",
+  "imgKr": "img/custom/WAL-001.webp",
+  "imgCn": "",
+  "energy": 0,
+  "publicCode": "WAL·001/001·P·EN",
+  "fan": true
  }
 ]

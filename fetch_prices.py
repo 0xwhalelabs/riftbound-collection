@@ -15,6 +15,10 @@ CATEGORY = 89  # Riftbound League of Legends TCG
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 
 
+# scrape.py TCG_EXTRA_GROUPS 와 같은 그룹
+PID_GROUPS = {"RXK/DA", "T12025", "RWB", "PR", "OPP", "JDG"}
+
+
 def get(url):
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=60) as r:
@@ -71,6 +75,17 @@ def main():
             number = ext.get("Number") or ""
             if not number:
                 continue
+            # 한정판·프로모 그룹은 카드 코드가 겹치므로 상품 번호로도 저장 (도감의 priceKey '#123')
+            if abbr in PID_GROUPS:
+                pp = price_by_pid.get(prod["productId"], {})
+                usd, usd_foil = pp.get("Normal") or pp.get("Foil"), pp.get("Foil")
+                if usd is not None or usd_foil is not None:
+                    e = {"url": prod["url"]}
+                    if usd is not None:
+                        e["usd"] = round(usd, 2)
+                    if usd_foil is not None and usd_foil != usd:
+                        e["foil"] = round(usd_foil, 2)
+                    out["#%d" % prod["productId"]] = e
             # "004/298" -> "004", "298b/298" -> "298b"
             num = number.split("/")[0].strip()
             m = re.match(r"^(\d+)([a-z*]*)$", num, re.I)

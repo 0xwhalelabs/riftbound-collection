@@ -233,6 +233,8 @@ button { cursor: pointer; background: none; border: 0; }
 .card.owned .imgwrap::after { box-shadow: inset 0 0 0 2px var(--green); }
 .own-badge { position: absolute; top: 8px; left: 8px; z-index: 1; display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 8px 0 6px; border-radius: 12px; background: var(--green); color: #04130a; font-size: 12.5px; font-weight: 800; box-shadow: 0 2px 8px rgba(0,0,0,.45); }
 .own-badge .ico { width: 13px; height: 13px; stroke-width: 3; }
+.img-note { position: absolute; left: 8px; bottom: 8px; z-index: 1; max-width: calc(100% - 16px); padding: 3px 7px; border-radius: 7px; background: rgba(8,12,20,.78); border: 1px solid rgba(255,255,255,.14); color: var(--text-2); font-size: 11px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.img-note.fan { background: var(--gold); border-color: transparent; color: var(--gold-ink); }
 body.dim .card:not(.owned) .imgwrap img { filter: grayscale(.85) brightness(.55); }
 .card-body { padding: 10px 2px 0; }
 .card-name { font-size: 14px; font-weight: 650; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -649,7 +651,8 @@ const STR = {
     shown: '<b>{n}</b>장 표시', kindsUnit: '종', progScope: '<b>{print}</b> · {set}', allSets: '전체 세트',
     qty: '총 보유 <b>{n}</b>장', value: '영문판 가치 <b>{v}</b> <small>TCGplayer 시세 · 12시간마다 갱신</small>',
     boxes: '부스터 박스 시세',
-    news: '<b>스피릿포지드 한국어판</b> {n}장이 도감에 들어왔어요', newsGo: '보러 가기',
+    news: '<b>T1 · K/DA · 월즈 · 프로모</b> {n}장 + <b>민물고래 팬카드</b> 추가', newsGo: '민물고래 카드 보기',
+    fanCard: '팬 카드', cnImg: '중문판 그림', krImg: '한국어판 그림', baseImg: '일반판 그림',
     loading: '카드 데이터 로딩 중...', empty: '조건에 맞는 카드가 없습니다.', noimg: '이미지 없음',
     buy: 'TCGplayer에서 구매', buyNote: 'TCGplayer 시세(Market Price) · 영문판 기준 · 12시간마다 갱신', krNoPrice: '현재 시세 형성되지 않음',
     seePrice: '시세 보기', foil: '포일',
@@ -684,7 +687,8 @@ const STR = {
     shown: 'Showing <b>{n}</b>', kindsUnit: 'cards', progScope: '<b>{print}</b> · {set}', allSets: 'All sets',
     qty: '<b>{n}</b> copies owned', value: 'EN value <b>{v}</b> <small>TCGplayer market · updated every 12h</small>',
     boxes: 'Booster box prices',
-    news: '<b>Spiritforged Korean print</b> is in — {n} cards', newsGo: 'View',
+    news: '<b>T1 · K/DA · Worlds · promos</b>: {n} cards + the <b>RBWHALE fan card</b>', newsGo: 'See RBWHALE card',
+    fanCard: 'Fan card', cnImg: 'CN image', krImg: 'KR image', baseImg: 'Base art',
     loading: 'Loading card data...', empty: 'No cards match the filters.', noimg: 'No image',
     buy: 'Buy on TCGplayer', buyNote: 'TCGplayer Market Price · EN print · updated every 12h', krNoPrice: 'No market price yet',
     seePrice: 'See price', foil: 'Foil',
@@ -742,13 +746,13 @@ function rarityIcon(k, cls) {
   return '<svg class="' + (cls || 'rar') + '" viewBox="0 0 24 24" style="fill:' + m.color + ';stroke:none" role="img" aria-label="' + rarityName(k) + '"><use href="#i-star"/></svg>';
 }
 // 세트 표시 순서(발매순) + 이름
-const SET_ORDER = ['OGN', 'OGS', 'SFD', 'UNL', 'VEN', 'RAD', 'W26', 'KDA', 'T1A', 'T1S', 'SGN', 'ARC', 'FND'];
-const SET_NAME_KO = { OGN: '오리진', OGS: '증명의 전장', SFD: '스피릿포지드', UNL: '언리시드', VEN: '벤데타', RAD: '레디언스', W26: '월즈 2026', KDA: 'K/DA', T1A: 'T1 에디션', T1S: 'T1 시그니처', ARC: 'Project K 아케인 콜라보', FND: 'Project K 프로모' };
-const SET_NAME_EN = { OGN: 'Origins', OGS: 'Proving Grounds', SFD: 'Spiritforged', UNL: 'Unleashed', VEN: 'Vendetta', RAD: 'Radiance', W26: 'Worlds 2026', KDA: 'K/DA', T1A: 'T1 Edition', T1S: 'T1 Signature', ARC: 'Project K Arcane Collab', FND: 'Project K Promo' };
+const SET_ORDER = ['OGN', 'OGS', 'SFD', 'UNL', 'VEN', 'RAD', 'T1A', 'T1S', 'KDA', 'W26', 'SGN', 'PR', 'OPP', 'JDG', 'ARC', 'FND', 'WAL'];
+const SET_NAME_KO = { OGN: '오리진', OGS: '증명의 전장', SFD: '스피릿포지드', UNL: '언리시드', VEN: '벤데타', RAD: '레디언스', W26: '2026 월즈 세트', KDA: 'K/DA 쿠튀르', T1A: 'T1 월즈 챔피언', T1S: 'T1 월즈 챔피언 시그니처', SGN: '시크릿 가든', PR: '프로모', OPP: '대회 프로모', JDG: '심판 프로모', ARC: 'Project K 아케인 콜라보', FND: 'Project K 프로모', WAL: '민물고래 팬카드' };
+const SET_NAME_EN = { OGN: 'Origins', OGS: 'Proving Grounds', SFD: 'Spiritforged', UNL: 'Unleashed', VEN: 'Vendetta', RAD: 'Radiance', W26: 'Worlds 2026 Set', KDA: 'K/DA Couture', T1A: 'T1 Worlds Champion', T1S: 'T1 Worlds Champion Signature', SGN: 'Secret Garden', PR: 'Promos', OPP: 'Organized Play Promos', JDG: 'Judge Promos', ARC: 'Project K Arcane Collab', FND: 'Project K Promo', WAL: 'RBWHALE Fan Card' };
 function setName(id, fallback) { return (UI === 'en' ? SET_NAME_EN[id] : SET_NAME_KO[id]) || fallback || id; }
 function setIdx(id) { const i = SET_ORDER.indexOf(id); return i < 0 ? 99 : i; }
 // 새로 들어온 판본·세트 (세트 타일 NEW 표시 + 안내 띠)
-const NEW_SETS = { kr: ['SFD'] };
+const NEW_SETS = { kr: ['SFD', 'T1A', 'T1S', 'WAL'], en: ['T1A', 'T1S', 'KDA', 'W26', 'PR', 'OPP', 'JDG', 'WAL'] };
 const TYPE_NAMES = {
   unit: { ko: '유닛', en: 'Unit' }, spell: { ko: '주문', en: 'Spell' }, legend: { ko: '전설', en: 'Legend' },
   gear: { ko: '장비', en: 'Gear' }, battlefield: { ko: '전장', en: 'Battlefield' }, rune: { ko: '룬', en: 'Rune' },
@@ -761,6 +765,7 @@ function thumb(u, w) {
   if (!u) return '';
   if (u.indexOf('cmsassets.rgpub.io') >= 0) return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'w=' + w + '&fm=webp&q=82';
   if (u.indexOf('cdn.playloltcg.com') >= 0) return u.split('?')[0] + '?imageView2/2/w/' + w + '/format/webp';
+  if (/^img\/custom\/[^/]+\.webp$/.test(u) && w <= 480) return u.replace(/\.webp$/, '_480.webp');
   return u;
 }
 let PRICES = {};
@@ -1118,6 +1123,15 @@ function adEl(ad) {
 }
 
 function badgeHtml(n) { return '<span class="own-badge">' + ico('check') + n + '</span>'; }
+// 카드 그림이 그 판본 실물 사진이 아닐 때 붙이는 작은 표시 (예: 영문 사진이 아직 없어 중문판 그림)
+function imgNote(c) {
+  if (c.fan) return t('fanCard');
+  if (state.lang !== 'en') return '';
+  if (c.imgEnFrom === 'cn') return t('cnImg');
+  if (c.imgEnFrom === 'kr') return t('krImg');
+  if (c.imgEnBase) return t('baseImg');
+  return '';
+}
 function cardEl(c) {
   const own = qty(c.code);
   const div = document.createElement('div');
@@ -1129,6 +1143,7 @@ function cardEl(c) {
     '<div class="imgwrap" role="button" tabindex="0" aria-label="' + esc(name) + '">' +
       (img ? '<img loading="lazy" decoding="async" src="' + esc(thumb(img, 480)) + '" alt="">' : '<div class="noimg">' + t('noimg') + '</div>') +
       (own > 0 ? badgeHtml(own) : '') +
+      (imgNote(c) ? '<span class="img-note' + (c.fan ? ' fan' : '') + '">' + esc(imgNote(c)) + '</span>' : '') +
     '</div>' +
     '<div class="card-body">' +
       '<div class="card-name" title="' + esc(name) + '">' + esc(name) + '</div>' +
@@ -1212,7 +1227,7 @@ function updateStats(shown) {
   const ownedQty = scope.reduce((s, c) => s + qty(c.code), 0);
   // 시세는 영문판(TCGplayer)만 존재하므로 영문판 보유분만 합산 (선택한 세트 기준)
   const enScope = DATA.cards.filter(c => c.imgEn && (state.set === 'ALL' || c.set === state.set));
-  const totalValue = enScope.reduce((s, c) => s + (collection.en[c.code] || 0) * priceOf(c.code), 0);
+  const totalValue = enScope.reduce((s, c) => s + (collection.en[c.code] || 0) * priceOf(c), 0);
   document.getElementById('statShownWrap').innerHTML = t('shown').replace('{n}', shown.toLocaleString());
   document.getElementById('progScope').innerHTML = t('progScope').replace('{print}', printLabel()).replace('{set}', esc(state.set === 'ALL' ? t('allSets') : setName(state.set)));
   document.getElementById('statOwnedKinds').textContent = ownedKinds.toLocaleString();
@@ -1223,8 +1238,10 @@ function updateStats(shown) {
   document.getElementById('progressBar').style.width = pct + '%';
   document.getElementById('statPct').textContent = pct + '%';
 }
-function priceOf(code) {
-  const p = PRICES[code];
+// 한정판·프로모는 TCGplayer 상품 번호(priceKey '#123')로, 나머지는 카드 코드로 시세를 찾는다
+function priceRec(c) { return (c.priceKey && PRICES[c.priceKey]) || (c.fan ? null : PRICES[c.code]); }
+function priceOf(c) {
+  const p = priceRec(c);
   return (p && (p.usd || p.foil)) || 0;
 }
 
@@ -1243,7 +1260,7 @@ function openDetail(c) {
   document.getElementById('dRarityIcon').innerHTML = RARITY_META[rk] ? rarityIcon(rk, '') : '';
   document.getElementById('dKicker').textContent = setName(c.set) + ' · ' + displayCodeOf(c, true);
   document.getElementById('dTitle').textContent = cardName(c);
-  document.getElementById('dSub').textContent = c.typeIds.map(typeName).join(' / ');
+  document.getElementById('dSub').textContent = c.typeIds.map(typeName).join(' / ') + (imgNote(c) ? ' · ' + imgNote(c) : '');
   const dImg = document.getElementById('dImg');
   dImg.dataset.fb = '';
   dImg.onerror = () => { if (!dImg.dataset.fb && dImg.getAttribute('src') !== img) { dImg.dataset.fb = '1'; dImg.src = img; } };
@@ -1266,7 +1283,7 @@ function openDetail(c) {
   if (c.nameCn) { cnRow.style.display = ''; document.getElementById('dCnName').textContent = c.nameCn; }
   else cnRow.style.display = 'none';
   // 가격
-  const p = PRICES[c.code];
+  const p = priceRec(c);
   const buyBox = document.getElementById('dBuyBox');
   const buyBtn = document.getElementById('dBuyBtn');
   if (state.lang === 'kr') {
@@ -1349,20 +1366,21 @@ document.getElementById('searchClear').onclick = () => {
   render();
 };
 
-// ===== 새 소식 띠 (스피릿포지드 한국어판) =====
-const NEWS_KEY = 'rb_news_sfd_kr_dismissed';
+// ===== 새 소식 띠 (한정판·프로모 + 민물고래 팬카드, 2026-12-09) =====
+const NEWS_KEY = 'rb_news_1209_extras_dismissed';
+const NEWS_SETS = ['T1A', 'T1S', 'KDA', 'W26', 'PR', 'OPP', 'JDG'];
 function renderNews() {
   const bar = document.getElementById('newsBar');
   if (!DATA || localStorage.getItem(NEWS_KEY) === '1') { bar.hidden = true; return; }
-  const n = DATA.cards.filter(c => c.set === 'SFD' && c.imgKr).length;
+  const n = DATA.cards.filter(c => NEWS_SETS.includes(c.set) && c.imgEn).length;
   if (!n) { bar.hidden = true; return; }
   document.getElementById('newsMsg').innerHTML = t('news').replace('{n}', n);
   document.getElementById('newsGoLbl').textContent = t('newsGo');
   bar.hidden = false;
 }
 document.getElementById('newsGo').onclick = () => {
-  setPrint('kr');
-  state.set = 'SFD';
+  if (state.lang === 'cn') setPrint('kr');
+  state.set = 'WAL';
   buildSetTabs();
   render();
   document.getElementById('setTabs').scrollIntoView({ behavior: 'smooth', block: 'center' });

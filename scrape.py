@@ -27,15 +27,43 @@ CN_RARITY_MAP = {
     "rune_legend": "showcase",
 }
 
-# 중문판 전용(프로모) 세트 표시 이름 — 카드 이미지 하단 표기로 확인 (2026-12-09)
-CN_ONLY_SET_NAMES = {
-    "W26": "Worlds 2026",
-    "KDA": "K/DA",
-    "T1A": "T1 Edition",
-    "T1S": "T1 Signature",
+# 공식 갤러리에 세트 이름이 없는 세트(중문판 전용·한정판·프로모)의 표시 이름 (2026-12-09)
+EXTRA_SET_NAMES = {
+    "W26": "Worlds 2026 Edition",
+    "KDA": "K/DA Couture Collection",
+    "T1A": "T1 Worlds Champion Player Bundle",
+    "T1S": "T1 Worlds Champion Signature Edition",
+    "RWB": "Worlds Bundle 2025",
+    "SGN": "Secret Garden",
+    "PR": "Promotional Cards",
+    "OPP": "Organized Play Promos",
+    "JDG": "Judge Promos",
     "ARC": "Project K Arcane Collab",
     "FND": "Project K Promo",
+    "WAL": "RBWHALE (Fan Card)",
 }
+
+# TCGplayer(tcgcsv) 그룹 약자 -> 우리 세트. 공식 갤러리에 없는 영문 한정판·프로모 카드.
+# 아직 발매 전인 그룹(발매일이 오늘 이후)은 넣지 않는다.
+TCG_EXTRA_GROUPS = {
+    "RXK/DA": "KDA",
+    "T12025": "T1",     # 번호 앞 T1A/T1S로 세트를 나눈다
+    "RWB": "RWB",
+    "PR": "PR",
+    "OPP": "OPP",
+    "JDG": "JDG",
+}
+# K/DA 영문판 번호 -> 중문판 코드 (같은 그림, 번호 순서만 다름: 카드 이미지로 확인)
+KDA_EN_TO_CODE = {"001*": "KDA-K02", "002*": "KDA-K04", "003*": "KDA-K03", "004*": "KDA-K01", "005*": "KDA-K05"}
+# 상품 이름 끝 괄호 중 '어느 상품에 들었는지'만 말하는 것 (변형 이름에서 뺀다)
+TCG_BUNDLE_TAGS = {"T1 Worlds Champion Player Bundle", "T1 Worlds Champion Signature Edition Bundle"}
+TCG_TYPE_MAP = {
+    "champion unit": "unit", "signature unit": "unit", "unit": "unit", "token": "unit",
+    "legend": "legend", "spell": "spell", "signature spell": "spell", "gear": "gear",
+    "battlefield": "battlefield", "rune": "rune",
+}
+TCG_RARITY_MAP = {"promo": "promo", "showcase": "showcase", "common": "common",
+                  "uncommon": "uncommon", "rare": "rare", "epic": "epic"}
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
@@ -127,30 +155,218 @@ def fetch_cn():
     return cards
 
 
+_TCG_CACHE = {}
+
+
+def tcg_groups():
+    """tcgcsv.com(TCGplayer 미러)의 리프트바운드 그룹과 상품 목록 (한 번만 받는다)."""
+    if "groups" not in _TCG_CACHE:
+        groups = json.loads(http_get("https://tcgcsv.com/tcgplayer/89/groups"))["results"]
+        for g in groups:
+            g["_products"] = json.loads(http_get("https://tcgcsv.com/tcgplayer/89/%d/products" % g["groupId"]))["results"]
+        _TCG_CACHE["groups"] = groups
+    return _TCG_CACHE["groups"]
+
+
+def tcg_image(pid):
+    return "https://tcgplayer-cdn.tcgplayer.com/product/%d_in_1000x1000.jpg" % pid
+
+
 def fetch_tcg_images():
     """tcgcsv.com(TCGplayer 미러)에서 카드 이미지/이름 맵을 수집 (공식 EN 데이터에 없는 변형 카드 보완용)."""
     print("Fetching TCGplayer product images (tcgcsv)...")
     imgs = {}
     try:
-        groups = json.loads(http_get("https://tcgcsv.com/tcgplayer/89/groups"))["results"]
-        for g in groups:
+        for g in tcg_groups():
             abbr = (g.get("abbreviation") or "").upper()
-            if not abbr:
+            if not abbr or abbr in TCG_EXTRA_GROUPS:
                 continue
-            products = json.loads(http_get("https://tcgcsv.com/tcgplayer/89/%d/products" % g["groupId"]))["results"]
-            for p in products:
+            for p in g["_products"]:
                 ext = {e["name"]: e["value"] for e in p.get("extendedData") or []}
                 num = (ext.get("Number") or "").split("/")[0].strip()
                 if not num:
                     continue
                 code = normalize_code("%s-%s" % (abbr, num))
                 name = re.sub(r"\s*\([^)]*\)\s*$", "", p["name"])
-                url = "https://tcgplayer-cdn.tcgplayer.com/product/%d_in_1000x1000.jpg" % p["productId"]
-                imgs.setdefault(code, (url, name))
+                # 사진이 아직 없는 상품(imageCount 0)은 주소가 403이라 이름만 쓴다
+                url = tcg_image(p["productId"]) if p.get("imageCount") else ""
+                if code not in imgs or (url and not imgs[code][0]):
+                    imgs[code] = (url, name)
     except Exception as e:
         print("  tcgcsv fetch failed, skipping backfill:", e)
     print("  TCG image entries:", len(imgs))
     return imgs
+
+
+def _variant_of(name):
+    """'Kai'Sa, Daughter of the Void (Metal) (Best Of)' -> ("Kai'Sa, Daughter of the Void", ["Metal", "Best Of"])"""
+    tags = [t.strip() for t in re.findall(r"\(([^)]*)\)", name)]
+    tags = [t for t in tags if t not in TCG_BUNDLE_TAGS]
+    base = re.sub(r"\s*\([^)]*\)", "", name).strip()
+    return base, tags
+
+
+TAG_KR = {"Metal": "메탈", "Best Of": "베스트 오브", "Prize Wall": "프라이즈 월", "Champion": "우승",
+          "Top 8": "톱 8", "Launch Exclusive": "출시 기념", "Full Art": "풀 아트",
+          "Alternate Art": "대체 일러스트", "Fist Bump Promo": "주먹 인사 프로모"}
+
+
+def _has_hangul(text):
+    return any("\uAC00" <= ch <= "\uD7A3" for ch in text or "")
+
+
+def _kr_name(name_en, kr_of):
+    """'Ambessa, The Wolf' -> '암베사' / 'Ahri, Nine-Tailed Fox' -> '아리, 구미호' (아는 부분만)."""
+    if name_en in kr_of:
+        return kr_of[name_en]
+    parts = [x.strip() for x in name_en.split(",", 1)]
+    return ", ".join(kr_of[x] for x in parts if x in kr_of)
+
+
+def apply_tcg_extras(merged, order, sets):
+    """공식 갤러리에 없는 영문 한정판(K/DA·T1·월즈 번들)과 프로모를 TCGplayer 데이터로 넣는다.
+
+    같은 카드가 이미 있으면(중문판에만 있던 카드 등) 영문 이미지·이름만 채우고,
+    일반판이 이미 있는 번호의 프로모는 '-P'(변형이면 머리글자) 코드로 따로 넣는다.
+    대형 장식 카드(Oversized)와 일련번호 변형(Serial Numbered)은 넣지 않는다.
+    """
+    import datetime
+    today = datetime.date.today().isoformat()
+    # 분모 -> 기본 세트 (예: 298 -> OGN), 공식 데이터의 카드 번호에서 만든다
+    den_set = {}
+    for c in merged.values():
+        m = re.match(r"^([A-Z]+)[-\u00b7](\d+)[a-z*]*/(\d+)$", c.get("publicCode") or "")
+        if m and c.get("imgEn") and len(m.group(3)) == 3 and int(m.group(3)) > 100:
+            den_set.setdefault(m.group(3), m.group(1))
+    den_set.setdefault("024", "OGS")
+    # 영문 이름 -> 한글 이름 (공식 한국어 갤러리에 있는 카드에서)
+    kr_of = {}
+    for c in merged.values():
+        if c.get("nameEn") and _has_hangul(c.get("nameKr")):
+            kr_of.setdefault(c["nameEn"], c["nameKr"])
+    added = filled = 0
+    try:
+        groups = tcg_groups()
+    except Exception as e:
+        print("  tcgcsv fetch failed, skipping extras:", e)
+        return
+    for g in groups:
+        abbr = (g.get("abbreviation") or "").upper()
+        gset = TCG_EXTRA_GROUPS.get(abbr)
+        if not gset or (g.get("publishedOn") or "")[:10] > today:
+            continue
+        for p in g["_products"]:
+            ext = {e["name"]: e["value"] for e in p.get("extendedData") or []}
+            number = (ext.get("Number") or "").strip()
+            if not number:
+                continue  # 봉인 상품(박스·번들)
+            base_name, tags = _variant_of(p["name"])
+            if "Oversized" in tags or "Serial Numbered" in tags:
+                continue
+            pid = p["productId"]
+            img = tcg_image(pid) if p.get("imageCount") else ""
+            types = []
+            for t in (ext.get("Card Type") or "").split(";"):
+                tid = TCG_TYPE_MAP.get(t.strip().lower())
+                if tid and tid not in types:
+                    types.append(tid)
+            doms = [d.strip().lower() for d in (ext.get("Domain") or "").split(";") if d.strip() and d.strip() != "None"]
+            rarity = TCG_RARITY_MAP.get((ext.get("Rarity") or "").strip().lower(), "promo")
+            num_part, _, den = number.partition("/")
+            num_part, den = num_part.strip(), den.strip()
+            target_set = gset
+            if abbr == "RXK/DA":
+                code = KDA_EN_TO_CODE.get(num_part)
+                if not code:
+                    continue
+                pub_en = "KDA-%s/%s" % (num_part, den)
+            elif abbr == "T12025":
+                m = re.match(r"^(T1[AS])\s*(\d+)$", num_part)
+                if not m:
+                    continue
+                target_set = m.group(1)
+                code = "%s-%03d" % (m.group(1), int(m.group(2)))
+                pub_en = "%s-%03d/%s" % (m.group(1), int(m.group(2)), den)
+            else:
+                m = re.match(r"^(\d+)([a-z]*)$", num_part, re.I)
+                base_set = den_set.get(den) if m else None
+                if not m or not base_set:
+                    code = "%s-%d" % (gset, pid)   # 토큰 등 번호 체계가 다른 카드
+                    pub_en = "%s-%s" % (gset, num_part)
+                else:
+                    code = "%s-%03d%s" % (base_set, int(m.group(1)), m.group(2).lower())
+                    pub_en = "%s-%s/%s" % (base_set, num_part, den)
+                    exist = merged.get(code)
+                    if exist and exist.get("imgEn"):
+                        # 일반판이 이미 있는 번호 -> 프로모 변형으로 따로 넣는다
+                        suffix = "".join(w[0] for t in tags for w in t.split()).upper() if tags else "P"
+                        code = "%s-%s" % (code, suffix)
+                        if code in merged:
+                            code = "%s-%d" % (code, pid)
+            label = " \u00b7 ".join(tags)
+            name_en = base_name + (" (%s)" % label if label else "")
+            name_kr = _kr_name(base_name, kr_of)
+            if name_kr and tags:
+                name_kr += " (%s)" % " \u00b7 ".join(TAG_KR.get(t, t) for t in tags)
+            card = merged.get(code)
+            if card:
+                if not card.get("imgEn"):
+                    card["imgEn"] = img
+                if abbr in ("RXK/DA", "T12025", "RWB") or not card.get("nameEn"):
+                    card["nameEn"] = name_en
+                if abbr in ("RXK/DA", "T12025"):
+                    card["set"] = target_set
+                if name_kr and not _has_hangul(card.get("nameKr")):
+                    card["nameKr"] = name_kr
+                card["priceKey"] = "#%d" % pid
+                filled += 1
+                continue
+            fallback = False
+            if not img:
+                # 실물 사진이 아직 없는 프로모: 같은 번호 일반판 그림을 대신 보여준다
+                base = merged.get(code.rsplit("-", 1)[0]) if code.count("-") > 1 else None
+                if base and base.get("imgEn"):
+                    img, fallback = base["imgEn"], True
+            if not img:
+                continue
+            card = {
+                "code": code, "set": target_set, "num": int(re.sub(r"\D", "", num_part) or 0),
+                "nameEn": name_en, "nameKr": name_kr, "nameCn": "",
+                "typeIds": types, "rarity": rarity, "rarityEn": ext.get("Rarity") or "", "rarityCn": "",
+                "domains": doms, "imgEn": img, "imgKr": "", "imgCn": "",
+                "energy": None, "publicCode": pub_en, "priceKey": "#%d" % pid,
+            }
+            if fallback:
+                card["imgEnBase"] = True
+            merged[code] = card
+            order.append(code)
+            added += 1
+    print("TCG extras: added %d, filled %d" % (added, filled))
+
+
+def load_card_overrides(merged):
+    """data/card_overrides.json: 이미 있는 카드에 공식 기사 이미지·한글 이름 등을 덧붙인다.
+
+    없는 코드는 건너뛴다(카드 정보 일부만 들어 있어서 새 카드로 만들면 깨진다).
+    """
+    import os
+    path = os.path.join("data", "card_overrides.json")
+    if not os.path.exists(path):
+        return 0
+    with open(path, encoding="utf-8") as f:
+        rows = json.load(f)
+    n = 0
+    for row in rows:
+        card = merged.get(row["code"])
+        if card:
+            for k, v in row.items():
+                if k == "code":
+                    continue
+                if isinstance(v, str) and v.startswith("@"):
+                    v = card.get(v[1:], "")  # 예: "@imgCn" = 같은 카드의 중문판 이미지
+                card[k] = v
+            n += 1
+    return n
 
 
 def load_manual_cards():
@@ -317,11 +533,21 @@ def build():
         hit = tcg_imgs.get(code)
         if not hit:
             continue
-        card["imgEn"] = hit[0]
         if not card["nameEn"]:
             card["nameEn"] = hit[1]
+        if hit[0]:
+            card["imgEn"] = hit[0]
+        elif card.get("imgCn") or card.get("imgKr"):
+            # 영문판으로 나왔지만 영문 사진이 아직 없는 카드: 같은 그림의 중문판(없으면 한국어판) 이미지
+            card["imgEnFrom"] = "cn" if card.get("imgCn") else "kr"
+            card["imgEn"] = card.get("imgCn") or card.get("imgKr")
+        else:
+            continue
         backfilled += 1
     print("Backfilled EN images from TCGplayer: %d" % backfilled)
+
+    # 공식 갤러리에 없는 영문 한정판(K/DA·T1·월즈 번들)과 프로모
+    apply_tcg_extras(merged, order, sets)
 
     # 공식 갤러리에 없는 수동 등록 카드(한국 한정 등)를 병합
     manual = load_manual_cards()
@@ -333,14 +559,15 @@ def build():
             merged[mcode] = mc
             order.append(mcode)
     print("Merged manual cards: %d" % len(manual))
+    print("Applied card overrides: %d" % load_card_overrides(merged))
 
     # ensure set names include CN-only sets
     for code in order:
         sid = merged[code]["set"]
         sets.setdefault(sid, sid)
     # 중문판 전용 세트는 API에 세트 이름이 없어 코드만 남으므로 사람이 읽는 이름을 붙인다
-    for sid, nm in CN_ONLY_SET_NAMES.items():
-        if sets.get(sid) == sid:
+    for sid, nm in EXTRA_SET_NAMES.items():
+        if sets.get(sid) in (sid, None) and sid in {merged[c]["set"] for c in order}:
             sets[sid] = nm
 
     out = {

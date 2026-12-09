@@ -1,0 +1,100 @@
+[
+ {
+  "code": "T1A-001",
+  "nameKr": "암베사, 늑대",
+  "imgKr": "img/kr/T1A-001.webp"
+ },
+ {
+  "code": "T1A-002",
+  "nameKr": "신 짜오, 경계",
+  "imgKr": "img/kr/T1A-002.webp"
+ },
+ {
+  "code": "T1A-003",
+  "nameKr": "갈리오, 불굴",
+  "imgKr": "img/kr/T1A-003.webp"
+ },
+ {
+  "code": "T1A-004",
+  "nameKr": "미스 포츈, 해적단",
+  "imgKr": "img/kr/T1A-004.webp"
+ },
+ {
+  "code": "T1A-005",
+  "nameKr": "세라핀, 유대",
+  "imgKr": "img/kr/T1A-005.webp"
+ },
+ {
+  "code": "T1S-001",
+  "nameKr": "암베사, 늑대",
+  "imgKr": "img/kr/T1S-001.webp"
+ },
+ {
+  "code": "T1S-002",
+  "nameKr": "신 짜오, 경계",
+  "imgKr": "img/kr/T1S-002.webp"
+ },
+ {
+  "code": "T1S-003",
+  "nameKr": "갈리오, 불굴",
+  "imgKr": "img/kr/T1S-003.webp"
+ },
+ {
+  "code": "T1S-004",
+  "nameKr": "미스 포츈, 해적단",
+  "imgKr": "img/kr/T1S-004.webp"
+ },
+ {
+  "code": "T1S-005",
+  "nameKr": "세라핀, 유대",
+  "imgKr": "img/kr/T1S-005.webp"
+ },
+ {
+  "code": "KDA-K01",
+  "nameKr": "아칼리, 섬기는 이 없는 암살자"
+ },
+ {
+  "code": "KDA-K02",
+  "nameKr": "아리, 구미호"
+ },
+ {
+  "code": "KDA-K03",
+  "nameKr": "카이사, 공허의 딸"
+ },
+ {
+  "code": "KDA-K04",
+  "nameKr": "이블린, 고통스런 포옹"
+ },
+ {
+  "code": "KDA-K05",
+  "nameKr": "꽉 찬 공연장"
+ },
+ {
+  "code": "W26-001",
+  "nameEn": "Yasuo, Unforgiven",
+  "nameKr": "야스오, 용서받지 못한 자",
+  "imgEn": "@imgCn",
+  "imgEnFrom": "cn"
+ },
+ {
+  "code": "W26-002",
+  "nameEn": "Black Market",
+  "nameKr": "뉴욕시 전장",
+  "imgEn": "@imgCn",
+  "imgEnFrom": "cn"
+ },
+ {
+  "code": "W26-003",
+  "nameEn": "Cosmic Vista",
+  "nameKr": "로스앤젤레스 전장",
+  "imgEn": "@imgCn",
+  "imgEnFrom": "cn"
+ },
+ {
+  "code": "W26-004",
+  "nameEn": "Hunters' Circle",
+  "nameKr": "앨런 전장",
+  "imgEn": "@imgCn",
+  "imgEnFrom": "cn"
+ }
+]
