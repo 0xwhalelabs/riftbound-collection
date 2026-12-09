@@ -1,0 +1,31 @@
+name: Check official rules & ban list
+
+on:
+  schedule:
+    - cron: "30 21 * * *"   # 매일 06:30 KST (UTC 21:30)
+  workflow_dispatch:          # 수동 실행 버튼
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pypdf
+        run: pip install pypdf
+      - name: Check rules hub, rule PDFs and Korean notices
+        run: python rules_bot.py
+      - name: Commit if changed
+        run: |
+          git config user.name "rules-bot"
+          git config user.email "actions@github.com"
+          git add data/rules.json data/deckinfo.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: daily rules check [skip ci]"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

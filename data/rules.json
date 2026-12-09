@@ -1,0 +1,213 @@
+{
+ "docs": {
+  "en": {
+   "core": {
+    "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/news_live/5c7946f7c3b8c6e0faff85ab6dadc6d2e721ea94.pdf",
+    "updated": "October 9, 2026"
+   },
+   "tournament": {
+    "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/news_live/861752822d217edf37d9febaeaf77a7d924c1bb6.pdf",
+    "updated": "October 9, 2026"
+   }
+  },
+  "ko": {
+   "core": {
+    "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/news_live/162b6f1a4bf6711b778684336566483f4dce256c.pdf",
+    "updated": "2026년 10월 9일"
+   },
+   "tournament": {
+    "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/news_live/6e1f622e65081b2975853b603eaaef33fec74afb.pdf",
+    "updated": "2026년 10월 9일"
+   }
+  }
+ },
+ "deck": {
+  "mainMin": 40,
+  "copies": 3,
+  "signature": 3,
+  "runes": 12,
+  "hand": 4,
+  "mulligan": 2,
+  "channel": 2,
+  "draw": 1,
+  "victory": 8,
+  "battlefields": 3,
+  "secondExtraRune": true,
+  "coreUrl": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/news_live/5c7946f7c3b8c6e0faff85ab6dadc6d2e721ea94.pdf",
+  "coreUpdated": "October 9, 2026",
+  "mainExact": 40,
+  "sideboard": 10,
+  "tournamentUrl": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/news_live/861752822d217edf37d9febaeaf77a7d924c1bb6.pdf"
+ },
+ "envs": {
+  "global": {
+   "sets": [
+    "OGS",
+    "OGN",
+    "SFD",
+    "UNL",
+    "VEN",
+    "RAD"
+   ],
+   "cards": [
+    "Called Shot",
+    "Ekko, Recurrent",
+    "Draven, Vanquisher",
+    "Fight or Flight",
+    "Scrapheap",
+    "Stealthy Pursuer",
+    "Stacked Deck",
+    "Riven, Broken Blade",
+    "Zhonya’s Hourglass",
+    "Stellacorn Herder",
+    "Nocturne, Horrifying",
+    "Rhasa the Sunderer",
+    "Brynhir Thundersong",
+    "Dazzling Aurora",
+    "Baited Hook"
+   ],
+   "battlefields": [
+    "The Arena’s Greatest",
+    "Aspirant’s Climb",
+    "Dreaming Tree",
+    "Obelisk of Power",
+    "Reaver’s Row",
+    "Star Spring",
+    "Emperor’s Dais"
+   ],
+   "updated": "November 23, 2026",
+   "source": "https://playriftbound.com/en-us/rules-hub/"
+  },
+  "kr": {
+   "sets": [
+    {
+     "id": "OGN"
+    },
+    {
+     "id": "OGS"
+    },
+    {
+     "id": "SFD",
+     "from": "2026-12-11",
+     "source": "https://playriftbound.com/ko-kr/news/announcements/spiritforged-kr-launch-reveal"
+    }
+   ],
+   "cards": [],
+   "battlefields": [],
+   "scheduled": {
+    "from": "2026-12-11",
+    "cards": [
+     "Called Shot",
+     "Draven, Vanquisher",
+     "Fight or Flight",
+     "Scrapheap"
+    ],
+    "battlefields": [
+     "Dreaming Tree",
+     "Obelisk of Power",
+     "Reaver’s Row"
+    ],
+    "source": "https://playriftbound.com/ko-kr/news/announcements/kr-ban-list-nov-14/"
+   },
+   "source": "https://playriftbound.com/ko-kr/rules-hub/",
+   "notices": [
+    {
+     "title": "대한민국 카드 금지 목록 운영 안내",
+     "url": "https://playriftbound.com/ko-kr/news/announcements/kr-ban-list-nov-14/",
+     "found": "2026-11-13"
+    }
+   ],
+   "updated": "2026년 11월 23일",
+   "note": "현재까지 출시된 리프트바운드의 모든 세트는 지역 게임 상점에서 열리는 공인 대회 및 대규모 대회에서 이용하실 수 있습니다. 2028년부터, 주된 사전 구성 형식인 정규 사전 구성 형식에서 플레이할 수 있는 세트에 로테이션을 도입할 예정입니다. 대한민국 카드 금지 목록 운영 공지에서 안내드린대로, 한국에서는 11월 23일부터 오리진 시즌 종료까지, 기존에 금지되어 있던 카드와 전장을 사용할 수 있습니다."
+  }
+ },
+ "history": [
+  {
+   "date": "2026-11-23",
+   "env": "global",
+   "kind": "cards",
+   "added": [
+    "Riven, Broken Blade",
+    "Zhonya’s Hourglass",
+    "Stellacorn Herder",
+    "Nocturne, Horrifying",
+    "Rhasa the Sunderer",
+    "Brynhir Thundersong",
+    "Dazzling Aurora",
+    "Baited Hook"
+   ],
+   "removed": [],
+   "source": "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026"
+  },
+  {
+   "date": "2026-11-23",
+   "env": "global",
+   "kind": "battlefields",
+   "added": [
+    "Emperor’s Dais",
+    "Star Spring"
+   ],
+   "removed": [],
+   "source": "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026"
+  },
+  {
+   "date": "2026-11-23",
+   "env": "kr",
+   "kind": "cards",
+   "added": [],
+   "removed": [
+    "Called Shot",
+    "Draven, Vanquisher",
+    "Fight or Flight",
+    "Scrapheap"
+   ],
+   "source": "https://playriftbound.com/ko-kr/news/announcements/kr-ban-list-nov-14/"
+  },
+  {
+   "date": "2026-11-23",
+   "env": "kr",
+   "kind": "battlefields",
+   "added": [],
+   "removed": [
+    "Dreaming Tree",
+    "Obelisk of Power",
+    "Reaver’s Row"
+   ],
+   "source": "https://playriftbound.com/ko-kr/news/announcements/kr-ban-list-nov-14/"
+  }
+ ],
+ "twoVtwo": {
+  "legends": [
+   "Master Yi, Wuju Bladesman"
+  ],
+  "cards": [
+   "Called Shot",
+   "Ekko, Recurrent",
+   "Draven Vanquisher",
+   "Fight or Flight",
+   "Scrapheap",
+   "Stealthy Pursuer",
+   "Stacked Deck",
+   "Riven, Broken Blade",
+   "Zhonya’s Hourglass",
+   "Stellacorn Herder",
+   "Nocturne, Horrifying",
+   "Rhasa the Sunderer",
+   "Brynhir Thundersong",
+   "Dazzling Aurora",
+   "Baited Hook"
+  ],
+  "battlefields": [
+   "The Arena’s Greatest",
+   "Aspirant’s Climb",
+   "Dreaming Tree",
+   "Obelisk of Power",
+   "Reaver’s Row",
+   "Star Spring",
+   "Emperor’s Dais"
+  ]
+ },
+ "problems": [],
+ "changedAt": "2026-12-10",
+ "checked": "2026-12-09T17:35Z"
+}

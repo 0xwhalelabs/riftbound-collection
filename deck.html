@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>민물고래 덱 빌더 · Riftbound</title>
+<meta name="description" content="Riftbound TCG 덱 빌더 - 한국·글로벌 금지 목록 매일 자동 반영, 내 도감 보유 카드 연동, 첫 손패·멀리건 드로우 연습">
+<meta property="og:type" content="website">
+<meta property="og:title" content="민물고래 덱 빌더 · Riftbound">
+<meta property="og:description" content="한국·글로벌 환경 덱 짜기, 금지 목록 자동 반영, 보유 카드 확인, 드로우 연습">
+<meta property="og:url" content="https://www.rbwhale.com/deck">
+<meta property="og:image" content="https://www.rbwhale.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080b12">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cmsassets.rgpub.io" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  --bg: #080b12; --bg-raise: #0d121c; --card-solid: #111724; --card-hover: #151c2b;
+  --line: rgba(160,176,204,.11); --line-strong: rgba(160,176,204,.22);
+  --text: #e8ecf4; --text-2: #aab3c4; --text-3: #8590a4;
+  --gold: #f0c040; --gold-ink: #1b1504; --gold-soft: rgba(240,192,64,.12);
+  --green: #3fb950; --green-soft: rgba(63,185,80,.16); --red: #f85149; --red-soft: rgba(248,81,73,.14);
+  --r-s: 8px; --r-m: 12px; --r-l: 18px;
+  --shadow-2: 0 8px 18px rgba(0,0,0,.45), 0 22px 48px rgba(0,0,0,.35);
+  --top-h: 60px; --ease: cubic-bezier(.16,1,.3,1); --spring: cubic-bezier(.34,1.56,.64,1);
+  --wrap: 1480px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: #283247 transparent; }
+body { background: var(--bg); color: var(--text); min-height: 100vh; font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 14px; line-height: 1.5; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; caret-color: var(--gold); }
+body::before { content: ''; position: fixed; inset: 0 0 auto 0; height: 520px; pointer-events: none; z-index: -1; background: radial-gradient(900px 380px at 18% -120px, rgba(52,96,168,.16), transparent 70%), radial-gradient(700px 300px at 88% -160px, rgba(212,160,23,.08), transparent 70%); }
+::selection { background: rgba(240,192,64,.28); color: #fff; }
+::-webkit-scrollbar { width: 10px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #232c3d; border-radius: 8px; border: 2px solid var(--bg); }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+button:disabled { cursor: default; opacity: .45; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.ico { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ico.sm { width: 15px; height: 15px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* 상단 바 (도감과 같은 모양) */
+.topbar { position: sticky; top: 0; z-index: 120; height: var(--top-h); background: rgba(8,11,18,.82); backdrop-filter: saturate(140%) blur(14px); -webkit-backdrop-filter: saturate(140%) blur(14px); border-bottom: 1px solid var(--line); }
+.topbar .wrap { height: 100%; display: flex; align-items: center; gap: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; flex: none; }
+.brand img { width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-strong); }
+.brand-name { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; white-space: nowrap; }
+.brand-name em { font-style: normal; color: var(--gold); margin-left: 4px; font-weight: 700; }
+.tb-nav { display: flex; gap: 2px; }
+.tb-nav a { padding: 7px 11px; border-radius: 8px; color: var(--text-2); font-size: 13.5px; font-weight: 500; white-space: nowrap; transition: color .2s, background .2s; }
+.tb-nav a:hover { color: var(--text); background: rgba(255,255,255,.04); }
+.tb-nav a[aria-current="page"] { color: var(--text); font-weight: 650; }
+.tb-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
+.sync-dot { font-size: 12px; color: var(--text-3); white-space: nowrap; }
+.sync-dot.saving { color: var(--gold); } .sync-dot.saved { color: var(--green); } .sync-dot.err { color: var(--red); }
+.lang-sel { height: 38px; border-radius: 10px; border: 1px solid var(--line); background: #0d121c; color: var(--text-2); padding: 0 8px; font-size: 13px; }
+.rb-auth-btn { height: 38px !important; padding: 0 16px !important; border-radius: 10px !important; background: var(--gold) !important; color: var(--gold-ink) !important; font-weight: 700 !important; font-size: 13.5px !important; border: 0 !important; font-family: inherit !important; }
+.rb-auth-user .rb-auth-btn { background: rgba(255,255,255,.05) !important; color: var(--text-2) !important; border: 1px solid var(--line) !important; }
+.icon-btn { height: 38px; min-width: 38px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 10px; color: var(--text-2); border: 1px solid var(--line); background: rgba(255,255,255,.02); font-size: 13px; font-weight: 600; white-space: nowrap; transition: color .2s, border-color .2s, background .2s; }
+.icon-btn:hover, .icon-btn[aria-expanded="true"] { color: var(--text); border-color: var(--line-strong); background: rgba(255,255,255,.05); }
+.btn-gold { height: 38px; padding: 0 16px; border-radius: 10px; background: var(--gold); color: var(--gold-ink); font-weight: 750; font-size: 13.5px; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; transition: background .2s, transform .25s var(--spring); }
+.btn-gold:hover { background: #f6cf5c; } .btn-gold:active { transform: translateY(1px) scale(.98); }
+.seg { display: inline-flex; padding: 4px; gap: 2px; border-radius: 12px; background: rgba(255,255,255,.035); border: 1px solid var(--line); }
+.seg button { height: 32px; padding: 0 13px; border-radius: 9px; color: var(--text-2); font-size: 13px; font-weight: 650; white-space: nowrap; transition: color .2s, background .25s var(--ease); }
+.seg button:hover { color: var(--text); }
+.seg button.active { background: var(--gold); color: var(--gold-ink); }
+.seg.sub button.active { background: rgba(255,255,255,.1); color: var(--text); }
+.chip { height: 30px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--line); font-size: 12.5px; color: var(--text-2); background: rgba(255,255,255,.02); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: color .15s, border-color .15s, background .15s; }
+.chip:hover { color: var(--text); border-color: var(--line-strong); }
+.chip.active { color: var(--text); border-color: rgba(240,192,64,.6); background: var(--gold-soft); }
+.chip img { width: 16px; height: 16px; }
+
+/* 덱 머리말 */
+.dhead { padding: 22px 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.dname { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; background: transparent; border: 1px solid transparent; border-radius: 10px; padding: 2px 8px; margin-left: -9px; width: min(460px, 100%); outline: none; text-overflow: ellipsis; }
+.dname:hover { border-color: var(--line); } .dname:focus { border-color: rgba(240,192,64,.5); background: rgba(255,255,255,.03); }
+.dact { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.envbar { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 4px 0 16px; }
+.env-note { font-size: 12.5px; color: var(--text-3); display: flex; gap: 6px 12px; flex-wrap: wrap; align-items: center; }
+.env-note b { color: var(--text-2); font-weight: 650; }
+.env-note .warn { color: var(--gold); }
+.linkish { color: var(--text-2); text-decoration: underline; text-decoration-color: rgba(170,179,196,.35); text-underline-offset: 3px; font-size: 12.5px; }
+.linkish:hover { color: var(--text); }
+
+/* 2단 구성 */
+.builder { display: grid; grid-template-columns: minmax(0, 1fr) 392px; gap: 22px; align-items: start; padding-bottom: 70px; }
+.pool { min-width: 0; }
+.pool-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 12px; }
+.pool-search { position: relative; flex: 1 1 220px; max-width: 340px; }
+.pool-search .ico { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-3); pointer-events: none; }
+.pool-search input { width: 100%; height: 36px; padding: 0 12px 0 36px; background: rgba(255,255,255,.045); border: 1px solid var(--line); border-radius: 10px; outline: none; }
+.pool-search input:focus { border-color: rgba(240,192,64,.55); }
+.pool-filters { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 14px; align-items: center; }
+.pool-filters .sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+.cost-chip { min-width: 30px; justify-content: center; padding: 0 8px; font-weight: 700; }
+.pool-head { display: flex; align-items: baseline; gap: 10px; padding: 6px 2px 14px; }
+.pool-head h2 { font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+.pool-head p { color: var(--text-3); font-size: 13px; }
+.pool-head .cnt { margin-left: auto; color: var(--text-3); font-size: 12.5px; white-space: nowrap; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 14px 12px; }
+.grid.wide { grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); }
+.tile { position: relative; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.tile .art { position: relative; border-radius: 9px; overflow: hidden; aspect-ratio: 744 / 1039; background: #121a29; box-shadow: 0 0 0 1px rgba(255,255,255,.05), 0 6px 16px rgba(0,0,0,.35); transition: transform .35s var(--ease), box-shadow .25s; }
+.grid.wide .tile .art { aspect-ratio: 1039 / 744; }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile:hover .art { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(240,192,64,.35), 0 12px 26px rgba(0,0,0,.45); }
+.tile:active .art { transform: translateY(0) scale(.97); transition-duration: .12s; }
+.tile.in .art { box-shadow: 0 0 0 2px var(--gold), 0 10px 24px rgba(0,0,0,.45); }
+.tile .badge { position: absolute; top: 7px; left: 7px; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px; background: var(--gold); color: var(--gold-ink); font-weight: 850; font-size: 13px; display: none; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+.tile.in .badge { display: flex; animation: pop .35s var(--spring); }
+@keyframes pop { from { transform: scale(.4); } to { transform: none; } }
+.tile .minus { position: absolute; top: 7px; right: 7px; width: 28px; height: 28px; border-radius: 50%; background: rgba(8,11,18,.82); color: #fff; font-size: 18px; line-height: 1; display: none; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.18); }
+.tile.in .minus { display: flex; }
+.tile .minus:hover { background: var(--red); border-color: var(--red); }
+.tile .flag { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 7px; font-size: 11.5px; font-weight: 750; text-align: center; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.85)); pointer-events: none; }
+.tile .flag.ban { background: linear-gradient(transparent, rgba(150,20,20,.92)); }
+.tile .flag.soon { background: linear-gradient(transparent, rgba(110,80,0,.9)); }
+.tile.off { cursor: not-allowed; }
+.tile.off .art img { filter: grayscale(1) brightness(.45); }
+.tile.off:hover .art { transform: none; }
+.tile .cap { display: flex; align-items: center; gap: 6px; padding: 7px 2px 0; font-size: 12.5px; font-weight: 600; color: var(--text-2); min-width: 0; }
+.tile .cap span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile .own { margin-left: auto; flex: none; font-size: 11px; color: var(--text-3); font-weight: 600; }
+.tile .own.ok { color: var(--green); }
+.e-pip { flex: none; width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11.5px; font-weight: 800; background: #1d2638; color: #e6ecf7; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.empty { padding: 56px 20px; text-align: center; color: var(--text-3); border: 1px dashed var(--line-strong); border-radius: var(--r-l); }
+
+/* 오른쪽 덱 패널 */
+.deck { position: sticky; top: calc(var(--top-h) + 14px); max-height: calc(100vh - var(--top-h) - 28px); overflow: auto; overscroll-behavior: contain; background: linear-gradient(180deg, #121a29, #0e1420); border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--shadow-2); }
+.dk-hero { position: relative; padding: 16px; display: grid; grid-template-columns: 92px 92px 1fr; gap: 12px; align-items: end; border-bottom: 1px solid var(--line); overflow: hidden; }
+.dk-hero .bgart { position: absolute; inset: -20px; background-size: cover; background-position: 50% 25%; filter: blur(18px) saturate(1.2) brightness(.35); transform: scale(1.1); }
+.dk-hero > * { position: relative; }
+.slot { aspect-ratio: 744/1039; border-radius: 8px; overflow: hidden; border: 1px dashed var(--line-strong); display: grid; place-items: center; text-align: center; font-size: 11.5px; color: var(--text-3); padding: 6px; cursor: pointer; background: rgba(255,255,255,.02); transition: border-color .2s, transform .3s var(--ease); }
+.slot:hover { border-color: rgba(240,192,64,.6); color: var(--text-2); }
+.slot.full { border: 0; padding: 0; box-shadow: 0 8px 20px rgba(0,0,0,.5); }
+.slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slot-l { font-size: 10.5px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 5px; }
+.dk-id { min-width: 0; }
+.dk-id .nm { font-size: 15px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+.dk-id .sub { font-size: 12px; color: var(--text-2); margin-top: 3px; }
+.doms { display: flex; gap: 5px; margin-top: 8px; }
+.doms img { width: 20px; height: 20px; }
+.dk-count { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
+.dk-count div { background: #0f1521; padding: 10px 6px; text-align: center; }
+.dk-count b { display: block; font-size: 17px; font-weight: 850; letter-spacing: -.02em; }
+.dk-count b small { font-size: 12px; color: var(--text-3); font-weight: 600; }
+.dk-count b.ok { color: var(--green); } .dk-count b.bad { color: var(--gold); }
+.dk-count span { font-size: 11px; color: var(--text-3); }
+.dk-sec { padding: 14px 16px 6px; }
+.dk-sec h3 { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 750; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+.dk-sec h3 .n { color: var(--text-2); }
+.dk-sec h3 .act { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 650; color: var(--gold); font-size: 12px; }
+.curve { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; align-items: end; height: 74px; }
+.curve .b { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.curve .bar { width: 100%; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #f6d36a, #c9961c); min-height: 2px; transition: height .45s var(--ease); }
+.curve .bar.z { background: rgba(255,255,255,.08); }
+.curve .v { font-size: 10.5px; color: var(--text-2); font-weight: 700; margin-bottom: 2px; }
+.curve .k { font-size: 10.5px; color: var(--text-3); margin-top: 4px; }
+.checks { display: flex; flex-direction: column; gap: 4px; }
+.ck { display: flex; gap: 8px; font-size: 12.5px; color: var(--text-2); align-items: flex-start; }
+.ck i { flex: none; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 900; margin-top: 2px; }
+.ck.ok i { background: var(--green-soft); color: var(--green); }
+.ck.err i { background: var(--red-soft); color: var(--red); }
+.ck.warn i { background: var(--gold-soft); color: var(--gold); }
+.ck.err { color: var(--text); }
+.ck small { display: block; color: var(--text-3); font-size: 11.5px; }
+.verdict { margin: 4px 16px 2px; padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.verdict.ok { background: var(--green-soft); color: #7ee28a; }
+.verdict.bad { background: rgba(240,192,64,.1); color: var(--gold); }
+.rows { display: flex; flex-direction: column; gap: 4px; }
+.row { position: relative; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 6px 0 9px; border-radius: 9px; overflow: hidden; background: #0c111b; border: 1px solid var(--line); }
+.row .art { position: absolute; inset: 0 0 0 34%; background-size: 150% auto; background-position: 50% 24%; opacity: .5; -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%); mask-image: linear-gradient(90deg, transparent, #000 55%); pointer-events: none; }
+.row > *:not(.art) { position: relative; }
+.row .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; font-size: 13px; text-shadow: 0 1px 3px #000; cursor: default; }
+.row .tg { flex: none; font-size: 10.5px; font-weight: 750; padding: 2px 6px; border-radius: 6px; background: rgba(8,11,18,.75); color: var(--gold); }
+.row .tg.r { color: #ff8f8a; }
+.row .tg.m { color: var(--text-2); }
+.row .q { flex: none; display: flex; align-items: center; gap: 2px; background: rgba(8,11,18,.72); border-radius: 8px; padding: 2px; }
+.row .q button { width: 24px; height: 24px; border-radius: 6px; color: var(--text-2); font-size: 15px; line-height: 1; }
+.row .q button:hover { background: rgba(255,255,255,.1); color: #fff; }
+.row .q b { min-width: 18px; text-align: center; font-size: 13px; }
+.row.bad { border-color: rgba(248,81,73,.5); }
+.row.flash { animation: flash .6s var(--ease); }
+@keyframes flash { from { background: rgba(240,192,64,.35); } to { background: #0c111b; } }
+.mini-empty { padding: 12px; border: 1px dashed var(--line-strong); border-radius: 9px; color: var(--text-3); font-size: 12.5px; text-align: center; cursor: pointer; }
+.mini-empty:hover { color: var(--text-2); border-color: rgba(240,192,64,.5); }
+.runes { display: flex; flex-direction: column; gap: 6px; }
+.rune { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 9px; background: #0c111b; border: 1px solid var(--line); }
+.rune img { width: 24px; height: 24px; }
+.rune .nm { flex: 1; font-weight: 650; font-size: 13px; }
+.rune .q { display: flex; align-items: center; gap: 2px; }
+.rune .q button { width: 26px; height: 26px; border-radius: 7px; color: var(--text-2); font-size: 15px; }
+.rune .q button:hover { background: rgba(255,255,255,.08); color: #fff; }
+.rune .q b { min-width: 22px; text-align: center; font-size: 14px; }
+.own-box { margin: 10px 16px 16px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid var(--line); font-size: 12.5px; color: var(--text-2); }
+.own-box b { color: var(--text); }
+.own-box .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.07); overflow: hidden; margin: 8px 0 6px; }
+.own-box .bar i { display: block; height: 100%; background: linear-gradient(90deg, #3fb950, #8be28a); border-radius: 3px; transition: width .5s var(--ease); }
+.own-box .gold { color: var(--gold); font-weight: 750; }
+
+/* 팝오버 / 모달 / 토스트 */
+.pop { position: fixed; z-index: 300; min-width: 260px; max-width: calc(100vw - 20px); max-height: calc(100vh - 90px); overflow: auto; background: #121826; border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: var(--shadow-2); padding: 8px; display: none; }
+.pop.show { display: block; animation: popIn .22s var(--ease); }
+@keyframes popIn { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+.pop-title { font-size: 12px; font-weight: 700; color: var(--text-3); padding: 6px 10px 8px; }
+.dl-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; cursor: pointer; }
+.dl-item:hover, .dl-item.cur { background: rgba(255,255,255,.05); }
+.dl-item .th { width: 42px; height: 42px; border-radius: 9px; background: #1a2232 center 22% / 150% auto; flex: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.dl-item .tx { flex: 1; min-width: 0; }
+.dl-item .tx b { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl-item .tx span { font-size: 11.5px; color: var(--text-3); }
+.dl-item .ac { display: flex; gap: 2px; }
+.dl-item .ac button { width: 28px; height: 28px; border-radius: 7px; color: var(--text-3); display: grid; place-items: center; }
+.dl-item .ac button:hover { color: var(--text); background: rgba(255,255,255,.08); }
+.ok-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; background: var(--gold); vertical-align: 1px; }
+.ok-dot.ok { background: var(--green); }
+.modal { position: fixed; inset: 0; z-index: 400; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(3,5,11,.74); backdrop-filter: blur(6px); }
+.modal.show { display: flex; animation: fade .2s; }
+@keyframes fade { from { opacity: 0; } }
+.mbox { width: 100%; max-width: 620px; max-height: calc(100vh - 40px); overflow: auto; background: #0f1520; border: 1px solid var(--line-strong); border-radius: 18px; box-shadow: var(--shadow-2); padding: 20px; position: relative; }
+.mbox h2 { font-size: 18px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 4px; }
+.mbox p.help { font-size: 12.5px; color: var(--text-3); margin-bottom: 12px; }
+.mbox textarea { width: 100%; height: 330px; resize: vertical; background: #0a0e16; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: 13px/1.6 ui-monospace, Consolas, 'D2Coding', monospace; color: var(--text); outline: none; }
+.mbox textarea:focus { border-color: rgba(240,192,64,.5); }
+.mbox .row-btns { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+.mbox .x { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 8px; color: var(--text-3); display: grid; place-items: center; }
+.mbox .x:hover { color: var(--text); background: rgba(255,255,255,.06); }
+.rules-list { font-size: 13px; color: var(--text-2); display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; margin: 8px 0 16px; }
+.rules-list b { color: var(--text); text-align: right; }
+.ban-names { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+.ban-names span { padding: 4px 9px; border-radius: 7px; background: var(--red-soft); color: #ffb3ae; font-size: 12.5px; }
+.ban-names span.soon { background: rgba(240,192,64,.12); color: var(--gold); }
+.mbox h4 { font-size: 13px; font-weight: 750; margin-top: 6px; }
+.hist { font-size: 12.5px; color: var(--text-2); display: flex; flex-direction: column; gap: 6px; margin: 8px 0 14px; }
+.hist div b { color: var(--text); }
+.toast { position: fixed; left: 50%; bottom: 28px; z-index: 600; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: #1b2232; border: 1px solid var(--line-strong); color: var(--text); padding: 11px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow-2); transition: opacity .25s, transform .4s var(--spring); max-width: calc(100vw - 30px); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.bad { border-color: rgba(248,81,73,.55); }
+#peek { position: fixed; z-index: 500; width: 300px; pointer-events: none; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.7); display: none; }
+#peek.wide { width: 420px; }
+#peek img { width: 100%; display: block; }
+#peek.show { display: block; animation: popIn .18s var(--ease); }
+
+/* 드로우 연습 */
+.prac { position: fixed; inset: 0; z-index: 450; display: none; flex-direction: column; background: radial-gradient(1200px 600px at 50% 120%, rgba(240,192,64,.08), transparent 60%), #070a11; }
+.prac.show { display: flex; animation: fade .25s; }
+.pr-top { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.pr-top h2 { font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+.pr-top .dn { color: var(--text-3); font-size: 13px; }
+.pr-top .sp { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.pr-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 220px minmax(0, 1fr) 300px; }
+.pr-side { padding: 16px; border-right: 1px solid var(--line); overflow: auto; display: flex; flex-direction: column; gap: 14px; }
+.pr-side.r { border-right: 0; border-left: 1px solid var(--line); }
+.zone-l { font-size: 11px; font-weight: 750; color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+.zone img { width: 100%; border-radius: 9px; display: block; box-shadow: 0 8px 22px rgba(0,0,0,.5); }
+.zone .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pr-main { min-width: 0; display: flex; flex-direction: column; padding: 18px 24px; overflow: auto; gap: 14px; }
+.pr-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pr-status .turn { font-size: 22px; font-weight: 850; letter-spacing: -.03em; }
+.pr-status .pill { padding: 5px 10px; border-radius: 8px; background: rgba(255,255,255,.05); border: 1px solid var(--line); font-size: 12.5px; color: var(--text-2); }
+.pr-status .pill b { color: var(--text); }
+.pr-hint { font-size: 14px; color: var(--gold); font-weight: 650; }
+.hand { display: flex; flex-wrap: wrap; gap: 12px; align-content: flex-start; }
+.hcard { width: clamp(108px, 12vw, 168px); cursor: pointer; position: relative; transition: transform .35s var(--spring), filter .2s; }
+.hcard img { width: 100%; border-radius: 9px; display: block; box-shadow: 0 10px 24px rgba(0,0,0,.55); }
+.hcard:hover { transform: translateY(-6px); }
+.hcard.sel { transform: translateY(-14px) rotate(-2deg); }
+.hcard.sel::after { content: ''; position: absolute; inset: -3px; border-radius: 11px; box-shadow: 0 0 0 3px var(--gold), 0 0 26px rgba(240,192,64,.45); pointer-events: none; }
+.hcard.new { animation: deal .55s var(--spring) both; }
+@keyframes deal { from { opacity: 0; transform: translate(40px, -30px) rotate(8deg) scale(.8); } }
+.hcard .tag { position: absolute; top: 6px; left: 6px; font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: var(--gold); color: var(--gold-ink); }
+.played { display: flex; flex-wrap: wrap; gap: 6px; }
+.played img { width: 64px; border-radius: 6px; opacity: .85; }
+.rune-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.rune-row .rn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 9px; background: rgba(255,255,255,.04); border: 1px solid var(--line); font-size: 12.5px; font-weight: 650; }
+.rune-row .rn img { width: 18px; height: 18px; }
+.rune-row .rn.new { animation: pop .4s var(--spring); }
+.pr-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.prob { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.prob th { text-align: right; font-weight: 650; color: var(--text-3); font-size: 11.5px; padding: 0 0 6px 6px; }
+.prob th:first-child { text-align: left; padding-left: 0; }
+.prob td { padding: 5px 0 5px 6px; text-align: right; border-top: 1px solid var(--line); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.prob td:first-child { text-align: left; padding-left: 0; color: var(--text); max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prob td.hi { color: var(--green); font-weight: 700; }
+.pr-note { font-size: 12px; color: var(--text-3); line-height: 1.6; }
+
+/* 모바일 */
+.mtabs { display: none; }
+@media (max-width: 1080px) {
+  .builder { grid-template-columns: minmax(0, 1fr) 340px; }
+  .tb-nav a { padding: 7px 8px; }
+}
+@media (max-width: 900px) {
+  .wrap { padding: 0 14px; }
+  .tb-nav { display: none; }
+  .sync-dot { display: none; }
+  .brand-name em { display: none; }
+  .tb-actions { gap: 6px; }
+  .lang-sel { padding: 0 4px; }
+  .builder { grid-template-columns: 1fr; padding-bottom: 96px; }
+  .deck { position: static; max-height: none; display: none; }
+  body.show-deck .deck { display: block; }
+  body.show-deck .pool { display: none; }
+  .mtabs { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 200; gap: 6px; padding: 6px; border-radius: 16px; background: rgba(18,24,38,.94); border: 1px solid var(--line-strong); box-shadow: var(--shadow-2); backdrop-filter: blur(10px); }
+  .mtabs button { flex: 1; height: 44px; border-radius: 11px; font-weight: 750; color: var(--text-2); }
+  .mtabs button.active { background: var(--gold); color: var(--gold-ink); }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px 9px; }
+  .grid.wide { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .dname { font-size: 21px; }
+  .dact { margin-left: 0; width: 100%; }
+  .dact .lbl { display: none; }
+  .pr-body { grid-template-columns: 1fr; overflow: auto; }
+  .pr-side { border: 0; border-bottom: 1px solid var(--line); }
+  .pr-side.r { border: 0; border-top: 1px solid var(--line); }
+  .pr-side:not(.r) { flex-direction: row; gap: 10px; }
+  .pr-side:not(.r) .zone { flex: 1; }
+  .pr-main { overflow: visible; }
+  .hcard { width: calc(25% - 9px); }
+  .toast { bottom: 90px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+footer.foot { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--text-3); font-size: 12px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="11" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="민물고래 홈"><img src="/profile.png" alt="" width="32" height="32"><span class="brand-name" id="brandName">민물고래<em>덱 빌더</em></span></a>
+    <nav class="tb-nav" aria-label="사이트 메뉴">
+      <a href="/collection" id="navCollection">카드 도감</a>
+      <a href="/deck" aria-current="page" id="navDeck">덱 빌더</a>
+      <a href="/fortune" id="navFortune">오늘의 카드 운세</a>
+      <a href="/t1korean" id="navT1">T1 한국판 시리얼</a>
+    </nav>
+    <div class="tb-actions">
+      <span class="sync-dot" id="syncDot" aria-live="polite"></span>
+      <select class="lang-sel" id="langSel" aria-label="언어">
+        <option value="kr">한국어</option><option value="en">English</option><option value="cn">中文</option>
+      </select>
+      <span data-rb-auth></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="dhead">
+    <input class="dname" id="deckName" maxlength="40" spellcheck="false" aria-label="덱 이름">
+    <div class="dact">
+      <button class="icon-btn" id="myDecksBtn" aria-haspopup="true" aria-expanded="false"><svg class="ico"><use href="#i-folder"/></svg><span class="lbl" id="myDecksLbl">내 덱</span></button>
+      <button class="icon-btn" id="newBtn"><svg class="ico"><use href="#i-plus"/></svg><span class="lbl" id="newLbl">새 덱</span></button>
+      <button class="icon-btn" id="shareBtn"><svg class="ico"><use href="#i-link"/></svg><span class="lbl" id="shareLbl">링크 복사</span></button>
+      <button class="icon-btn" id="textBtn"><svg class="ico"><use href="#i-doc"/></svg><span class="lbl" id="textLbl">텍스트</span></button>
+      <button class="icon-btn" id="importBtn"><svg class="ico"><use href="#i-up"/></svg><span class="lbl" id="importLbl">가져오기</span></button>
+      <button class="btn-gold" id="practiceBtn"><svg class="ico"><use href="#i-cards"/></svg><span id="practiceLbl">드로우 연습</span></button>
+    </div>
+  </section>
+  <div class="envbar">
+    <div class="seg" id="envSeg"><button data-env="kr" id="envKr">한국 환경</button><button data-env="global" id="envGlobal">글로벌 환경</button></div>
+    <div class="env-note" id="envNote"></div>
+  </div>
+
+  <div class="builder">
+    <section class="pool" id="poolPane">
+      <div class="pool-bar">
+        <div class="seg sub" id="poolTabs">
+          <button data-pool="legend" id="tabLegend">전설</button>
+          <button data-pool="champion" id="tabChamp">챔피언</button>
+          <button data-pool="main" id="tabMain">본 덱 카드</button>
+          <button data-pool="battlefield" id="tabBf">전장</button>
+        </div>
+        <div class="pool-search"><svg class="ico sm"><use href="#i-search"/></svg><input id="poolSearch" type="search" autocomplete="off" enterkeyhint="search"></div>
+      </div>
+      <div class="pool-filters" id="poolFilters"></div>
+      <div class="pool-head" id="poolHead"></div>
+      <div class="grid" id="poolGrid"></div>
+    </section>
+    <aside class="deck" id="deckPane" aria-label="덱"></aside>
+  </div>
+</main>
+<footer class="foot"><div class="wrap" id="footTxt"></div></footer>
+
+<nav class="mtabs" id="mtabs"><button data-m="pool" class="active" id="mTabCards">카드</button><button data-m="deck" id="mTabDeck">덱</button></nav>
+
+<div class="pop" id="decksPop" role="menu" style="width:340px"></div>
+<div class="modal" id="textModal" role="dialog" aria-modal="true"><div class="mbox" id="textBox"></div></div>
+<div class="modal" id="rulesModal" role="dialog" aria-modal="true"><div class="mbox" id="rulesBox"></div></div>
+<div class="prac" id="prac" role="dialog" aria-modal="true"></div>
+<div id="peek"><img alt=""></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="/firebase-config.js"></script>
+<script>
+// 화면 언어: 도감과 같은 설정(rb_print) 사용, 처음이면 브라우저 언어
+const PRINT_UI = { en: 'en', kr: 'ko', cn: 'zh' };
+let UI = PRINT_UI[localStorage.getItem('rb_print')] || (/^ko/i.test(navigator.language) ? 'ko' : /^zh/i.test(navigator.language) ? 'zh' : 'en');
+window.LANG = UI === 'ko' ? 'ko' : 'en';   // 로그인 창 언어
+document.documentElement.lang = UI === 'zh' ? 'zh-CN' : UI;
+</script>
+<script src="/auth-widget.js"></script>
+<script>
+'use strict';
+// ================= 문구 =================
+const STR = {
+  ko: {
+    brand: '덱 빌더', navCollection: '카드 도감', navDeck: '덱 빌더', navFortune: '오늘의 카드 운세', navT1: 'T1 한국판 시리얼',
+    envKr: '한국 환경', envGlobal: '글로벌 환경', myDecks: '내 덱', newDeck: '새 덱', share: '링크 복사', text: '텍스트', import: '가져오기', practice: '드로우 연습',
+    tabLegend: '전설', tabChamp: '챔피언', tabMain: '본 덱 카드', tabBf: '전장', search: '카드 이름 검색',
+    all: '전체', unit: '유닛', spell: '주문', gear: '장비', signature: '시그니처', champion: '챔피언',
+    ownedOnly: '보유 카드만', target: '넣을 곳', toMain: '본 덱', toSide: '사이드보드',
+    hLegend: '전설을 고르세요', sLegend: '전설의 두 도메인이 덱에 넣을 수 있는 카드를 정해요.',
+    hChamp: '선택 챔피언을 고르세요', sChamp: '전설과 같은 챔피언의 챔피언 유닛만 고를 수 있어요. 게임 시작 때 챔피언 구역에 놓여요.',
+    hMain: '본 덱 카드', sMain: '클릭해서 넣고, 우클릭이나 − 로 빼요.', hBf: '전장 3장', sBf: '서로 다른 전장 3장을 고르세요. 게임마다 1장을 써요.',
+    nCards: '{n}종', legendFirst: '먼저 전설을 고르세요', champFirst: '먼저 챔피언을 고르세요',
+    legend: '전설', chosenChamp: '선택 챔피언', pickLegend: '전설 고르기', pickChamp: '챔피언 고르기',
+    mainDeck: '본 덱', runes: '룬', battlefields: '전장', sideboard: '사이드보드', sigs: '시그니처',
+    units: '유닛', spells: '주문', gears: '장비', curve: '에너지 곡선', rules: '덱 규칙 확인',
+    ckLegend: '전설 1장', ckChamp: '선택 챔피언 (전설과 같은 챔피언)', ckMain: '본 덱 {n}장 이상 (챔피언 포함)', ckExact: '대회: 본 덱 정확히 {n}장',
+    ckCopies: '같은 이름 {n}장까지 (고유 1장)', ckSig: '시그니처 합계 {n}장까지', ckDomain: '전설 도메인 안의 카드만', ckRunes: '룬 {n}장', ckBf: '서로 다른 전장 {n}장',
+    ckBan: '금지 카드 없음', ckLegal: '이 환경에서 쓸 수 있는 세트', ckSide: '사이드보드 {n}장까지', ckSoon: '{d}부터 쓸 수 있는 카드 포함',
+    vOk: '대회 규정을 모두 지켰어요', vBad: '고칠 곳 {n}개', over: '초과',
+    own: '내 보유 카드로 확인', ownLine: '필요한 {b}장 중 <b>{a}장</b> 보유', missLine: '부족 {n}장', missVal: '영문판 시세로 약 <span class="gold">{v}</span>',
+    ownAll: '덱에 필요한 카드를 모두 가지고 있어요!', ownNone: '도감에 카드를 등록하면 부족한 카드와 가격을 알려드려요.', goCollection: '도감 열기',
+    ban: '금지', banSoon: '{d}부터 금지', soon: '{d} 출시', off: '도메인 밖', sideTag: '사이드',
+    tMax: '같은 이름은 {n}장까지예요', tUnique: '고유 카드는 1장만 넣을 수 있어요', tSig: '시그니처는 합계 {n}장까지예요', tIdentity: '전설 도메인 밖의 카드예요', tBan: '이 환경에서 금지된 카드예요',
+    tBfMax: '전장은 {n}장까지예요', tBfDup: '같은 전장은 1장만', tLink: '공유 링크를 복사했어요', tCopied: '복사했어요', tImported: '덱을 불러왔어요 ({n}장)', tMiss: '못 찾은 줄: {l}',
+    tShared: '공유받은 덱을 내 덱에 추가했어요', tSideMax: '사이드보드는 {n}장까지예요', tRuneMax: '룬은 {n}장까지예요', tChampRow: '선택 챔피언 1장은 챔피언 구역에 고정돼요', tLegendSet: '전설을 골랐어요. 이제 챔피언을 고르세요', tChampSet: '챔피언을 골랐어요. 이제 본 덱 카드를 넣으세요', tDeleted: '덱을 지웠어요',
+    legendChange: '전설을 바꾸면 도메인 밖의 카드와 챔피언이 규칙 위반으로 표시돼요. 바꿀까요?', delConfirm: '“{n}” 덱을 지울까요? 되돌릴 수 없어요.',
+    defaultName: '새 덱', deckOf: '{n} 덱', noDecks: '저장된 덱이 없어요', dup: '복제', del: '삭제', copySuffix: ' (사본)',
+    syncLocal: '이 기기에 저장됨', syncSaving: '저장 중…', syncSaved: '계정에 저장됨', syncErr: '계정 저장 실패 · 이 기기에는 저장됨',
+    mCards: '카드', mDeck: '덱 {n}', noResults: '조건에 맞는 카드가 없어요',
+    rulesBtn: '규칙·금지 목록', checked: '공식 사이트 매일 자동 확인 · 마지막 {d}', setsNow: '사용 세트', banCount: '금지 카드 {a} · 전장 {b}', banNone: '금지 카드 없음', schedNote: '{d}부터 금지 {n}장 적용 예정',
+    rulesTitle: '규칙 · 금지 목록', deckRules: '덱 구성 규칙', rMain: '본 덱 (챔피언 포함)', rMainV: '{a}장 이상 · 대회는 정확히 {b}장', rCopies: '같은 이름', rCopiesV: '{n}장까지 (고유 키워드는 1장)', rSig: '시그니처 카드', rSigV: '합계 {n}장까지 · 전설과 같은 챔피언', rRunes: '룬 덱', rRunesV: '{n}장 · 전설의 도메인', rBf: '전장', rBfV: '서로 다른 {n}장', rSide: '사이드보드', rSideV: '{n}장까지 (대회)',
+    rHand: '첫 손패', rHandV: '{n}장 · 멀리건 {m}장까지', rTurn: '매 턴', rTurnV: '룬 {c}장 채널 · {d}장 뽑기 · 후공 첫 턴 룬 +1', rWin: '승리', rWinV: '{n}점',
+    banCards: '금지 카드', banBfs: '금지 전장', none: '없음', recent: '최근 변경', added: '금지', removed: '해제', setAdded: '세트 추가', src: '출처', coreDoc: '핵심 규칙 PDF ({d})', tourDoc: '대회 규정 PDF',
+    textTitle: '덱 텍스트', textHelp: '다른 사이트나 친구에게 그대로 붙여넣을 수 있어요.', copy: '복사', importTitle: '덱 가져오기', importHelp: '“3 카드 이름” 형식의 덱 목록을 붙여넣으세요. 영문·한글·중문 이름과 카드 번호(OGN-066)를 모두 알아봐요.', importDo: '새 덱으로 불러오기', close: '닫기',
+    pracTitle: '드로우 연습', first: '선공', second: '후공', restart: '다시 섞기', mullHint: '바꿀 카드를 {n}장까지 고르세요', mullDo: '{n}장 바꾸기', keep: '그대로 시작', nextTurn: '다음 턴', drawOne: '1장 더 뽑기',
+    turnN: '{n}턴', mulligan: '멀리건', deckLeft: '덱 <b>{n}</b>장', handN: '손패 <b>{n}</b>장', runesN: '룬 <b>{n}</b>', runesCh: '채널한 룬', champZone: '챔피언 구역', legendZone: '전설', bfZone: '이번 게임 전장 (무작위)', played: '사용한 카드',
+    probTitle: '카드별 뽑힐 확률', probOpen: '첫 손패', probT3: '3턴까지', needChamp: '드로우 연습에는 선택 챔피언과 본 덱 카드가 필요해요',
+    pracNote: '공식 규칙대로: 첫 손패 4장 → 멀리건(최대 2장, 바꾼 카드는 덱 맨 아래) → 매 턴 룬 2장 채널 · 1장 뽑기 · 후공은 첫 턴에 룬 1장 더. 손패를 누르면 사용한 카드로 옮겨요.',
+    probNote: '3턴까지 = 첫 손패 4장 + 3번 뽑기, 멀리건 없이 계산',
+    foot: '민물고래 덱 빌더는 Riot Games의 “Legal Jibber Jabber” 정책에 따라 만든 비공식 팬 프로젝트입니다. 카드 이름과 이미지는 Riot Games 저작물입니다. 금지 목록과 규칙은 공식 사이트에서 매일 확인합니다.'
+  },
+  en: {
+    brand: 'Deck Builder', navCollection: 'Collection', navDeck: 'Deck Builder', navFortune: 'Daily card fortune', navT1: 'T1 Korean serials',
+    envKr: 'Korea', envGlobal: 'Global', myDecks: 'My decks', newDeck: 'New deck', share: 'Copy link', text: 'Text', import: 'Import', practice: 'Draw practice',
+    tabLegend: 'Legend', tabChamp: 'Champion', tabMain: 'Main deck', tabBf: 'Battlefields', search: 'Search cards',
+    all: 'All', unit: 'Unit', spell: 'Spell', gear: 'Gear', signature: 'Signature', champion: 'Champion',
+    ownedOnly: 'Owned only', target: 'Add to', toMain: 'Main', toSide: 'Sideboard',
+    hLegend: 'Choose your Legend', sLegend: 'Its two domains decide which cards your deck can use.',
+    hChamp: 'Choose your Chosen Champion', sChamp: 'A champion unit with the same champion as your Legend. It starts in the Champion Zone.',
+    hMain: 'Main deck cards', sMain: 'Click to add, right-click or − to remove.', hBf: '3 Battlefields', sBf: 'Pick 3 different battlefields. One is used each game.',
+    nCards: '{n} cards', legendFirst: 'Choose a Legend first', champFirst: 'Choose a Champion first',
+    legend: 'Legend', chosenChamp: 'Chosen Champion', pickLegend: 'Choose Legend', pickChamp: 'Choose Champion',
+    mainDeck: 'Main', runes: 'Runes', battlefields: 'Battlefields', sideboard: 'Sideboard', sigs: 'Signature',
+    units: 'Units', spells: 'Spells', gears: 'Gear', curve: 'Energy curve', rules: 'Deck check',
+    ckLegend: '1 Legend', ckChamp: 'Chosen Champion matches the Legend', ckMain: 'Main deck {n}+ cards (incl. champion)', ckExact: 'Tournaments: exactly {n} cards',
+    ckCopies: 'Up to {n} copies per name (Unique: 1)', ckSig: 'Up to {n} Signature cards in total', ckDomain: 'Cards within the Legend\'s domains', ckRunes: '{n} runes', ckBf: '{n} different battlefields',
+    ckBan: 'No banned cards', ckLegal: 'Sets legal in this region', ckSide: 'Sideboard up to {n}', ckSoon: 'Includes cards legal from {d}',
+    vOk: 'Tournament legal', vBad: '{n} issues to fix', over: 'over',
+    own: 'Check with my collection', ownLine: 'You own <b>{a}</b> of {b} cards', missLine: '{n} missing', missVal: 'about <span class="gold">{v}</span> at EN market',
+    ownAll: 'You own every card in this deck!', ownNone: 'Add cards to your collection to see what you are missing.', goCollection: 'Open collection',
+    ban: 'Banned', banSoon: 'Banned from {d}', soon: 'Out {d}', off: 'Off-domain', sideTag: 'Side',
+    tMax: 'Max {n} copies per name', tUnique: 'Unique: only 1 copy', tSig: 'Max {n} Signature cards in total', tIdentity: 'Outside your Legend\'s domains', tBan: 'Banned in this region',
+    tBfMax: 'Max {n} battlefields', tBfDup: 'Battlefields must be different', tLink: 'Share link copied', tCopied: 'Copied', tImported: 'Deck imported ({n} cards)', tMiss: 'Not found: {l}',
+    tShared: 'Shared deck added to My decks', tSideMax: 'Sideboard max {n}', tRuneMax: 'Max {n} runes', tChampRow: 'One copy of your Chosen Champion stays in the Champion Zone', tLegendSet: 'Legend set. Now choose a champion', tChampSet: 'Champion set. Now add main deck cards', tDeleted: 'Deck deleted',
+    legendChange: 'Changing the Legend will flag off-domain cards and the champion. Continue?', delConfirm: 'Delete “{n}”? This cannot be undone.',
+    defaultName: 'New deck', deckOf: '{n} deck', noDecks: 'No saved decks yet', dup: 'Duplicate', del: 'Delete', copySuffix: ' (copy)',
+    syncLocal: 'Saved on this device', syncSaving: 'Saving…', syncSaved: 'Saved to account', syncErr: 'Account save failed · saved on device',
+    mCards: 'Cards', mDeck: 'Deck {n}', noResults: 'No cards match',
+    rulesBtn: 'Rules & bans', checked: 'Checked daily on the official site · last {d}', setsNow: 'Sets', banCount: '{a} cards · {b} battlefields banned', banNone: 'No bans', schedNote: '{n} bans apply from {d}',
+    rulesTitle: 'Rules & ban list', deckRules: 'Deck construction', rMain: 'Main deck (incl. champion)', rMainV: '{a}+ · exactly {b} in tournaments', rCopies: 'Same name', rCopiesV: 'up to {n} (Unique: 1)', rSig: 'Signature cards', rSigV: 'up to {n} total, same champion', rRunes: 'Rune deck', rRunesV: '{n}, Legend\'s domains', rBf: 'Battlefields', rBfV: '{n} different', rSide: 'Sideboard', rSideV: 'up to {n} (tournaments)',
+    rHand: 'Opening hand', rHandV: '{n} · mulligan up to {m}', rTurn: 'Each turn', rTurnV: 'channel {c} runes · draw {d} · second player +1 rune turn 1', rWin: 'Victory', rWinV: '{n} points',
+    banCards: 'Banned cards', banBfs: 'Banned battlefields', none: 'None', recent: 'Recent changes', added: 'banned', removed: 'unbanned', setAdded: 'set added', src: 'Source', coreDoc: 'Core Rules PDF ({d})', tourDoc: 'Tournament Rules PDF',
+    textTitle: 'Deck text', textHelp: 'Paste it anywhere — other sites or friends.', copy: 'Copy', importTitle: 'Import a deck', importHelp: 'Paste a list like “3 Card Name”. English, Korean and Chinese names and card numbers (OGN-066) all work.', importDo: 'Import as new deck', close: 'Close',
+    pracTitle: 'Draw practice', first: 'On the play', second: 'On the draw', restart: 'Reshuffle', mullHint: 'Pick up to {n} cards to mulligan', mullDo: 'Mulligan {n}', keep: 'Keep', nextTurn: 'Next turn', drawOne: 'Draw 1',
+    turnN: 'Turn {n}', mulligan: 'Mulligan', deckLeft: 'Deck <b>{n}</b>', handN: 'Hand <b>{n}</b>', runesN: 'Runes <b>{n}</b>', runesCh: 'Channeled runes', champZone: 'Champion Zone', legendZone: 'Legend', bfZone: 'Battlefield this game (random)', played: 'Played',
+    probTitle: 'Draw odds per card', probOpen: 'Opening', probT3: 'By turn 3', needChamp: 'Draw practice needs a Chosen Champion and main deck cards',
+    pracNote: 'Official flow: draw 4 → mulligan up to 2 (they go to the bottom) → each turn channel 2 runes and draw 1; the second player channels 1 extra rune on turn 1. Tap a card in hand to play it.',
+    probNote: 'By turn 3 = opening 4 + 3 draws, no mulligan',
+    foot: 'RBWHALE Deck Builder is an unofficial fan project under Riot Games\' “Legal Jibber Jabber” policy. Card names and images belong to Riot Games. Ban lists and rules are checked on the official site every day.'
+  },
+  zh: {
+    brand: '卡组构筑', navCollection: '卡牌图鉴', navDeck: '卡组构筑', navFortune: '今日卡牌运势', navT1: 'T1 韩文版序列号',
+    envKr: '韩国环境', envGlobal: '国际环境', myDecks: '我的卡组', newDeck: '新卡组', share: '复制链接', text: '文本', import: '导入', practice: '抽牌练习',
+    tabLegend: '传奇', tabChamp: '英雄', tabMain: '主卡组', tabBf: '战场', search: '搜索卡牌',
+    all: '全部', unit: '单位', spell: '法术', gear: '装备', signature: '专属', champion: '英雄',
+    ownedOnly: '只看已拥有', target: '加入', toMain: '主卡组', toSide: '备牌',
+    hLegend: '选择传奇', sLegend: '传奇的两个领域决定卡组可用的卡牌。', hChamp: '选择指定英雄', sChamp: '只能选择与传奇相同英雄的英雄单位，开局放在英雄区。',
+    hMain: '主卡组卡牌', sMain: '点击加入，右键或 − 移除。', hBf: '3 张战场', sBf: '选择 3 张不同的战场，每局使用 1 张。',
+    nCards: '{n} 种', legendFirst: '请先选择传奇', champFirst: '请先选择英雄',
+    legend: '传奇', chosenChamp: '指定英雄', pickLegend: '选择传奇', pickChamp: '选择英雄',
+    mainDeck: '主卡组', runes: '符文', battlefields: '战场', sideboard: '备牌', sigs: '专属',
+    units: '单位', spells: '法术', gears: '装备', curve: '费用曲线', rules: '卡组检查',
+    ckLegend: '1 张传奇', ckChamp: '指定英雄与传奇一致', ckMain: '主卡组至少 {n} 张（含英雄）', ckExact: '比赛：主卡组正好 {n} 张',
+    ckCopies: '同名最多 {n} 张（唯一：1 张）', ckSig: '专属卡合计最多 {n} 张', ckDomain: '只用传奇领域内的卡', ckRunes: '{n} 张符文', ckBf: '{n} 张不同战场',
+    ckBan: '没有禁卡', ckLegal: '本地区可用的系列', ckSide: '备牌最多 {n} 张', ckSoon: '含 {d} 起可用的卡',
+    vOk: '符合比赛规则', vBad: '需修改 {n} 处', over: '超出',
+    own: '对照我的图鉴', ownLine: '共需 {b} 张，已拥有 <b>{a}</b> 张', missLine: '缺 {n} 张', missVal: '按英文版市价约 <span class="gold">{v}</span>',
+    ownAll: '这套卡组的卡你全都有！', ownNone: '在图鉴登记卡牌后会显示缺少的卡和价格。', goCollection: '打开图鉴',
+    ban: '禁用', banSoon: '{d} 起禁用', soon: '{d} 发售', off: '领域外', sideTag: '备牌',
+    tMax: '同名最多 {n} 张', tUnique: '唯一卡只能放 1 张', tSig: '专属卡合计最多 {n} 张', tIdentity: '不在传奇的领域内', tBan: '本地区禁用',
+    tBfMax: '战场最多 {n} 张', tBfDup: '战场不能重复', tLink: '已复制分享链接', tCopied: '已复制', tImported: '已导入卡组（{n} 张）', tMiss: '未找到：{l}',
+    tShared: '已把分享的卡组加入我的卡组', tSideMax: '备牌最多 {n} 张', tRuneMax: '符文最多 {n} 张', tChampRow: '1 张指定英雄固定在英雄区', tLegendSet: '已选传奇，请选择英雄', tChampSet: '已选英雄，请加入主卡组卡牌', tDeleted: '已删除卡组',
+    legendChange: '更换传奇后，领域外的卡和英雄会被标为违规。确定吗？', delConfirm: '删除“{n}”？无法恢复。',
+    defaultName: '新卡组', deckOf: '{n} 卡组', noDecks: '还没有保存的卡组', dup: '复制', del: '删除', copySuffix: '（副本）',
+    syncLocal: '已保存在本设备', syncSaving: '保存中…', syncSaved: '已保存到账号', syncErr: '账号保存失败 · 已存本设备',
+    mCards: '卡牌', mDeck: '卡组 {n}', noResults: '没有符合条件的卡',
+    rulesBtn: '规则与禁卡', checked: '每天自动检查官网 · 最近 {d}', setsNow: '可用系列', banCount: '禁卡 {a} · 战场 {b}', banNone: '没有禁卡', schedNote: '{d} 起禁用 {n} 张',
+    rulesTitle: '规则与禁卡表', deckRules: '卡组构筑规则', rMain: '主卡组（含英雄）', rMainV: '至少 {a} 张 · 比赛正好 {b} 张', rCopies: '同名卡', rCopiesV: '最多 {n} 张（唯一 1 张）', rSig: '专属卡', rSigV: '合计最多 {n} 张，同一英雄', rRunes: '符文卡组', rRunesV: '{n} 张，传奇的领域', rBf: '战场', rBfV: '{n} 张不同', rSide: '备牌', rSideV: '最多 {n} 张（比赛）',
+    rHand: '起手', rHandV: '{n} 张 · 最多调度 {m} 张', rTurn: '每回合', rTurnV: '引导 {c} 张符文 · 抽 {d} 张 · 后手首回合多 1 符文', rWin: '胜利', rWinV: '{n} 分',
+    banCards: '禁用卡牌', banBfs: '禁用战场', none: '无', recent: '最近变更', added: '禁用', removed: '解禁', setAdded: '新增系列', src: '来源', coreDoc: '核心规则 PDF（{d}）', tourDoc: '比赛规则 PDF',
+    textTitle: '卡组文本', textHelp: '可直接粘贴到其他网站或发给朋友。', copy: '复制', importTitle: '导入卡组', importHelp: '粘贴“3 卡名”格式的列表。支持英文、韩文、中文卡名和卡号（OGN-066）。', importDo: '导入为新卡组', close: '关闭',
+    pracTitle: '抽牌练习', first: '先手', second: '后手', restart: '重新洗牌', mullHint: '最多选择 {n} 张调度', mullDo: '调度 {n} 张', keep: '保留', nextTurn: '下一回合', drawOne: '再抽 1 张',
+    turnN: '第 {n} 回合', mulligan: '调度', deckLeft: '卡组 <b>{n}</b>', handN: '手牌 <b>{n}</b>', runesN: '符文 <b>{n}</b>', runesCh: '已引导符文', champZone: '英雄区', legendZone: '传奇', bfZone: '本局战场（随机）', played: '已使用',
+    probTitle: '每张卡的抽到概率', probOpen: '起手', probT3: '第 3 回合前', needChamp: '抽牌练习需要指定英雄和主卡组卡牌',
+    pracNote: '按官方规则：起手 4 张 → 调度最多 2 张（放到卡组底）→ 每回合引导 2 张符文、抽 1 张；后手首回合多引导 1 张符文。点击手牌即可使用。',
+    probNote: '第 3 回合前 = 起手 4 张 + 抽 3 次，不含调度',
+    foot: '民物鲸卡组构筑是依照 Riot Games “Legal Jibber Jabber” 政策制作的非官方粉丝项目。卡牌名称与图片归 Riot Games 所有。禁卡表与规则每天从官网检查。'
+  }
+};
+function t(k, v) { let s = (STR[UI] && STR[UI][k]) || STR.ko[k] || k; if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; }
+function L3(ko, en, zh) { return UI === 'en' ? en : UI === 'zh' ? (zh || en) : ko; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+const $ = id => document.getElementById(id);
+
+// ================= 카드 데이터 =================
+const SET_ORDER = ['OGN', 'OGS', 'SFD', 'UNL', 'VEN', 'RAD'];
+const SET_NAME = { OGN: ['오리진', 'Origins', '起源'], OGS: ['증명의 전장', 'Proving Grounds', '试炼场'], SFD: ['스피릿포지드', 'Spiritforged', '铸魂淬炼'], UNL: ['언리시드', 'Unleashed', '破限系列'], VEN: ['벤데타', 'Vendetta', '化神争锋'], RAD: ['레디언스', 'Radiance', '辉耀群星'] };
+const DOMAINS = ['fury', 'calm', 'mind', 'body', 'chaos', 'order'];
+const DOMAIN_NAME = { fury: ['분노', 'Fury', '狂怒'], calm: ['평정', 'Calm', '沉静'], mind: ['정신', 'Mind', '心智'], body: ['신체', 'Body', '体魄'], chaos: ['혼돈', 'Chaos', '混沌'], order: ['질서', 'Order', '秩序'] };
+function setName(s) { const n = SET_NAME[s]; return n ? L3(n[0], n[1], n[2]) : s; }
+function domName(d) { const n = DOMAIN_NAME[d]; return n ? L3(n[0], n[1], n[2]) : d; }
+function domIcon(d, size) { return '<img src="img/domains/' + d + '.svg" alt="' + esc(domName(d)) + '" title="' + esc(domName(d)) + '" width="' + (size || 18) + '" height="' + (size || 18) + '">'; }
+function thumb(u, w) {
+  if (!u) return '';
+  if (u.indexOf('cmsassets.rgpub.io') >= 0) return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'w=' + w + '&fm=webp&q=82';
+  if (u.indexOf('cdn.playloltcg.com') >= 0) return u.split('?')[0] + '?imageView2/2/w/' + w + '/format/webp';
+  return u;
+}
+function norm(s) { return String(s || '').toLowerCase().replace(/[‘’`´]/g, "'").replace(/[^a-z0-9가-힣一-鿿]/g, ''); }
+const hasHangul = s => /[가-힣]/.test(s || '');
+const TODAY = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
+function checkedDay() { if (!RULES || !RULES.checked) return ''; const d = new Date(RULES.checked); if (isNaN(d)) return RULES.checked.slice(0, 10); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function fmtDate(iso) { if (!iso) return ''; const [y, m, d] = iso.slice(0, 10).split('-').map(Number); return UI === 'en' ? new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : (m + (UI === 'zh' ? '月' : '월 ') + d + (UI === 'zh' ? '日' : '일')); }
+
+let RULES = null, PRICES = {}, E = {}, ENTRIES = [], CODE2KEY = {}, TAG_NAME = {}, RUNE_OF = {};
+const DECK_DEF = { mainMin: 40, mainExact: 40, copies: 3, signature: 3, runes: 12, battlefields: 3, sideboard: 10, hand: 4, mulligan: 2, channel: 2, draw: 1, victory: 8 };
+function R(k) { return (RULES && RULES.deck && RULES.deck[k] != null) ? RULES.deck[k] : DECK_DEF[k]; }
+
+function cardImg(c) {
+  if (!c) return '';
+  return UI === 'ko' ? (c.imgKr || c.imgEn || c.imgCn) : UI === 'zh' ? (c.imgCn || c.imgEn || c.imgKr) : (c.imgEn || c.imgKr || c.imgCn);
+}
+function buildEntries(cards, info) {
+  const byKey = {};
+  for (const c of cards) {
+    const i = info[c.code];
+    if (!i || i.s === 'token') continue;
+    const type = c.typeIds[0];
+    if (!['unit', 'spell', 'gear', 'legend', 'battlefield', 'rune'].includes(type)) continue;
+    const en = i.n || c.nameEn;
+    const key = norm(en);
+    if (!key) continue;
+    let e = byKey[key];
+    if (!e) {
+      e = byKey[key] = {
+        key, type, s: i.s || '', g: i.g || [], dom: (c.domains || []).filter(d => DOMAINS.includes(d)),
+        e: i.e, m: i.m, p: i.p, u: !!i.u, en, ko: i.nk || (hasHangul(c.nameKr) ? c.nameKr : ''), zh: c.nameCn || '',
+        variants: [], codes: [], sets: new Set()
+      };
+    }
+    if (!e.ko && (i.nk || hasHangul(c.nameKr))) e.ko = i.nk || c.nameKr;
+    if (!e.zh && c.nameCn) e.zh = c.nameCn;
+    e.variants.push(c); e.codes.push(c.code); e.sets.add(c.set);
+    CODE2KEY[c.code] = key;
+  }
+  // 프로모·오버넘버 같은 다른 인쇄본(갤러리 밖)도 같은 이름이면 보유 수에 더한다
+  for (const c of cards) {
+    if (CODE2KEY[c.code]) continue;
+    const key = norm(String(c.nameEn || '').replace(/\s*\([^)]*\)\s*$/, ''));
+    if (byKey[key]) { byKey[key].codes.push(c.code); CODE2KEY[c.code] = key; }
+  }
+  for (const k in byKey) {
+    const e = byKey[k];
+    e.variants.sort((a, b) => {
+      const ba = /^[A-Z]+-\d{3}$/.test(a.code) ? 0 : 1, bb = /^[A-Z]+-\d{3}$/.test(b.code) ? 0 : 1;
+      if (ba !== bb) return ba - bb;
+      const sa = SET_ORDER.indexOf(a.set), sb = SET_ORDER.indexOf(b.set);
+      if (sa !== sb) return (sa < 0 ? 99 : sa) - (sb < 0 ? 99 : sb);
+      return a.num - b.num;
+    });
+    e.rep = e.variants[0];
+    e.rar = e.rep.rarity;
+    if (e.type === 'rune' && e.s === 'basic' && e.dom[0] && !RUNE_OF[e.dom[0]]) RUNE_OF[e.dom[0]] = k;
+  }
+  // 챔피언 태그 -> 이름 (한글은 챔피언 유닛 '아리, 호기심'의 앞부분)
+  for (const k in byKey) {
+    const e = byKey[k];
+    if (e.s !== 'champion' || e.type !== 'unit' || !e.g[0]) continue;
+    const tg = e.g[0];
+    const T = TAG_NAME[tg] || (TAG_NAME[tg] = { en: tg, ko: '', zh: '' });
+    if (!T.ko && e.ko && e.ko.indexOf(',') > 0) T.ko = e.ko.split(',')[0].trim();
+    if (!T.zh && e.zh) T.zh = e.zh.split(/[·・,，]/)[0].trim();
+  }
+  E = byKey;
+  ENTRIES = Object.values(byKey);
+}
+function nameOf(e) { if (!e) return ''; return UI === 'ko' ? (e.ko || e.en) : UI === 'zh' ? (e.zh || e.en) : e.en; }
+function tagName(tg) { const T = TAG_NAME[tg]; return T ? L3(T.ko || T.en, T.en, T.zh || T.en) : tg; }
+function legendTag(e) { return e && e.g[0]; }
+function legendLabel(e) { if (!e) return ''; const tg = legendTag(e); return tg ? tagName(tg) : nameOf(e); }
+
+// ================= 환경 (한국 / 글로벌) =================
+function envSets(env) {
+  const r = RULES.envs[env];
+  if (env === 'global') return { now: new Set(r.sets), later: {} };
+  const now = new Set(), later = {};
+  for (const s of r.sets) { if (!s.from || s.from <= TODAY) now.add(s.id); else later[s.id] = s.from; }
+  return { now, later };
+}
+function banInfo(env) {
+  const r = RULES.envs[env];
+  let names = (r.cards || []).concat(r.battlefields || []);
+  const later = {};
+  if (env === 'kr' && !names.length && r.scheduled) {
+    const sn = (r.scheduled.cards || []).concat(r.scheduled.battlefields || []);
+    if (r.scheduled.from <= TODAY) names = sn; else sn.forEach(n => later[norm(n)] = r.scheduled.from);
+  }
+  const now = new Set(names.map(norm));
+  return { now, later };
+}
+function banKey(e) { return [e.key, norm(e.en.replace(/^the /i, '')), norm('the ' + e.en)]; }
+let ENVC = null;   // 현재 환경 계산 캐시
+function envCalc(env) {
+  if (ENVC && ENVC.env === env) return ENVC;
+  const sets = envSets(env), bans = banInfo(env);
+  ENVC = { env, sets, bans, st: {} };
+  for (const e of ENTRIES) {
+    let legal = false, soon = null;
+    for (const s of e.sets) { if (sets.now.has(s)) legal = true; else if (sets.later[s] && (!soon || sets.later[s] < soon)) soon = sets.later[s]; }
+    const bk = banKey(e);
+    const banned = bk.some(k => bans.now.has(k));
+    let banSoon = null; bk.forEach(k => { if (bans.later[k]) banSoon = bans.later[k]; });
+    ENVC.st[e.key] = { legal, soon: legal ? null : soon, banned, banSoon };
+  }
+  return ENVC;
+}
+function st(key) { return envCalc(cur.env).st[key] || {}; }
+
+// ================= 보유 카드 (도감) =================
+let COL = null;   // {en,kr,cn}
+function localCollection() {
+  try { const o = JSON.parse(localStorage.getItem('riftbound_collection_v2') || 'null'); if (o) return o; } catch (e) {}
+  return null;
+}
+function ownedOf(key) {
+  const e = E[key]; if (!e || !COL) return 0;
+  let n = 0;
+  for (const code of e.codes) n += (COL.en && COL.en[code] || 0) + (COL.kr && COL.kr[code] || 0) + (COL.cn && COL.cn[code] || 0);
+  return n;
+}
+function colHasAny() { return COL && ['en', 'kr', 'cn'].some(p => COL[p] && Object.keys(COL[p]).length); }
+function priceOfKey(key) {
+  const e = E[key]; if (!e) return 0;
+  let best = 0;
+  for (const c of e.variants) {
+    const p = (c.priceKey && PRICES[c.priceKey]) || PRICES[c.code];
+    const v = p && (p.usd || p.foil);
+    if (v && (!best || v < best)) best = v;
+  }
+  return best;
+}
+
+// ================= 덱 저장 =================
+const LS_DECKS = 'rb_decks_v1';
+let decks = [], cur = null;
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function newDeck(env) {
+  return { id: uid(), name: '', env: env || (UI === 'ko' ? 'kr' : 'global'), legend: null, champ: null, main: {}, side: {}, bf: [], runes: {}, updated: Date.now() };
+}
+function slim(d) { return { id: d.id, name: d.name, env: d.env, legend: d.legend, champ: d.champ, main: d.main, side: d.side, bf: d.bf, runes: d.runes, updated: d.updated }; }
+function fixDeck(d) {
+  d.main = d.main || {}; d.side = d.side || {}; d.bf = d.bf || []; d.runes = d.runes || {};
+  if (!['kr', 'global'].includes(d.env)) d.env = 'global';
+  return d;
+}
+function loadDecks() {
+  try { const o = JSON.parse(localStorage.getItem(LS_DECKS) || 'null'); if (o && Array.isArray(o.decks)) { decks = o.decks.map(fixDeck); return o.cur; } } catch (e) {}
+  decks = []; return null;
+}
+let cloudTimer = null;
+function persist(skipCloud) {
+  cur.updated = Date.now();
+  if (!decks.includes(cur)) decks.unshift(cur);
+  try { localStorage.setItem(LS_DECKS, JSON.stringify({ cur: cur.id, decks: decks.map(slim) })); } catch (e) {}
+  if (skipCloud) return;
+  if (cloud.ref) { setSync('saving'); clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudSave, 1200); }
+  else setSync('local');
+}
+function saveCurPointer() { try { const o = JSON.parse(localStorage.getItem(LS_DECKS) || '{}'); o.cur = cur.id; o.decks = decks.map(slim); localStorage.setItem(LS_DECKS, JSON.stringify(o)); } catch (e) {} }
+function setSync(s) {
+  const el = $('syncDot');
+  el.className = 'sync-dot ' + (s === 'saving' ? 'saving' : s === 'saved' ? 'saved' : s === 'err' ? 'err' : '');
+  el.textContent = s === 'saving' ? t('syncSaving') : s === 'saved' ? t('syncSaved') : s === 'err' ? t('syncErr') : s === 'local' ? t('syncLocal') : '';
+}
+
+// ---- 계정 (도감 문서 collections/{uid} 안의 decks 필드) ----
+const cloud = { db: null, ref: null, user: null };
+async function cloudLoad(user) {
+  if (!window.firebase || !firebase.firestore) return;
+  try {
+    cloud.db = cloud.db || firebase.firestore();
+    cloud.user = user;
+    cloud.ref = cloud.db.collection('collections').doc(user.uid);
+    const snap = await cloud.ref.get();
+    let need = false;
+    if (snap.exists) {
+      const d = snap.data() || {};
+      COL = { en: d.en || {}, kr: d.kr || {}, cn: d.cn || {} };
+      const remote = Array.isArray(d.decks) ? d.decks.map(fixDeck) : [];
+      const map = {}; decks.forEach(x => map[x.id] = x);
+      for (const r of remote) { if (!map[r.id] || (r.updated || 0) > (map[r.id].updated || 0)) map[r.id] = r; }
+      const merged = Object.values(map).sort((a, b) => (b.updated || 0) - (a.updated || 0));
+      need = merged.length !== remote.length || merged.some(x => { const r = remote.find(y => y.id === x.id); return !r || (r.updated || 0) < (x.updated || 0); });
+      const curId = cur && cur.id;
+      decks = merged;
+      cur = decks.find(x => x.id === curId) || cur;
+    } else need = decks.length > 0;
+    saveCurPointer();
+    ENVC = null; renderAll();
+    if (need) cloudSave(); else setSync('saved');
+  } catch (e) { console.warn('deck cloud load', e); setSync('err'); }
+}
+async function cloudSave() {
+  if (!cloud.ref) return;
+  const payload = decks.filter(d => d.legend || Object.keys(d.main).length).slice(0, 60).map(slim);
+  try {
+    const snap = await cloud.ref.get();
+    if (snap.exists) await cloud.ref.set({ decks: payload }, { mergeFields: ['decks'] });
+    else {
+      // 도감을 처음 만드는 사용자: 기기에 있던 도감도 같이 올리고 누적 수집가 수 +1 (도감과 같은 방식)
+      const g = localCollection() || {};
+      const base = { en: g.en || {}, kr: g.kr || {}, cn: g.cn || {}, nick: g.nick || '', wish: g.wish || { en: {}, kr: {}, cn: {} }, decks: payload };
+      try {
+        if (cloud.user.isAnonymous) throw 0;
+        const b = cloud.db.batch();
+        b.set(cloud.ref, base);
+        b.update(cloud.db.collection('stats').doc('global'), { users: firebase.firestore.FieldValue.increment(1) });
+        await b.commit();
+      } catch (e) { await cloud.ref.set(base); }
+    }
+    setSync('saved');
+  } catch (e) { console.warn('deck cloud save', e); setSync('err'); }
+}
+
+// ================= 덱 계산 =================
+function mainTotal(d) { let n = d.champ ? 1 : 0; for (const k in d.main) n += d.main[k]; return n; }
+function sideTotal(d) { let n = 0; for (const k in d.side) n += d.side[k]; return n; }
+function runeTotal(d) { let n = 0; for (const k in d.runes) n += d.runes[k]; return n; }
+function copiesOf(d, key) { return (d.main[key] || 0) + (d.side[key] || 0) + (d.champ === key ? 1 : 0); }
+function maxCopies(e) { return e.u ? 1 : R('copies'); }
+function sigTotal(d) { let n = 0; for (const k in d.main) if (E[k] && E[k].s === 'signature') n += d.main[k]; for (const k in d.side) if (E[k] && E[k].s === 'signature') n += d.side[k]; return n; }
+function legendDoms(d) { const L = E[d.legend]; return L ? L.dom : []; }
+function inIdentity(d, e) { const ld = legendDoms(d); return e.dom.every(x => ld.includes(x)); }
+function sigOk(d, e) { const L = E[d.legend]; return e.s !== 'signature' || (L && e.g.includes(legendTag(L))); }
+
+function checkDeck(d) {
+  const out = [];
+  const L = E[d.legend], C = E[d.champ];
+  const push = (ok, text, level, sub) => out.push({ ok, text, level: ok ? 'ok' : (level || 'err'), sub });
+  push(!!L, t('ckLegend'));
+  push(!!(C && L && C.s === 'champion' && C.g.includes(legendTag(L))), t('ckChamp'));
+  const mt = mainTotal(d);
+  push(mt >= R('mainMin'), t('ckMain', { n: R('mainMin') }) + ' — ' + mt);
+  push(mt === R('mainExact'), t('ckExact', { n: R('mainExact') }), 'warn');
+  const over = [];
+  const all = new Set(Object.keys(d.main).concat(Object.keys(d.side)).concat(d.champ ? [d.champ] : []));
+  all.forEach(k => { const e = E[k]; if (e && copiesOf(d, k) > maxCopies(e)) over.push(nameOf(e)); });
+  push(!over.length, t('ckCopies', { n: R('copies') }), 'err', over.join(', '));
+  const sigBad = Object.keys(d.main).concat(Object.keys(d.side)).filter(k => E[k] && !sigOk(d, E[k])).map(k => nameOf(E[k]));
+  push(sigTotal(d) <= R('signature') && !sigBad.length, t('ckSig', { n: R('signature') }), 'err', sigBad.join(', '));
+  const offDom = [];
+  if (L) all.forEach(k => { const e = E[k]; if (e && !inIdentity(d, e)) offDom.push(nameOf(e)); });
+  d.bf.forEach(k => { const e = E[k]; if (L && e && !inIdentity(d, e)) offDom.push(nameOf(e)); });
+  push(!!L && !offDom.length, t('ckDomain'), 'err', offDom.join(', '));
+  const rt = runeTotal(d);
+  const runeOff = Object.keys(d.runes).filter(dm => d.runes[dm] > 0 && !legendDoms(d).includes(dm));
+  push(rt === R('runes') && !runeOff.length, t('ckRunes', { n: R('runes') }) + ' — ' + rt);
+  const bfNames = new Set(d.bf);
+  push(d.bf.length === R('battlefields') && bfNames.size === d.bf.length, t('ckBf', { n: R('battlefields') }) + ' — ' + d.bf.length);
+  const ec = envCalc(d.env);
+  const used = [...all, ...d.bf, ...(d.legend ? [d.legend] : [])];
+  const banned = used.filter(k => ec.st[k] && ec.st[k].banned).map(k => nameOf(E[k]));
+  push(!banned.length, t('ckBan'), 'err', banned.join(', '));
+  const illegal = used.filter(k => ec.st[k] && !ec.st[k].legal && !ec.st[k].soon).map(k => nameOf(E[k]));
+  push(!illegal.length, t('ckLegal'), 'err', illegal.join(', '));
+  const soon = used.filter(k => ec.st[k] && !ec.st[k].legal && ec.st[k].soon);
+  if (soon.length) push(false, t('ckSoon', { d: fmtDate(ec.st[soon[0]].soon) }), 'warn', soon.map(k => nameOf(E[k])).join(', '));
+  if (sideTotal(d)) push(sideTotal(d) <= R('sideboard'), t('ckSide', { n: R('sideboard') }));
+  return out;
+}
+
+// ================= 상태 / 렌더 =================
+const view = { pool: 'legend', q: '', type: 'all', doms: new Set(), cost: null, owned: false, target: 'main' };
+function autoPool() { view.pool = !cur.legend ? 'legend' : !cur.champ ? 'champion' : 'main'; }
+
+function renderAll() {
+  renderHead(); renderPoolBar(); renderPool(); renderDeck(); renderMobile();
+}
+function renderStatic() {
+  $('brandName').innerHTML = (UI === 'en' ? 'RBWHALE' : UI === 'zh' ? '民物鲸' : '민물고래') + '<em>' + esc(t('brand')) + '</em>';
+  for (const [id, k] of [['navCollection', 'navCollection'], ['navDeck', 'navDeck'], ['navFortune', 'navFortune'], ['navT1', 'navT1'], ['myDecksLbl', 'myDecks'], ['newLbl', 'newDeck'], ['shareLbl', 'share'], ['textLbl', 'text'], ['importLbl', 'import'], ['practiceLbl', 'practice'], ['envKr', 'envKr'], ['envGlobal', 'envGlobal'], ['tabLegend', 'tabLegend'], ['tabChamp', 'tabChamp'], ['tabMain', 'tabMain'], ['tabBf', 'tabBf'], ['mTabCards', 'mCards']]) $(id).textContent = t(k);
+  $('poolSearch').placeholder = t('search');
+  $('footTxt').textContent = t('foot');
+  $('langSel').value = UI === 'ko' ? 'kr' : UI === 'zh' ? 'cn' : 'en';
+  document.title = (UI === 'en' ? 'RBWHALE Deck Builder' : UI === 'zh' ? '民物鲸 卡组构筑' : '민물고래 덱 빌더') + ' · Riftbound';
+}
+function deckDisplayName(d) { return d.name || (d.legend ? t('deckOf', { n: legendLabel(E[d.legend]) }) : t('defaultName')); }
+function renderHead() {
+  const inp = $('deckName');
+  if (document.activeElement !== inp) inp.value = cur.name || '';
+  inp.placeholder = deckDisplayName({ ...cur, name: '' });
+  document.querySelectorAll('#envSeg button').forEach(b => b.classList.toggle('active', b.dataset.env === cur.env));
+  const ec = envCalc(cur.env), r = RULES.envs[cur.env];
+  const sets = SET_ORDER.filter(s => ec.sets.now.has(s)).map(setName);
+  const later = Object.entries(ec.sets.later).map(([s, d]) => setName(s) + ' ' + fmtDate(d));
+  let banTxt;
+  const nCards = cur.env === 'kr' && !(r.cards || []).length && r.scheduled && r.scheduled.from <= TODAY ? (r.scheduled.cards || []).length : (r.cards || []).length;
+  const nBfs = cur.env === 'kr' && !(r.battlefields || []).length && r.scheduled && r.scheduled.from <= TODAY ? (r.scheduled.battlefields || []).length : (r.battlefields || []).length;
+  banTxt = (nCards || nBfs) ? t('banCount', { a: nCards, b: nBfs }) : t('banNone');
+  let sched = '';
+  if (cur.env === 'kr' && r.scheduled && r.scheduled.from > TODAY && !(r.cards || []).length) sched = '<span class="warn">' + esc(t('schedNote', { d: fmtDate(r.scheduled.from), n: (r.scheduled.cards || []).length + (r.scheduled.battlefields || []).length })) + '</span>';
+  $('envNote').innerHTML = '<span><b>' + esc(t('setsNow')) + '</b> ' + esc(sets.join(' · ')) + (later.length ? ' <span class="warn">+ ' + esc(later.join(', ')) + '</span>' : '') + '</span>' +
+    '<span>' + esc(banTxt) + '</span>' + sched +
+    '<button class="linkish" id="rulesBtn">' + esc(t('rulesBtn')) + '</button>' +
+    '<span>' + esc(t('checked', { d: fmtDate(checkedDay()) || '-' })) + '</span>';
+  $('rulesBtn').onclick = openRules;
+}
+
+function renderPoolBar() {
+  document.querySelectorAll('#poolTabs button').forEach(b => {
+    b.classList.toggle('active', b.dataset.pool === view.pool);
+    b.disabled = (b.dataset.pool === 'champion' && !cur.legend) || ((b.dataset.pool === 'main' || b.dataset.pool === 'battlefield') && !cur.legend);
+  });
+  const f = $('poolFilters');
+  let h = '';
+  if (view.pool === 'main') {
+    h += ['all', 'unit', 'spell', 'gear', 'champion', 'signature'].map(k => '<button class="chip' + (view.type === k ? ' active' : '') + '" data-type="' + k + '">' + esc(t(k)) + '</button>').join('');
+    h += '<span class="sep"></span>';
+    h += [0, 1, 2, 3, 4, 5, 6, 7].map(n => '<button class="chip cost-chip' + (view.cost === n ? ' active' : '') + '" data-cost="' + n + '">' + (n === 7 ? '7+' : n) + '</button>').join('');
+    const ld = legendDoms(cur);
+    if (ld.length > 1) { h += '<span class="sep"></span>'; h += ld.map(d => '<button class="chip' + (view.doms.has(d) ? ' active' : '') + '" data-dom="' + d + '">' + domIcon(d, 16) + esc(domName(d)) + '</button>').join(''); }
+    h += '<span class="sep"></span>';
+    h += '<span class="seg sub" style="padding:3px"><button data-target="main" class="' + (view.target === 'main' ? 'active' : '') + '" style="height:26px">' + esc(t('toMain')) + '</button><button data-target="side" class="' + (view.target === 'side' ? 'active' : '') + '" style="height:26px">' + esc(t('toSide')) + '</button></span>';
+  } else if (view.pool === 'legend') {
+    h += DOMAINS.map(d => '<button class="chip' + (view.doms.has(d) ? ' active' : '') + '" data-dom="' + d + '">' + domIcon(d, 16) + esc(domName(d)) + '</button>').join('');
+  }
+  if (colHasAny()) h += (h ? '<span class="sep"></span>' : '') + '<button class="chip' + (view.owned ? ' active' : '') + '" data-owned="1">' + esc(t('ownedOnly')) + '</button>';
+  f.innerHTML = h;
+}
+
+function poolList() {
+  const ec = envCalc(cur.env);
+  const q = norm(view.q);
+  const L = E[cur.legend];
+  let list = ENTRIES.filter(e => {
+    const s = ec.st[e.key];
+    if (!s.legal && !s.soon) return false;
+    if (view.pool === 'legend') { if (e.type !== 'legend') return false; if (view.doms.size && ![...view.doms].every(d => e.dom.includes(d))) return false; }
+    else if (view.pool === 'champion') { if (e.type !== 'unit' || e.s !== 'champion' || !L || !e.g.includes(legendTag(L))) return false; }
+    else if (view.pool === 'battlefield') { if (e.type !== 'battlefield') return false; }
+    else {
+      if (!['unit', 'spell', 'gear'].includes(e.type)) return false;
+      if (L && !inIdentity(cur, e)) return false;
+      if (e.s === 'signature' && !sigOk(cur, e)) return false;
+      if (view.type === 'champion' && e.s !== 'champion') return false;
+      if (view.type === 'signature' && e.s !== 'signature') return false;
+      if (['unit', 'spell', 'gear'].includes(view.type) && e.type !== view.type) return false;
+      if (view.cost != null && (view.cost === 7 ? !((e.e || 0) >= 7) : (e.e || 0) !== view.cost)) return false;
+      if (view.doms.size && !e.dom.some(d => view.doms.has(d))) return false;
+    }
+    if (view.owned && !ownedOf(e.key)) return false;
+    if (q && ![e.en, e.ko, e.zh, ...(e.g || []), e.g[0] && tagName(e.g[0])].some(x => norm(x).includes(q))) return false;
+    return true;
+  });
+  const typeRank = { unit: 0, spell: 1, gear: 2 };
+  list.sort((a, b) => {
+    if (view.pool === 'legend') return legendLabel(a).localeCompare(legendLabel(b), UI === 'ko' ? 'ko' : 'en') || nameOf(a).localeCompare(nameOf(b));
+    if (view.pool === 'main' && (a.s === 'signature') !== (b.s === 'signature')) return a.s === 'signature' ? -1 : 1;
+    return ((a.e || 0) - (b.e || 0)) || ((typeRank[a.type] || 0) - (typeRank[b.type] || 0)) || nameOf(a).localeCompare(nameOf(b), UI === 'ko' ? 'ko' : 'en');
+  });
+  return list;
+}
+function tileFlag(e) {
+  const s = st(e.key);
+  if (s.banned) return '<div class="flag ban">' + esc(t('ban')) + '</div>';
+  if (s.banSoon) return '<div class="flag soon">' + esc(t('banSoon', { d: fmtDate(s.banSoon) })) + '</div>';
+  if (!s.legal && s.soon) return '<div class="flag soon">' + esc(t('soon', { d: fmtDate(s.soon) })) + '</div>';
+  return '';
+}
+function countIn(e) {
+  if (view.pool === 'legend') return cur.legend === e.key ? 1 : 0;
+  if (view.pool === 'champion') return cur.champ === e.key ? 1 : 0;
+  if (view.pool === 'battlefield') return cur.bf.includes(e.key) ? 1 : 0;
+  return view.target === 'side' ? (cur.side[e.key] || 0) : (cur.main[e.key] || 0) + (cur.champ === e.key ? 1 : 0);
+}
+function tileHtml(e) {
+  const n = countIn(e);
+  const s = st(e.key);
+  const own = COL && colHasAny() ? ownedOf(e.key) : null;
+  const need = view.pool === 'main' ? Math.max(n, 1) : 1;
+  return '<div class="tile' + (n ? ' in' : '') + (s.banned ? ' off' : '') + '" data-key="' + e.key + '" title="' + esc(nameOf(e)) + '">' +
+    '<div class="art"><img loading="lazy" decoding="async" src="' + esc(thumb(cardImg(e.rep), e.type === 'battlefield' ? 420 : 280)) + '" alt="' + esc(nameOf(e)) + '">' + tileFlag(e) + '</div>' +
+    '<span class="badge num">' + (view.pool === 'main' ? n : '✓') + '</span>' +
+    (view.pool === 'main' || view.pool === 'battlefield' ? '<button class="minus" data-minus="1" aria-label="−">−</button>' : '') +
+    '<div class="cap">' + (e.e != null && view.pool === 'main' ? '<span class="e-pip">' + e.e + '</span>' : '') + '<span>' + esc(view.pool === 'legend' ? legendLabel(e) + ' · ' + nameOf(e) : nameOf(e)) + '</span>' +
+    (own != null ? '<span class="own' + (own >= need ? ' ok' : '') + '">' + own + '</span>' : '') + '</div></div>';
+}
+function renderPool() {
+  const grid = $('poolGrid');
+  const head = $('poolHead');
+  const H = { legend: ['hLegend', 'sLegend'], champion: ['hChamp', 'sChamp'], main: ['hMain', 'sMain'], battlefield: ['hBf', 'sBf'] }[view.pool];
+  const list = poolList();
+  head.innerHTML = '<h2>' + esc(t(H[0])) + '</h2><p>' + esc(t(H[1])) + '</p><span class="cnt">' + esc(t('nCards', { n: list.length })) + '</span>';
+  grid.classList.toggle('wide', view.pool === 'battlefield');
+  grid.innerHTML = list.length ? list.map(tileHtml).join('') : '<div class="empty" style="grid-column:1/-1">' + esc(t('noResults')) + '</div>';
+}
+function refreshTile(key) {
+  const el = document.querySelector('#poolGrid .tile[data-key="' + key + '"]');
+  const e = E[key];
+  if (el && e) { const w = document.createElement('div'); w.innerHTML = tileHtml(e); el.replaceWith(w.firstChild); }
+}
+
+function rowHtml(e, n, opts) {
+  opts = opts || {};
+  const s = st(e.key);
+  const own = COL && colHasAny() ? ownedOf(e.key) : null;
+  let tag = '';
+  if (s.banned) tag = '<span class="tg r">' + esc(t('ban')) + '</span>';
+  else if (opts.off) tag = '<span class="tg r">' + esc(t('off')) + '</span>';
+  else if (opts.champ) tag = '<span class="tg">' + esc(t('champion')) + '</span>';
+  else if (e.s === 'signature') tag = '<span class="tg">' + esc(t('signature')) + '</span>';
+  const miss = own != null && own < n ? '<span class="tg m" title="' + esc(t('missLine', { n: n - own })) + '">' + own + '/' + n + '</span>' : '';
+  return '<div class="row' + (s.banned || opts.off || opts.bad ? ' bad' : '') + '" data-key="' + e.key + '" data-zone="' + (opts.zone || 'main') + '">' +
+    '<span class="art" style="background-image:url(\'' + esc(thumb(cardImg(e.rep), 300)) + '\')"></span>' +
+    (e.e != null ? '<span class="e-pip">' + e.e + '</span>' : '') +
+    '<span class="nm" data-peek="' + e.key + '">' + esc(nameOf(e)) + '</span>' + tag + miss +
+    '<span class="q"><button data-act="dec" aria-label="−">−</button><b class="num">' + n + '</b><button data-act="inc" aria-label="+">+</button></span></div>';
+}
+function renderDeck() {
+  const d = cur, L = E[d.legend], C = E[d.champ];
+  const checks = checkDeck(d);
+  const errs = checks.filter(c => !c.ok && c.level === 'err').length;
+  const mt = mainTotal(d), rt = runeTotal(d);
+  let h = '';
+  h += '<div class="dk-hero">' + (L ? '<div class="bgart" style="background-image:url(\'' + esc(thumb(cardImg(L.rep), 400)) + '\')"></div>' : '') +
+    '<div><div class="slot-l">' + esc(t('legend')) + '</div><div class="slot' + (L ? ' full' : '') + '" data-goto="legend" data-peek="' + (L ? L.key : '') + '">' + (L ? '<img src="' + esc(thumb(cardImg(L.rep), 240)) + '" alt="">' : esc(t('pickLegend'))) + '</div></div>' +
+    '<div><div class="slot-l">' + esc(t('champion')) + '</div><div class="slot' + (C ? ' full' : '') + '" data-goto="champion" data-peek="' + (C ? C.key : '') + '">' + (C ? '<img src="' + esc(thumb(cardImg(C.rep), 240)) + '" alt="">' : esc(t(L ? 'pickChamp' : 'legendFirst'))) + '</div></div>' +
+    '<div class="dk-id">' + (L ? '<div class="nm">' + esc(legendLabel(L)) + '</div><div class="sub">' + esc(nameOf(L)) + (C ? ' · ' + esc(nameOf(C)) : '') + '</div><div class="doms">' + L.dom.map(x => domIcon(x, 20)).join('') + '</div>' : '<div class="sub">' + esc(t('legendFirst')) + '</div>') + '</div></div>';
+  const cls = (ok) => ok ? 'ok' : 'bad';
+  h += '<div class="dk-count">' +
+    '<div><b class="num ' + cls(mt >= R('mainMin')) + '">' + mt + '<small>/' + R('mainExact') + '</small></b><span>' + esc(t('mainDeck')) + '</span></div>' +
+    '<div><b class="num ' + cls(rt === R('runes')) + '">' + rt + '<small>/' + R('runes') + '</small></b><span>' + esc(t('runes')) + '</span></div>' +
+    '<div><b class="num ' + cls(d.bf.length === R('battlefields')) + '">' + d.bf.length + '<small>/' + R('battlefields') + '</small></b><span>' + esc(t('battlefields')) + '</span></div>' +
+    '<div><b class="num ' + (sigTotal(d) > R('signature') ? 'bad' : '') + '">' + sigTotal(d) + '<small>/' + R('signature') + '</small></b><span>' + esc(t('sigs')) + '</span></div></div>';
+  h += '<div class="verdict ' + (errs ? 'bad' : 'ok') + '">' + (errs ? '! ' + esc(t('vBad', { n: errs })) : '✓ ' + esc(t('vOk'))) + '</div>';
+
+  // 에너지 곡선
+  const curve = [0, 0, 0, 0, 0, 0, 0, 0];
+  const addC = (k, n) => { const e = E[k]; if (e && e.e != null) curve[Math.min(7, e.e)] += n; };
+  for (const k in d.main) addC(k, d.main[k]); if (d.champ) addC(d.champ, 1);
+  const mx = Math.max(4, ...curve);
+  h += '<div class="dk-sec"><h3>' + esc(t('curve')) + '</h3><div class="curve">' + curve.map((v, i) => '<div class="b"><span class="v num">' + (v || '') + '</span><div class="bar' + (v ? '' : ' z') + '" style="height:' + Math.round(v / mx * 52 + 2) + 'px"></div><span class="k">' + (i === 7 ? '7+' : i) + '</span></div>').join('') + '</div></div>';
+
+  // 본 덱 목록
+  const groups = { unit: [], spell: [], gear: [] };
+  const keys = new Set(Object.keys(d.main)); if (d.champ) keys.add(d.champ);
+  keys.forEach(k => { const e = E[k]; if (e && groups[e.type]) groups[e.type].push(e); });
+  const label = { unit: 'units', spell: 'spells', gear: 'gears' };
+  if (!keys.size) h += '<div class="dk-sec"><h3>' + esc(t('mainDeck')) + '</h3><div class="mini-empty" data-goto="' + (!L ? 'legend' : !C ? 'champion' : 'main') + '">' + esc(t(!L ? 'legendFirst' : !C ? 'champFirst' : 'sMain')) + '</div></div>';
+  for (const ty of ['unit', 'spell', 'gear']) {
+    const arr = groups[ty]; if (!arr.length) continue;
+    arr.sort((a, b) => ((a.e || 0) - (b.e || 0)) || nameOf(a).localeCompare(nameOf(b)));
+    const tot = arr.reduce((s, e) => s + (d.main[e.key] || 0) + (d.champ === e.key ? 1 : 0), 0);
+    h += '<div class="dk-sec"><h3>' + esc(t(label[ty])) + ' <span class="n num">' + tot + '</span></h3><div class="rows">' +
+      arr.map(e => rowHtml(e, (d.main[e.key] || 0) + (d.champ === e.key ? 1 : 0), { champ: d.champ === e.key, off: L && !inIdentity(d, e), bad: copiesOf(d, e.key) > maxCopies(e) || !sigOk(d, e) })).join('') + '</div></div>';
+  }
+  // 전장
+  h += '<div class="dk-sec"><h3>' + esc(t('battlefields')) + ' <span class="n num">' + d.bf.length + '/' + R('battlefields') + '</span>' + (L && d.bf.length < R('battlefields') ? '<button class="act" data-goto="battlefield">+ ' + esc(t('tabBf')) + '</button>' : '') + '</h3>';
+  h += d.bf.length ? '<div class="rows">' + d.bf.map(k => E[k] ? rowHtml(E[k], 1, { zone: 'bf' }) : '').join('') + '</div>' : '<div class="mini-empty" data-goto="' + (L ? 'battlefield' : 'legend') + '">' + esc(t(L ? 'sBf' : 'legendFirst')) + '</div>';
+  h += '</div>';
+  // 룬
+  h += '<div class="dk-sec"><h3>' + esc(t('runes')) + ' <span class="n num">' + rt + '/' + R('runes') + '</span></h3>';
+  const rd = L ? L.dom : [];
+  const runeDoms = [...new Set(rd.concat(Object.keys(d.runes).filter(x => d.runes[x] > 0)))];
+  h += runeDoms.length ? '<div class="runes">' + runeDoms.map(dm => '<div class="rune" data-rune="' + dm + '"' + (rd.includes(dm) ? '' : ' style="border-color:rgba(248,81,73,.5)"') + '>' + domIcon(dm, 24) + '<span class="nm">' + esc(RUNE_OF[dm] ? nameOf(E[RUNE_OF[dm]]) : domName(dm)) + '</span><span class="q"><button data-ract="dec">−</button><b class="num">' + (d.runes[dm] || 0) + '</b><button data-ract="inc">+</button></span></div>').join('') + '</div>' : '<div class="mini-empty" data-goto="legend">' + esc(t('legendFirst')) + '</div>';
+  h += '</div>';
+  // 사이드보드
+  const sk = Object.keys(d.side);
+  if (sk.length || view.target === 'side') {
+    h += '<div class="dk-sec"><h3>' + esc(t('sideboard')) + ' <span class="n num">' + sideTotal(d) + '/' + R('sideboard') + '</span></h3>';
+    h += sk.length ? '<div class="rows">' + sk.map(k => E[k] ? rowHtml(E[k], d.side[k], { zone: 'side', off: L && !inIdentity(d, E[k]) }) : '').join('') + '</div>' : '<div class="mini-empty">' + esc(t('sMain')) + '</div>';
+    h += '</div>';
+  }
+  // 규칙 확인
+  h += '<div class="dk-sec"><h3>' + esc(t('rules')) + '</h3><div class="checks">' + checks.map(c => '<div class="ck ' + c.level + '"><i>' + (c.ok ? '✓' : c.level === 'warn' ? '!' : '✕') + '</i><div>' + esc(c.text) + (c.sub && !c.ok ? '<small>' + esc(c.sub) + '</small>' : '') + '</div></div>').join('') + '</div></div>';
+  // 보유 카드
+  h += ownBox(d);
+  $('deckPane').innerHTML = h;
+}
+function ownBox(d) {
+  if (!colHasAny()) return '<div class="own-box">' + esc(t('ownNone')) + ' <a class="linkish" href="/collection">' + esc(t('goCollection')) + '</a></div>';
+  const need = {};
+  for (const k in d.main) need[k] = (need[k] || 0) + d.main[k];
+  if (d.champ) need[d.champ] = (need[d.champ] || 0) + 1;
+  if (d.legend) need[d.legend] = (need[d.legend] || 0) + 1;
+  d.bf.forEach(k => need[k] = (need[k] || 0) + 1);
+  let total = 0, have = 0, missN = 0, missV = 0;
+  for (const k in need) { const n = need[k], o = Math.min(n, ownedOf(k)); total += n; have += o; if (o < n) { missN += n - o; missV += (n - o) * priceOfKey(k); } }
+  if (!total) return '';
+  const pct = Math.round(have / total * 100);
+  let h = '<div class="own-box"><div>' + t('ownLine', { a: have, b: total }) + '</div><div class="bar"><i style="width:' + pct + '%"></i></div>';
+  h += missN ? '<div>' + esc(t('missLine', { n: missN })) + (missV ? ' · ' + t('missVal', { v: '$' + missV.toFixed(2) }) : '') + '</div>' : '<div style="color:var(--green);font-weight:700">' + esc(t('ownAll')) + '</div>';
+  return h + '</div>';
+}
+function renderMobile() { $('mTabDeck').textContent = t('mDeck', { n: mainTotal(cur) + '/' + R('mainExact') }); }
+
+// ================= 덱 편집 =================
+let toastTimer = null;
+function toast(msg, bad) { const el = $('toast'); el.textContent = msg; el.className = 'toast show' + (bad ? ' bad' : ''); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.className = 'toast' + (bad ? ' bad' : ''), 2300); }
+function changed(key) { persist(); renderDeck(); renderMobile(); if (key) refreshTile(key); renderHeadName(); }
+function renderHeadName() { $('deckName').placeholder = deckDisplayName({ ...cur, name: '' }); }
+
+function setLegend(key) {
+  const e = E[key]; if (!e) return;
+  if (cur.legend === key) return;
+  if (cur.legend && (Object.keys(cur.main).length || cur.champ) && !confirm(t('legendChange'))) return;
+  cur.legend = key;
+  const C = E[cur.champ];
+  if (C && !C.g.includes(legendTag(e))) { const ck = cur.champ; cur.champ = null; if (cur.main[ck]) { /* 남은 사본은 본 덱에 둔다 */ } }
+  if (!runeTotal(cur) || Object.keys(cur.runes).some(dm => !e.dom.includes(dm))) {
+    cur.runes = {};
+    const half = Math.floor(R('runes') / Math.max(1, e.dom.length));
+    e.dom.forEach((dm, i) => cur.runes[dm] = i === e.dom.length - 1 ? R('runes') - half * (e.dom.length - 1) : half);
+  }
+  view.doms.clear(); view.cost = null; view.type = 'all';
+  persist(); toast(t('tLegendSet'));
+  autoPool(); renderAll();
+}
+function setChamp(key) {
+  const e = E[key]; if (!e) return;
+  if (cur.champ === key) return;
+  const prev = cur.champ;
+  cur.champ = key;
+  // 이미 본 덱에 같은 카드가 있으면 1장을 챔피언 구역으로 옮긴 것으로 본다
+  if (cur.main[key]) { cur.main[key]--; if (!cur.main[key]) delete cur.main[key]; }
+  if (prev && prev !== key) { /* 이전 챔피언 사본 1장은 덱에서 뺀다 */ }
+  persist(); toast(t('tChampSet'));
+  autoPool(); renderAll();
+}
+function canAdd(e, zone) {
+  const s = st(e.key);
+  if (s.banned) return t('tBan');
+  if (cur.legend && !inIdentity(cur, e)) return t('tIdentity');
+  if (copiesOf(cur, e.key) + 1 > maxCopies(e)) return e.u ? t('tUnique') : t('tMax', { n: R('copies') });
+  if (e.s === 'signature' && sigTotal(cur) + 1 > R('signature')) return t('tSig', { n: R('signature') });
+  if (zone === 'side' && sideTotal(cur) + 1 > R('sideboard')) return t('tSideMax', { n: R('sideboard') });
+  return null;
+}
+function addCard(key, zone) {
+  const e = E[key]; if (!e) return;
+  if (!cur.legend) { toast(t('legendFirst'), true); return; }
+  const err = canAdd(e, zone);
+  if (err) { toast(err, true); return; }
+  const z = zone === 'side' ? cur.side : cur.main;
+  z[key] = (z[key] || 0) + 1;
+  changed(key); flashRow(key);
+}
+function removeCard(key, zone) {
+  const z = zone === 'side' ? cur.side : cur.main;
+  if (!z[key]) { if (zone !== 'side' && cur.champ === key) toast(t('tChampRow')); return; }
+  z[key]--; if (!z[key]) delete z[key];
+  changed(key);
+}
+function toggleBf(key, remove) {
+  const e = E[key]; if (!e) return;
+  const i = cur.bf.indexOf(key);
+  if (i >= 0) { cur.bf.splice(i, 1); changed(key); return; }
+  if (remove) return;
+  if (st(key).banned) { toast(t('tBan'), true); return; }
+  if (cur.bf.length >= R('battlefields')) { toast(t('tBfMax', { n: R('battlefields') }), true); return; }
+  cur.bf.push(key); changed(key);
+}
+function flashRow(key) { const r = document.querySelector('#deckPane .row[data-key="' + key + '"]'); if (r) { r.classList.remove('flash'); void r.offsetWidth; r.classList.add('flash'); } }
+
+// ================= 이벤트 =================
+let longPressed = false;
+function bindEvents() {
+  $('poolTabs').onclick = ev => { const b = ev.target.closest('button[data-pool]'); if (!b || b.disabled) return; view.pool = b.dataset.pool; view.doms.clear(); view.cost = null; view.type = 'all'; renderPoolBar(); renderPool(); };
+  $('poolSearch').oninput = ev => { view.q = ev.target.value; renderPool(); };
+  $('poolFilters').onclick = ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.type) view.type = b.dataset.type;
+    else if (b.dataset.cost != null) { const n = +b.dataset.cost; view.cost = view.cost === n ? null : n; }
+    else if (b.dataset.dom) { const d = b.dataset.dom; view.doms.has(d) ? view.doms.delete(d) : view.doms.add(d); }
+    else if (b.dataset.owned) view.owned = !view.owned;
+    else if (b.dataset.target) { view.target = b.dataset.target; renderDeck(); }
+    renderPoolBar(); renderPool();
+  };
+  const grid = $('poolGrid');
+  grid.onclick = ev => {
+    if (longPressed) { longPressed = false; return; }
+    const tile = ev.target.closest('.tile'); if (!tile) return;
+    const key = tile.dataset.key;
+    const minus = ev.target.closest('[data-minus]');
+    if (view.pool === 'legend') return setLegend(key);
+    if (view.pool === 'champion') return setChamp(key);
+    if (view.pool === 'battlefield') return toggleBf(key, !!minus);
+    if (minus) return removeCard(key, view.target);
+    addCard(key, view.target);
+  };
+  grid.oncontextmenu = ev => {
+    const tile = ev.target.closest('.tile'); if (!tile || view.pool !== 'main') return;
+    ev.preventDefault(); removeCard(tile.dataset.key, view.target);
+  };
+  $('deckPane').onclick = ev => {
+    const go = ev.target.closest('[data-goto]');
+    if (go && !ev.target.closest('.row')) { const p = go.dataset.goto; if ((p === 'champion' || p === 'main' || p === 'battlefield') && !cur.legend) view.pool = 'legend'; else view.pool = p; renderPoolBar(); renderPool(); showPane('pool'); return; }
+    const rb = ev.target.closest('[data-ract]');
+    if (rb) {
+      const dm = rb.closest('[data-rune]').dataset.rune;
+      if (rb.dataset.ract === 'inc') { if (runeTotal(cur) >= R('runes')) { toast(t('tRuneMax', { n: R('runes') }), true); return; } cur.runes[dm] = (cur.runes[dm] || 0) + 1; }
+      else { if (!cur.runes[dm]) return; cur.runes[dm]--; if (!cur.runes[dm]) delete cur.runes[dm]; }
+      changed(); return;
+    }
+    const b = ev.target.closest('[data-act]'); if (!b) return;
+    const row = b.closest('.row'); const key = row.dataset.key, zone = row.dataset.zone;
+    if (zone === 'bf') { if (b.dataset.act === 'dec') toggleBf(key, true); return; }
+    if (b.dataset.act === 'inc') addCard(key, zone); else removeCard(key, zone);
+  };
+  $('deckName').oninput = ev => { cur.name = ev.target.value.trim(); persist(); };
+  $('envSeg').onclick = ev => { const b = ev.target.closest('button[data-env]'); if (!b || b.dataset.env === cur.env) return; cur.env = b.dataset.env; ENVC = null; persist(); renderAll(); };
+  $('newBtn').onclick = () => { cur = newDeck(cur.env); decks.unshift(cur); persist(true); saveCurPointer(); ENVC = null; autoPool(); renderAll(); $('deckName').focus(); };
+  $('myDecksBtn').onclick = ev => { ev.stopPropagation(); toggleDecksPop(); };
+  $('shareBtn').onclick = shareLink;
+  $('textBtn').onclick = openText;
+  $('importBtn').onclick = openImport;
+  $('practiceBtn').onclick = openPractice;
+  $('langSel').onchange = ev => { localStorage.setItem('rb_print', ev.target.value); location.reload(); };
+  $('mtabs').onclick = ev => { const b = ev.target.closest('button[data-m]'); if (b) showPane(b.dataset.m); };
+  document.addEventListener('click', ev => { if (!ev.target.closest('#decksPop') && !ev.target.closest('#myDecksBtn')) closeDecksPop(); });
+  document.addEventListener('keydown', ev => {
+    if (ev.key !== 'Escape') return;
+    closeDecksPop(); $('textModal').classList.remove('show'); $('rulesModal').classList.remove('show');
+    if ($('prac').classList.contains('show')) closePractice();
+  });
+  ['textModal', 'rulesModal'].forEach(id => $(id).addEventListener('click', ev => { if (ev.target.id === id) $(id).classList.remove('show'); }));
+  // 미리보기 (마우스) / 길게 누르기 (터치)
+  const peek = $('peek');
+  const fine = matchMedia('(pointer: fine)').matches;
+  document.addEventListener('mouseover', ev => {
+    if (!fine) return;
+    const el = ev.target.closest('[data-peek], #poolGrid .tile');
+    if (!el) { peek.classList.remove('show'); return; }
+    const key = el.dataset.peek || el.dataset.key; const e = E[key];
+    if (!e) { peek.classList.remove('show'); return; }
+    peek.classList.toggle('wide', e.type === 'battlefield');
+    peek.firstChild.src = thumb(cardImg(e.rep), 600);
+    const r = el.getBoundingClientRect(); const w = e.type === 'battlefield' ? 420 : 300; const h = e.type === 'battlefield' ? 300 : 420;
+    let x = r.right + 14; if (x + w > innerWidth - 10) x = r.left - w - 14; if (x < 10) x = 10;
+    let y = Math.min(Math.max(10, r.top + r.height / 2 - h / 2), innerHeight - h - 10);
+    peek.style.left = x + 'px'; peek.style.top = y + 'px';
+    peek.classList.add('show');
+  });
+  document.addEventListener('scroll', () => peek.classList.remove('show'), { passive: true });
+  let lpTimer = null;
+  grid.addEventListener('touchstart', ev => {
+    const tile = ev.target.closest('.tile'); if (!tile) return;
+    lpTimer = setTimeout(() => { longPressed = true; const e = E[tile.dataset.key]; if (e && view.pool === 'main') removeCard(e.key, view.target); if (navigator.vibrate) navigator.vibrate(15); }, 520);
+  }, { passive: true });
+  ['touchend', 'touchmove', 'touchcancel'].forEach(n => grid.addEventListener(n, () => clearTimeout(lpTimer), { passive: true }));
+}
+function showPane(p) {
+  document.body.classList.toggle('show-deck', p === 'deck');
+  document.querySelectorAll('#mtabs button').forEach(b => b.classList.toggle('active', b.dataset.m === p));
+  if (matchMedia('(max-width: 900px)').matches) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ---- 내 덱 목록 ----
+function toggleDecksPop() {
+  const pop = $('decksPop');
+  if (pop.classList.contains('show')) return closeDecksPop();
+  const list = decks.filter(d => d.legend || Object.keys(d.main).length || d === cur);
+  pop.innerHTML = '<div class="pop-title">' + esc(t('myDecks')) + ' · ' + list.length + '</div>' + (list.length ? list.map(d => {
+    const L = E[d.legend];
+    const errs = checkDeck(d).filter(c => !c.ok && c.level === 'err').length;
+    return '<div class="dl-item' + (d === cur ? ' cur' : '') + '" data-id="' + d.id + '"><span class="th" style="' + (L ? 'background-image:url(\'' + esc(thumb(cardImg(L.rep), 160)) + '\')' : '') + '"></span><span class="tx"><b>' + esc(deckDisplayName(d)) + '</b><span><i class="ok-dot' + (errs ? '' : ' ok') + '"></i>' + esc(d.env === 'kr' ? t('envKr') : t('envGlobal')) + ' · ' + mainTotal(d) + '/' + R('mainExact') + '</span></span><span class="ac"><button data-dup="1" title="' + esc(t('dup')) + '"><svg class="ico sm"><use href="#i-copy"/></svg></button><button data-del="1" title="' + esc(t('del')) + '"><svg class="ico sm"><use href="#i-trash"/></svg></button></span></div>';
+  }).join('') : '<div class="pop-title">' + esc(t('noDecks')) + '</div>');
+  const r = $('myDecksBtn').getBoundingClientRect();
+  pop.style.top = (r.bottom + 8) + 'px';
+  pop.style.left = Math.max(10, Math.min(r.left, innerWidth - 350)) + 'px';
+  pop.classList.add('show'); $('myDecksBtn').setAttribute('aria-expanded', 'true');
+  pop.onclick = ev => {
+    const it = ev.target.closest('.dl-item'); if (!it) return;
+    const d = decks.find(x => x.id === it.dataset.id); if (!d) return;
+    if (ev.target.closest('[data-dup]')) { const c = JSON.parse(JSON.stringify(slim(d))); c.id = uid(); c.name = deckDisplayName(d) + t('copySuffix'); fixDeck(c); decks.unshift(c); cur = c; persist(); }
+    else if (ev.target.closest('[data-del]')) {
+      if (!confirm(t('delConfirm', { n: deckDisplayName(d) }))) return;
+      decks = decks.filter(x => x !== d);
+      if (cur === d) cur = decks[0] || newDeck();
+      persist(); toast(t('tDeleted'));
+    } else { cur = d; saveCurPointer(); }
+    ENVC = null; closeDecksPop(); autoPool(); renderAll();
+  };
+}
+function closeDecksPop() { $('decksPop').classList.remove('show'); $('myDecksBtn').setAttribute('aria-expanded', 'false'); }
+
+// ---- 공유 링크 ----
+function b64e(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function b64d(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); }
+function shareLink() {
+  const d = slim(cur); delete d.id; delete d.updated;
+  const url = location.origin + '/deck#d=' + b64e(JSON.stringify({ v: 1, n: d.name, e: d.env, l: d.legend, c: d.champ, m: d.main, s: d.side, b: d.bf, r: d.runes }));
+  copyText(url).then(() => toast(t('tLink')));
+}
+function copyText(s) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(s);
+  const ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); return Promise.resolve();
+}
+function readShared() {
+  const m = location.hash.match(/#d=([A-Za-z0-9_-]+)/); if (!m) return null;
+  try {
+    const o = JSON.parse(b64d(m[1]));
+    const d = fixDeck({ id: uid(), name: o.n || '', env: o.e, legend: E[o.l] ? o.l : null, champ: E[o.c] ? o.c : null, main: {}, side: {}, bf: (o.b || []).filter(k => E[k]), runes: o.r || {}, updated: Date.now() });
+    for (const k in (o.m || {})) if (E[k]) d.main[k] = +o.m[k];
+    for (const k in (o.s || {})) if (E[k]) d.side[k] = +o.s[k];
+    return d;
+  } catch (e) { return null; } finally { history.replaceState(null, '', location.pathname + location.search); }
+}
+
+// ---- 텍스트 내보내기 / 가져오기 ----
+let textLang = 'en';
+function deckText(d, lang) {
+  const nm = e => lang === 'ko' ? (e.ko || e.en) : lang === 'zh' ? (e.zh || e.en) : e.en;
+  const H = lang === 'ko' ? ['전설', '챔피언', '본 덱', '전장', '룬', '사이드보드'] : ['Legend', 'Champion', 'MainDeck', 'Battlefields', 'Runes', 'Sideboard'];
+  const L = E[d.legend], C = E[d.champ];
+  const lines = ['# ' + deckDisplayName(d) + ' — rbwhale.com/deck'];
+  const tgN = e => { const T = TAG_NAME[e.g[0]]; return !T ? '' : lang === 'ko' ? (T.ko || T.en) : lang === 'zh' ? (T.zh || T.en) : T.en; };
+  lines.push(H[0] + ':'); if (L) lines.push('1 ' + (tgN(L) ? tgN(L) + ', ' : '') + nm(L));
+  lines.push(H[1] + ':'); if (C) lines.push('1 ' + nm(C));
+  lines.push(H[2] + ':');
+  Object.keys(d.main).map(k => E[k]).filter(Boolean).sort((a, b) => ((a.e || 0) - (b.e || 0)) || a.en.localeCompare(b.en)).forEach(e => lines.push(d.main[e.key] + ' ' + nm(e)));
+  lines.push(H[3] + ':'); d.bf.forEach(k => E[k] && lines.push('1 ' + nm(E[k])));
+  lines.push(H[4] + ':'); Object.keys(d.runes).forEach(dm => { if (d.runes[dm] && RUNE_OF[dm]) lines.push(d.runes[dm] + ' ' + nm(E[RUNE_OF[dm]])); });
+  if (Object.keys(d.side).length) { lines.push(H[5] + ':'); Object.keys(d.side).forEach(k => E[k] && lines.push(d.side[k] + ' ' + nm(E[k]))); }
+  return lines.join('\n');
+}
+function openText() {
+  const box = $('textBox');
+  const draw = () => {
+    box.innerHTML = '<button class="x" data-close="1" aria-label="' + esc(t('close')) + '"><svg class="ico"><use href="#i-x"/></svg></button><h2>' + esc(t('textTitle')) + '</h2><p class="help">' + esc(t('textHelp')) + '</p>' +
+      '<div class="seg sub" style="margin-bottom:10px">' + [['en', 'English'], ['ko', '한국어'], ['zh', '中文']].map(([k, l]) => '<button data-tl="' + k + '" class="' + (textLang === k ? 'active' : '') + '">' + l + '</button>').join('') + '</div>' +
+      '<textarea id="deckTextOut" readonly>' + esc(deckText(cur, textLang)) + '</textarea><div class="row-btns"><button class="btn-gold" id="copyTextBtn"><svg class="ico"><use href="#i-copy"/></svg>' + esc(t('copy')) + '</button></div>';
+    $('copyTextBtn').onclick = () => copyText($('deckTextOut').value).then(() => toast(t('tCopied')));
+  };
+  box.onclick = ev => { if (ev.target.closest('[data-close]')) $('textModal').classList.remove('show'); const b = ev.target.closest('[data-tl]'); if (b) { textLang = b.dataset.tl; draw(); } };
+  draw(); $('textModal').classList.add('show');
+}
+function openImport() {
+  const box = $('textBox');
+  box.innerHTML = '<button class="x" data-close="1" aria-label="' + esc(t('close')) + '"><svg class="ico"><use href="#i-x"/></svg></button><h2>' + esc(t('importTitle')) + '</h2><p class="help">' + esc(t('importHelp')) + '</p><textarea id="deckTextIn" placeholder="Legend:\n1 ...\nChampion:\n1 ...\nMainDeck:\n3 ..."></textarea><div class="row-btns"><button class="btn-gold" id="importDoBtn">' + esc(t('importDo')) + '</button></div>';
+  box.onclick = ev => { if (ev.target.closest('[data-close]')) $('textModal').classList.remove('show'); };
+  $('importDoBtn').onclick = () => { const r = importText($('deckTextIn').value); if (r) $('textModal').classList.remove('show'); };
+  $('textModal').classList.add('show'); setTimeout(() => $('deckTextIn').focus(), 50);
+}
+let NAME_IDX = null;
+function nameIndex() {
+  if (NAME_IDX) return NAME_IDX;
+  NAME_IDX = {};
+  for (const e of ENTRIES) {
+    [e.en, e.ko, e.zh].forEach(n => { if (n) NAME_IDX[norm(n)] = NAME_IDX[norm(n)] || e.key; });
+    e.codes.forEach(c => NAME_IDX[norm(c)] = e.key);
+    if (e.type === 'legend' && e.g[0]) { NAME_IDX[norm(e.g[0] + ' ' + e.en)] = e.key; if (TAG_NAME[e.g[0]] && TAG_NAME[e.g[0]].ko && e.ko) NAME_IDX[norm(TAG_NAME[e.g[0]].ko + ' ' + e.ko)] = e.key; if (TAG_NAME[e.g[0]] && TAG_NAME[e.g[0]].zh && e.zh) NAME_IDX[norm(TAG_NAME[e.g[0]].zh + ' ' + e.zh)] = e.key; }
+  }
+  return NAME_IDX;
+}
+function findKey(name) {
+  const idx = nameIndex();
+  const code = name.match(/\b([A-Z]{2,4}-?\d{2,3}[a-z*]?)\b/i);
+  if (code) { const k = idx[norm(code[1].replace(/^([A-Z]+)-?(\d+)/i, (m, a, b) => a.toUpperCase() + '-' + b.padStart(3, '0')))] || idx[norm(code[1])]; if (k) return k; }
+  const clean = name.replace(/\s*[\(\[][^)\]]*[\)\]]\s*$/, '').trim();
+  return idx[norm(clean)] || idx[norm(name)] || null;
+}
+function importText(txt) {
+  const d = newDeck(cur.env);
+  const SEC = [[/^(legends?|전설|传奇)$/i, 'legend'], [/^(chosen ?champion|champions?|챔피언|선택 ?챔피언|英雄|指定英雄)$/i, 'champ'], [/^(main ?deck|main|deck|본 ?덱|메인 ?덱?|주 ?덱|主卡组)$/i, 'main'], [/^(battlefields?|전장|战场)$/i, 'bf'], [/^(runes?|rune ?deck|룬|룬 ?덱|符文)$/i, 'rune'], [/^(side ?board|sideboard|side ?deck|사이드 ?보드|사이드|보조 ?덱|备牌)$/i, 'side']];
+  let sec = null; const miss = []; let champSec = 0;
+  const handle = (q, key) => {
+    const e = E[key];
+    let where = sec;
+    if (!where) where = e.type === 'legend' ? 'legend' : e.type === 'battlefield' ? 'bf' : e.type === 'rune' ? 'rune' : 'main';
+    if (where === 'legend' || e.type === 'legend') { d.legend = key; return; }
+    if (where === 'bf' || e.type === 'battlefield') { if (!d.bf.includes(key)) d.bf.push(key); return; }
+    if (where === 'rune' || e.type === 'rune') { const dm = e.dom[0]; if (dm) d.runes[dm] = (d.runes[dm] || 0) + q; return; }
+    if (where === 'champ') { d.champ = key; champSec = 1; if (q > 1) d.main[key] = (d.main[key] || 0) + q - 1; return; }
+    const z = where === 'side' ? d.side : d.main; z[key] = (z[key] || 0) + q;
+  };
+  for (let raw of String(txt || '').split(/\r?\n/)) {
+    let line = raw.replace(/\/\/.*$/, '').trim();
+    if (!line || line.startsWith('#')) continue;
+    const hm = line.match(/^([^:：]+)[:：]\s*(.*)$/);
+    const headTxt = (hm ? hm[1] : line).replace(/[\(\[][^\)\]]*[\)\]]/g, '').replace(/\d+/g, '').trim();
+    let hit = null; for (const [re, s] of SEC) if (re.test(headTxt)) { hit = s; break; }
+    if (hit) { sec = hit; line = hm ? hm[2].trim() : ''; if (!line) continue; }
+    let q = 1, name = line;
+    let m = line.match(/^(\d+)\s*[xX×]?\s+(.+)$/) || null;
+    if (m) { q = +m[1]; name = m[2]; } else if ((m = line.match(/^(.+?)\s+[xX×]\s*(\d+)$/))) { q = +m[2]; name = m[1]; }
+    const key = findKey(name.trim());
+    if (!key) { miss.push(name.trim()); continue; }
+    handle(q, key);
+  }
+  // 챔피언을 본 덱에도 함께 적은 목록이면 1장 겹치므로 뺀다
+  if (d.champ && champSec && copiesOf(d, d.champ) > maxCopies(E[d.champ]) && d.main[d.champ]) { d.main[d.champ]--; if (!d.main[d.champ]) delete d.main[d.champ]; }
+  // 챔피언 칸이 없으면 본 덱에서 전설과 같은 챔피언 유닛을 하나 골라 둔다
+  if (!d.champ && d.legend) {
+    const tg = legendTag(E[d.legend]);
+    const k = Object.keys(d.main).find(k => E[k] && E[k].s === 'champion' && E[k].g.includes(tg));
+    if (k) { d.champ = k; d.main[k]--; if (!d.main[k]) delete d.main[k]; }
+  }
+  const n = mainTotal(d) + runeTotal(d) + d.bf.length + (d.legend ? 1 : 0) + sideTotal(d);
+  if (!n) { toast(t('tMiss', { l: miss.slice(0, 4).join(', ') || '-' }), true); return false; }
+  decks.unshift(d); cur = d; ENVC = null; persist(); autoPool(); renderAll();
+  toast(t('tImported', { n: mainTotal(d) }) + (miss.length ? ' · ' + t('tMiss', { l: miss.slice(0, 3).join(', ') + (miss.length > 3 ? ' …' : '') }) : ''), !!miss.length);
+  return true;
+}
+
+// ---- 규칙 · 금지 목록 ----
+function openRules() {
+  const r = RULES.envs[cur.env], doc = RULES.docs[UI === 'ko' ? 'ko' : 'en'] || RULES.docs.en;
+  const nm = n => { const k = findKey(n) || findKey('the ' + n); return k ? nameOf(E[k]) : n; };
+  let cards = r.cards || [], bfs = r.battlefields || [], soon = false;
+  if (cur.env === 'kr' && !cards.length && !bfs.length && r.scheduled) { cards = r.scheduled.cards || []; bfs = r.scheduled.battlefields || []; soon = r.scheduled.from > TODAY; }
+  const tags = arr => arr.length ? '<div class="ban-names">' + arr.map(n => '<span class="' + (soon ? 'soon' : '') + '">' + esc(nm(n)) + '</span>').join('') + '</div>' : '<p class="help">' + esc(t('none')) + '</p>';
+  const hist = (RULES.history || []).filter(h => h.env === cur.env).slice(-6).reverse();
+  let h = '<button class="x" data-close="1"><svg class="ico"><use href="#i-x"/></svg></button><h2>' + esc(t('rulesTitle')) + ' · ' + esc(cur.env === 'kr' ? t('envKr') : t('envGlobal')) + '</h2>' +
+    '<p class="help">' + esc(t('checked', { d: fmtDate(checkedDay()) })) + '</p>';
+  h += '<h4>' + esc(t('deckRules')) + '</h4><div class="rules-list">' +
+    [['rMain', 'rMainV', { a: R('mainMin'), b: R('mainExact') }], ['rCopies', 'rCopiesV', { n: R('copies') }], ['rSig', 'rSigV', { n: R('signature') }], ['rRunes', 'rRunesV', { n: R('runes') }], ['rBf', 'rBfV', { n: R('battlefields') }], ['rSide', 'rSideV', { n: R('sideboard') }], ['rHand', 'rHandV', { n: R('hand'), m: R('mulligan') }], ['rTurn', 'rTurnV', { c: R('channel'), d: R('draw') }], ['rWin', 'rWinV', { n: R('victory') }]]
+      .map(([a, b, v]) => '<span>' + esc(t(a)) + '</span><b>' + esc(t(b, v)) + '</b>').join('') + '</div>';
+  h += '<h4>' + esc(t('banCards')) + (soon ? ' · ' + esc(t('schedNote', { d: fmtDate(r.scheduled.from), n: cards.length + bfs.length })) : '') + '</h4>' + tags(cards);
+  h += '<h4>' + esc(t('banBfs')) + '</h4>' + tags(bfs);
+  if (r.note && cur.env === 'kr' && UI === 'ko') h += '<p class="help">' + esc(r.note) + '</p>';
+  if (hist.length) h += '<h4>' + esc(t('recent')) + '</h4><div class="hist">' + hist.map(x => '<div><b>' + esc(fmtDate(x.date)) + '</b> · ' + (x.kind === 'sets' ? esc(t('setAdded')) + ' ' + esc((x.added || []).map(setName).join(', ')) : ((x.added || []).length ? esc(t('added')) + ': ' + esc(x.added.map(nm).join(', ')) : '') + ((x.removed || []).length ? ((x.added || []).length ? ' / ' : '') + esc(t('removed')) + ': ' + esc(x.removed.map(nm).join(', ')) : '')) + '</div>').join('') + '</div>';
+  h += '<div class="row-btns">' + (doc && doc.core ? '<a class="linkish" target="_blank" rel="noopener" href="' + esc(doc.core.url) + '">' + esc(t('coreDoc', { d: doc.core.updated })) + '</a>' : '') + (doc && doc.tournament ? '<a class="linkish" target="_blank" rel="noopener" href="' + esc(doc.tournament.url) + '">' + esc(t('tourDoc')) + '</a>' : '') + '<a class="linkish" target="_blank" rel="noopener" href="' + esc(r.source) + '">' + esc(t('src')) + '</a></div>';
+  const box = $('rulesBox'); box.innerHTML = h;
+  box.onclick = ev => { if (ev.target.closest('[data-close]')) $('rulesModal').classList.remove('show'); };
+  $('rulesModal').classList.add('show');
+}
+
+// ================= 드로우 연습 =================
+const P = { first: true };
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function openPractice() {
+  if (!cur.champ || !Object.keys(cur.main).length) { toast(t('needChamp'), true); return; }
+  $('prac').classList.add('show'); document.body.style.overflow = 'hidden';
+  pracStart();
+}
+function closePractice() { $('prac').classList.remove('show'); document.body.style.overflow = ''; }
+function pracStart() {
+  P.pile = []; for (const k in cur.main) for (let i = 0; i < cur.main[k]; i++) P.pile.push(k);
+  shuffle(P.pile);
+  P.runePile = []; for (const dm in cur.runes) for (let i = 0; i < cur.runes[dm]; i++) P.runePile.push(dm);
+  shuffle(P.runePile);
+  P.hand = []; P.played = []; P.runes = []; P.turn = 0; P.phase = 'mull'; P.sel = new Set(); P.fresh = new Set();
+  P.bf = cur.bf.length ? cur.bf[Math.floor(Math.random() * cur.bf.length)] : null;
+  pracDraw(R('hand'));
+  renderPractice();
+}
+function pracDraw(n) { for (let i = 0; i < n && P.pile.length; i++) { const k = P.pile.shift(); P.hand.push({ k, id: uid() }); P.fresh.add(P.hand[P.hand.length - 1].id); } }
+function pracChannel(n) { for (let i = 0; i < n && P.runePile.length; i++) P.runes.push({ d: P.runePile.shift(), fresh: true }); }
+function pracTurn() {
+  P.turn++; P.fresh = new Set(); P.runes.forEach(r => r.fresh = false);
+  pracChannel(R('channel') + (!P.first && P.turn === 1 ? 1 : 0));
+  pracDraw(R('draw'));
+  renderPractice();
+}
+function pracMulligan() {
+  const aside = P.hand.filter(h => P.sel.has(h.id));
+  P.hand = P.hand.filter(h => !P.sel.has(h.id));
+  P.fresh = new Set();
+  pracDraw(aside.length);
+  aside.forEach(h => P.pile.push(h.k));   // 재활용: 덱 맨 아래
+  P.sel = new Set(); P.phase = 'play';
+  pracTurn();
+}
+function hyper(N, k, n) { if (k <= 0) return 0; if (n >= N) return 1; let p = 1; for (let i = 0; i < n; i++) p *= (N - k - i) / (N - i); return 1 - Math.max(0, p); }
+function renderPractice() {
+  const L = E[cur.legend], C = E[cur.champ], B = E[P.bf];
+  const img = (e, w) => '<img src="' + esc(thumb(cardImg(e.rep), w || 300)) + '" alt="' + esc(nameOf(e)) + '">';
+  let h = '<div class="pr-top"><h2>' + esc(t('pracTitle')) + '</h2><span class="dn">' + esc(deckDisplayName(cur)) + '</span><div class="sp">' +
+    '<div class="seg sub"><button data-first="1" class="' + (P.first ? 'active' : '') + '">' + esc(t('first')) + '</button><button data-first="0" class="' + (!P.first ? 'active' : '') + '">' + esc(t('second')) + '</button></div>' +
+    '<button class="icon-btn" data-p="restart"><svg class="ico"><use href="#i-shuffle"/></svg>' + esc(t('restart')) + '</button><button class="icon-btn" data-p="close" aria-label="' + esc(t('close')) + '"><svg class="ico"><use href="#i-x"/></svg></button></div></div>';
+  h += '<div class="pr-body"><div class="pr-side">' +
+    '<div class="zone"><div class="zone-l">' + esc(t('legendZone')) + ' · ' + esc(t('champZone')) + '</div><div class="two">' + (L ? img(L, 260) : '') + (C ? img(C, 260) : '') + '</div></div>' +
+    (B ? '<div class="zone"><div class="zone-l">' + esc(t('bfZone')) + '</div>' + img(B, 420) + '</div>' : '') + '</div>';
+  h += '<div class="pr-main"><div class="pr-status"><span class="turn">' + (P.phase === 'mull' ? esc(t('mulligan')) : esc(t('turnN', { n: P.turn }))) + '</span>' +
+    '<span class="pill">' + t('deckLeft', { n: P.pile.length }) + '</span><span class="pill">' + t('handN', { n: P.hand.length }) + '</span><span class="pill">' + t('runesN', { n: P.runes.length }) + '</span></div>';
+  if (P.phase === 'mull') h += '<div class="pr-hint">' + esc(t('mullHint', { n: R('mulligan') })) + '</div>';
+  h += '<div class="hand">' + P.hand.map(c => { const e = E[c.k]; return '<div class="hcard' + (P.sel.has(c.id) ? ' sel' : '') + (P.fresh.has(c.id) ? ' new' : '') + '" data-h="' + c.id + '">' + img(e, 340) + (e.s === 'champion' && cur.champ === c.k ? '<span class="tag">' + esc(t('champion')) + '</span>' : '') + '</div>'; }).join('') + '</div>';
+  h += '<div class="pr-btns">' + (P.phase === 'mull'
+    ? '<button class="btn-gold" data-p="mull"' + (P.sel.size ? '' : ' disabled') + '>' + esc(t('mullDo', { n: P.sel.size })) + '</button><button class="icon-btn" data-p="keep">' + esc(t('keep')) + '</button>'
+    : '<button class="btn-gold" data-p="turn">' + esc(t('nextTurn')) + '</button><button class="icon-btn" data-p="draw">' + esc(t('drawOne')) + '</button>') + '</div>';
+  if (P.runes.length) {
+    const cnt = {}; P.runes.forEach(r => cnt[r.d] = (cnt[r.d] || 0) + 1);
+    h += '<div><div class="zone-l">' + esc(t('runesCh')) + '</div><div class="rune-row">' + Object.keys(cnt).map(dm => '<span class="rn' + (P.runes.some(r => r.d === dm && r.fresh) ? ' new' : '') + '">' + domIcon(dm, 18) + esc(domName(dm)) + ' <b class="num">' + cnt[dm] + '</b></span>').join('') + '</div></div>';
+  }
+  if (P.played.length) h += '<div><div class="zone-l">' + esc(t('played')) + '</div><div class="played">' + P.played.map(k => img(E[k], 140)).join('') + '</div></div>';
+  h += '<p class="pr-note">' + esc(t('pracNote')) + '</p></div>';
+  // 확률 표
+  const N = Object.values(cur.main).reduce((a, b) => a + b, 0);
+  const rows = Object.keys(cur.main).map(k => E[k]).filter(Boolean).sort((a, b) => ((a.e || 0) - (b.e || 0)) || nameOf(a).localeCompare(nameOf(b)));
+  h += '<div class="pr-side r"><div><div class="zone-l">' + esc(t('probTitle')) + '</div><table class="prob"><thead><tr><th></th><th>' + esc(t('probOpen')) + '</th><th>' + esc(t('probT3')) + '</th></tr></thead><tbody>' +
+    rows.map(e => { const k = cur.main[e.key]; const a = hyper(N, k, R('hand')), b = hyper(N, k, R('hand') + 3 * R('draw')); return '<tr><td title="' + esc(nameOf(e)) + '">' + k + '× ' + esc(nameOf(e)) + '</td><td class="' + (a >= .5 ? 'hi' : '') + '">' + (a * 100).toFixed(0) + '%</td><td class="' + (b >= .5 ? 'hi' : '') + '">' + (b * 100).toFixed(0) + '%</td></tr>'; }).join('') +
+    '</tbody></table><p class="pr-note" style="margin-top:8px">' + esc(t('probNote')) + '</p></div></div></div>';
+  const el = $('prac'); el.innerHTML = h;
+}
+function bindPractice() {
+  $('prac').onclick = ev => {
+    const b = ev.target.closest('[data-p], [data-first], [data-h]'); if (!b) return;
+    if (b.dataset.first != null) { P.first = b.dataset.first === '1'; pracStart(); return; }
+    if (b.dataset.h) {
+      const c = P.hand.find(x => x.id === b.dataset.h); if (!c) return;
+      if (P.phase === 'mull') { if (P.sel.has(c.id)) P.sel.delete(c.id); else if (P.sel.size < R('mulligan')) P.sel.add(c.id); }
+      else { P.hand = P.hand.filter(x => x !== c); P.played.push(c.k); }
+      P.fresh = new Set(); renderPractice(); return;
+    }
+    const a = b.dataset.p;
+    if (a === 'close') closePractice();
+    else if (a === 'restart') pracStart();
+    else if (a === 'mull') pracMulligan();
+    else if (a === 'keep') { P.phase = 'play'; P.sel = new Set(); pracTurn(); }
+    else if (a === 'turn') pracTurn();
+    else if (a === 'draw') { P.fresh = new Set(); pracDraw(1); renderPractice(); }
+  };
+}
+
+// ================= 시작 =================
+async function getJSON(urls) {
+  for (const u of urls) { try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) return await r.json(); } catch (e) {} }
+  return null;
+}
+(async function init() {
+  renderStatic();
+  const RAW = 'https://raw.githubusercontent.com/0xwhalelabs/riftbound-collection/master/data/';
+  const [cardsDoc, infoDoc, rules, prices] = await Promise.all([
+    getJSON(['data/cards.json']), getJSON([RAW + 'deckinfo.json', 'data/deckinfo.json']), getJSON([RAW + 'rules.json', 'data/rules.json']), getJSON([RAW + 'prices.json', 'data/prices.json'])
+  ]);
+  if (!cardsDoc || !infoDoc || !rules) { $('poolGrid').innerHTML = '<div class="empty">Data failed to load. Please refresh.</div>'; return; }
+  RULES = rules; PRICES = prices || {};
+  buildEntries(cardsDoc.cards, infoDoc.cards);
+  COL = localCollection();
+  const lastId = loadDecks();
+  const shared = readShared();
+  if (shared) { decks.unshift(shared); cur = shared; persist(true); saveCurPointer(); setTimeout(() => toast(t('tShared')), 400); }
+  else cur = decks.find(d => d.id === lastId) || decks[0] || newDeck();
+  autoPool();
+  bindEvents(); bindPractice();
+  renderAll();
+  if (window.RBAuth) window.RBAuth.onChange(user => { if (user) cloudLoad(user); else { cloud.ref = null; cloud.user = null; COL = localCollection(); setSync(''); renderAll(); } });
+})();
+</script>
+</body>
+</html>
