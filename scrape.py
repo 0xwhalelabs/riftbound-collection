@@ -27,6 +27,16 @@ CN_RARITY_MAP = {
     "rune_legend": "showcase",
 }
 
+# 중문판 전용(프로모) 세트 표시 이름 — 카드 이미지 하단 표기로 확인 (2026-12-09)
+CN_ONLY_SET_NAMES = {
+    "W26": "Worlds 2026",
+    "KDA": "K/DA",
+    "T1A": "T1 Edition",
+    "T1S": "T1 Signature",
+    "ARC": "Project K Arcane Collab",
+    "FND": "Project K Promo",
+}
+
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
     "Accept": "application/json, text/html",
@@ -239,11 +249,25 @@ def build():
     def has_hangul(text):
         return any("\uAC00" <= ch <= "\uD7A3" for ch in text)
 
+    # 한국어판이 나온 세트 = 갤러리에서 한글 이름이 달린 카드가 있는 세트.
+    # 이런 세트의 시그니처(*) 카드는 갤러리에 영문 이름으로 올라와도 한국어판 구성품이므로
+    # 기본 카드의 한글 이름을 빌려 와 한국어판에 넣는다 (예: SFD-227* Ahri → 아리).
+    kr_sets_live = set()
+    kr_base_names = {}
+    for it in kr_items:
+        nm = it.get("name", "")
+        if has_hangul(nm):
+            kr_sets_live.add((it["set"]["value"] or {}).get("id", ""))
+            kr_base_names[re.sub(r"[a-z*]+$", "", normalize_code(it["publicCode"]))] = nm
+
     for it in kr_items:
         code = normalize_code(it["publicCode"])
         name_kr = it.get("name", "")
-        # 실제 한국어 번역이 있는 카드만 imgKr 설정
-        img_kr = (it.get("cardImage") or {}).get("url", "") if has_hangul(name_kr) else ""
+        set_id = (it["set"]["value"] or {}).get("id", "")
+        if not has_hangul(name_kr) and set_id in kr_sets_live:
+            name_kr = kr_base_names.get(re.sub(r"[a-z*]+$", "", code), name_kr)
+        # 실제 한국어 번역이 있는 카드(또는 한국어판이 나온 세트의 카드)만 imgKr 설정
+        img_kr = (it.get("cardImage") or {}).get("url", "") if (has_hangul(name_kr) or set_id in kr_sets_live) else ""
 
         card = merged.get(code)
         if card is None:
@@ -273,7 +297,8 @@ def build():
             order.append(code)
         else:
             kr_matched += 1
-            if not card["nameKr"]:
+            # 한글 이름이 생기면 예전 영문 자리표시 이름을 덮어쓴다
+            if not card["nameKr"] or (has_hangul(name_kr) and not has_hangul(card["nameKr"])):
                 card["nameKr"] = name_kr
             if not card["imgKr"]:
                 card["imgKr"] = img_kr
@@ -313,6 +338,10 @@ def build():
     for code in order:
         sid = merged[code]["set"]
         sets.setdefault(sid, sid)
+    # 중문판 전용 세트는 API에 세트 이름이 없어 코드만 남으므로 사람이 읽는 이름을 붙인다
+    for sid, nm in CN_ONLY_SET_NAMES.items():
+        if sets.get(sid) == sid:
+            sets[sid] = nm
 
     out = {
         "sets": [{"id": k, "name": v} for k, v in sets.items()],

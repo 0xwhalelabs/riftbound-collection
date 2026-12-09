@@ -4,326 +4,601 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>민물고래의 Riftbound 도감</title>
-<meta name="description" content="Riftbound TCG 카드 도감 - 보유 카드 관리, TCGplayer 시세, 도감 가치 확인">
+<meta name="description" content="Riftbound TCG 카드 도감 - 영문판·한국어판·중문판 보유 카드 관리, TCGplayer 시세, 도감 가치 확인">
 <meta property="og:type" content="website">
 <meta property="og:title" content="민물고래의 Riftbound 도감">
-<meta property="og:description" content="Riftbound TCG 카드 도감 - 보유 카드 관리, TCGplayer 시세, 도감 가치 확인">
+<meta property="og:description" content="Riftbound TCG 카드 도감 - 영문판·한국어판·중문판 보유 카드 관리, TCGplayer 시세, 도감 가치 확인">
 <meta property="og:url" content="https://www.rbwhale.com/collection">
 <meta property="og:image" content="https://www.rbwhale.com/og-image.jpg">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="768">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="민물고래의 Riftbound 도감">
-<meta name="twitter:description" content="Riftbound TCG 카드 도감 - 보유 카드 관리, TCGplayer 시세, 도감 가치 확인">
+<meta name="twitter:description" content="Riftbound TCG 카드 도감 - 영문판·한국어판·중문판 보유 카드 관리, TCGplayer 시세, 도감 가치 확인">
 <meta name="twitter:image" content="https://www.rbwhale.com/og-image.jpg">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#080b12">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cmsassets.rgpub.io" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root {
-  --bg: #0d1117; --panel: #161b22; --panel2: #1f2630; --border: #2d3540;
-  --text: #e6edf3; --muted: #8b949e; --accent: #d4a017; --accent2: #f0c040;
-  --owned: #2ea043; --danger: #da3633;
+  --bg: #080b12; --bg-raise: #0d121c; --card: #10162299; --card-solid: #111724; --card-hover: #151c2b;
+  --line: rgba(160,176,204,.11); --line-strong: rgba(160,176,204,.22);
+  --text: #e8ecf4; --text-2: #aab3c4; --text-3: #8590a4;
+  --gold: #f0c040; --gold-deep: #d4a017; --gold-ink: #1b1504; --gold-soft: rgba(240,192,64,.12);
+  --green: #3fb950; --green-soft: rgba(63,185,80,.16); --red: #f85149;
+  --r-s: 8px; --r-m: 12px; --r-l: 18px;
+  --shadow-1: 0 1px 2px rgba(0,0,0,.35), 0 4px 14px rgba(0,0,0,.22);
+  --shadow-2: 0 8px 18px rgba(0,0,0,.45), 0 22px 48px rgba(0,0,0,.35);
+  --top-h: 60px;
+  --ease: cubic-bezier(.16,1,.3,1);
+  --wrap: 1440px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', 'Malgun Gothic', sans-serif; min-height: 100vh; }
-header { position: sticky; top: 0; z-index: 100; background: rgba(13,17,23,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 12px 20px; }
-h1 { font-size: 20px; color: var(--accent2); letter-spacing: 1px; margin-bottom: 10px; }
-h1 small { color: var(--muted); font-weight: normal; font-size: 13px; margin-left: 8px; }
-.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.toolbar .spacer { flex: 1; }
-.btn-group { display: flex; flex-wrap: wrap; gap: 4px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 3px; }
-.btn { background: transparent; color: var(--muted); border: none; border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 13px; transition: all .15s; white-space: nowrap; }
-.btn:hover { color: var(--text); background: var(--panel2); }
-.btn.active { background: var(--accent); color: #1a1a1a; font-weight: 600; }
-.btn .cnt { font-size: 11px; opacity: .7; margin-left: 3px; }
-select, input[type=text] { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 13px; outline: none; }
-input[type=text] { width: 200px; }
-input[type=text]:focus, select:focus { border-color: var(--accent); }
-.chip { display: inline-flex; align-items: center; gap: 5px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 5px 12px; cursor: pointer; font-size: 12.5px; color: var(--muted); transition: all .15s; user-select: none; }
-.chip:hover { color: var(--text); }
-.chip.active { border-color: var(--chip-color, var(--accent)); color: var(--text); background: var(--panel2); box-shadow: 0 0 6px -2px var(--chip-color, var(--accent)); }
-.chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--chip-color, var(--accent)); }
-.filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
-.filter-label { font-size: 12px; color: var(--muted); margin-right: 2px; min-width: 44px; }
-.stats-bar { padding: 8px 20px; display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--border); background: var(--panel); }
-.stats-bar b { color: var(--accent2); }
-.ticker-bar { overflow: hidden; white-space: nowrap; border-bottom: 1px solid var(--border); background: var(--panel); font-size: 13px; display: none; }
-.ticker-track { display: inline-flex; animation: ticker-scroll var(--ticker-dur, 40s) linear infinite; will-change: transform; }
-.ticker-bar:hover .ticker-track { animation-play-state: paused; }
-@keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.ticker-item { display: inline-flex; align-items: center; gap: 6px; padding: 6px 18px; color: var(--text); text-decoration: none; border-right: 1px solid var(--border); }
-.ticker-item:hover { background: rgba(255,255,255,0.05); }
-.ticker-item .tk-abbr { font-weight: 700; color: var(--accent2); }
-.ticker-item .tk-up { color: #4ade80; }
-.ticker-item .tk-down { color: #f87171; }
-.ticker-item .tk-flat { color: var(--muted); }
-.export-opt { display: block; width: 100%; text-align: left; background: none; border: none; color: var(--text); padding: 10px 14px; cursor: pointer; font-size: 12.5px; font-weight: 400; }
-.export-opt:hover { background: var(--panel); }
-.export-head { font-size: 10.5px; color: var(--muted); padding: 9px 14px 6px; letter-spacing: .06em; }
-.export-langs { display: flex; gap: 4px; padding: 0 10px 9px; border-bottom: 1px solid var(--border); }
-.lang-opt { flex: 1; padding: 6px 0; font-size: 11.5px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); border-radius: 6px; cursor: pointer; font-family: inherit; }
-.lang-opt:hover { color: var(--text); }
-.lang-opt.active { background: var(--accent); border-color: var(--accent); color: #1a1405; font-weight: 600; }
-.export-note { font-size: 10.5px; color: var(--muted); padding: 8px 14px 10px; line-height: 1.55; border-top: 1px solid var(--border); }
-.card .imgwrap:hover .qty-badge { opacity: .15; }
-.progress { flex: 1; min-width: 150px; max-width: 300px; align-self: center; height: 8px; background: var(--panel2); border-radius: 4px; overflow: hidden; }
-.progress > div { height: 100%; background: linear-gradient(90deg, var(--owned), #56d364); transition: width .3s; }
-#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; padding: 20px; }
-.card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; position: relative; transition: transform .15s, box-shadow .15s; }
-.card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,.5); }
-.card.unowned .imgwrap img { filter: grayscale(85%) brightness(.55); }
-.card .imgwrap { position: relative; aspect-ratio: 744/1039; background: var(--panel2); cursor: zoom-in; }
-.card .imgwrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.card .imgwrap .noimg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; }
-.qty-badge { position: absolute; right: 6px; bottom: 6px; transition: opacity .15s; background: var(--owned); color: #fff; font-size: 13px; font-weight: 700; min-width: 26px; height: 26px; border-radius: 13px; display: flex; align-items: center; justify-content: center; padding: 0 7px; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
-.card-info { padding: 8px 10px; }
-.card-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card-meta { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 11px; color: var(--muted); }
-.domain-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-.rarity-tag { margin-left: auto; font-size: 10.5px; padding: 1px 6px; border-radius: 4px; background: var(--panel2); }
-.card-actions { display: flex; align-items: center; border-top: 1px solid var(--border); }
-.card-actions button { flex: 1; background: transparent; border: none; color: var(--text); font-size: 17px; padding: 7px 0; cursor: pointer; transition: background .15s; }
-.card-actions button:hover { background: var(--panel2); }
-.card-actions .minus:hover { color: var(--danger); }
-.card-actions .plus:hover { color: var(--owned); }
-.card-actions .qty-num { flex: 1; text-align: center; font-size: 14px; font-weight: 600; color: var(--muted); }
-.card-actions .qty-num.has { color: var(--owned); }
-#modal { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; z-index: 200; cursor: zoom-out; }
-#modal.show { display: flex; }
-#modal img { max-width: 90vw; max-height: 90vh; border-radius: 12px; }
-.empty-msg { grid-column: 1/-1; text-align: center; color: var(--muted); padding: 60px 0; font-size: 15px; }
-#loading { text-align: center; padding: 80px 0; color: var(--muted); }
-footer { padding: 14px 20px; color: var(--muted); font-size: 11.5px; border-top: 1px solid var(--border); text-align: center; }
-.auth-area { display: flex; align-items: center; gap: 8px; font-size: 13px; }
-.auth-area .user-email { color: var(--accent2); max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sync-dot { font-size: 11.5px; color: var(--muted); }
-.sync-dot.saving { color: var(--accent2); }
-.sync-dot.saved { color: var(--owned); }
-.btn.outline { border: 1px solid var(--border); }
-.sns-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); transition: all .15s; }
-.sns-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
-.sns-btn svg { width: 17px; height: 17px; }
-#detailModal { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; z-index: 250; padding: 16px; }
-#detailModal.show { display: flex; }
-.detail-box { background: #10151c; border: 1px solid var(--border); border-radius: 16px; width: 860px; max-width: 96vw; max-height: 92vh; overflow-y: auto; }
-.detail-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #10151c; z-index: 1; }
-.detail-head .d-rarity { font-size: 18px; }
-.detail-head .d-title { font-size: 17px; font-weight: 700; }
-.detail-head .d-sub { font-size: 12px; color: var(--muted); }
-.detail-head .d-close { margin-left: auto; background: none; border: none; color: var(--muted); font-size: 20px; cursor: pointer; }
-.detail-body { display: flex; gap: 18px; padding: 18px; flex-wrap: wrap; }
-.detail-left { flex: 0 0 320px; max-width: 100%; }
-.detail-left img { width: 100%; border-radius: 12px; cursor: zoom-in; display: block; }
-.buy-box { margin-top: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
-.buy-btn { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; background: var(--accent); color: #1a1a1a; border: none; border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; }
-.buy-btn:hover { background: var(--accent2); }
-.buy-btn .price { font-size: 15px; }
-.buy-note { font-size: 10.5px; color: var(--muted); margin-top: 6px; text-align: center; }
-.detail-right { flex: 1; min-width: 260px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; align-self: flex-start; }
-.d-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.d-field.wide { grid-column: 1 / -1; }
-.d-field .lbl { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-.d-field .val { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-size: 13.5px; color: var(--accent2); min-height: 20px; }
-.d-field .val.plain { color: var(--text); }
-.d-field .val .domain-dot { width: 9px; height: 9px; margin-right: 5px; }
-.detail-qty { display: flex; align-items: center; gap: 12px; margin-top: 14px; background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
-.detail-qty button { background: var(--panel); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 8px; font-size: 17px; cursor: pointer; }
-.detail-qty .dq-num { font-size: 16px; font-weight: 700; min-width: 30px; text-align: center; }
-.card.ad-card { border-color: var(--accent); position: relative; }
-.card.ad-card .imgwrap { aspect-ratio: 5/7; }
-.card.ad-card img { width: 100%; height: 100%; object-fit: cover; }
-.card.ad-card .ad-tag { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,.65); color: var(--accent2); font-size: 10px; padding: 2px 7px; border-radius: 6px; letter-spacing: 1px; z-index: 1; }
-#toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--panel2); color: var(--text); border: 1px solid var(--accent); border-radius: 10px; padding: 12px 22px; font-size: 14px; z-index: 400; opacity: 0; pointer-events: none; transition: all .25s; box-shadow: 0 6px 24px rgba(0,0,0,.6); }
-#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-#authModal { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none; align-items: center; justify-content: center; z-index: 300; }
-#authModal.show { display: flex; }
-.auth-box { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 28px; width: 340px; max-width: 92vw; }
-.auth-box h2 { font-size: 17px; margin-bottom: 16px; color: var(--accent2); }
-.auth-box input { width: 100%; margin-bottom: 10px; padding: 10px 12px; }
-.auth-box .full-btn { width: 100%; padding: 10px; border-radius: 8px; border: none; cursor: pointer; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
-.auth-box .primary { background: var(--accent); color: #1a1a1a; }
-.auth-box .google { background: #fff; color: #333; display: flex; align-items: center; justify-content: center; gap: 8px; }
-.auth-box .switch { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 6px; cursor: pointer; }
-.auth-box .switch:hover { color: var(--text); }
-.auth-box .divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 11px; margin: 12px 0; }
-.auth-box .divider::before, .auth-box .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-.auth-box .err { color: var(--danger); font-size: 12px; margin-bottom: 8px; min-height: 15px; }
-.auth-box .close-auth { float: right; background: none; border: none; color: var(--muted); font-size: 18px; cursor: pointer; }
-/* ===== 헤더 접기 (모바일) ===== */
-.hdr-quick { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
-.hdr-quick #searchInput { flex: 1; width: auto; min-width: 0; }
-#hdrToggle { display: none; align-items: center; gap: 6px; white-space: nowrap; border: 1px solid var(--border); }
-#hdrToggle .chev { display: inline-block; transition: transform .2s; font-size: 10px; }
-#hdrToggle.open .chev { transform: rotate(180deg); }
-#hdrToggle .badge { display: none; background: var(--accent); color: #1a1a1a; font-size: 10.5px; font-weight: 700; border-radius: 9px; padding: 0 6px; min-width: 17px; text-align: center; }
-#hdrToggle .badge.show { display: inline-block; }
-#hdrTools { display: none; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-#hdrTools > span { position: relative; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: #283247 transparent; }
+body {
+  background: var(--bg); color: var(--text); min-height: 100vh;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+  font-size: 14px; line-height: 1.5; letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  caret-color: var(--gold);
+}
+body::before {
+  content: ''; position: fixed; inset: 0 0 auto 0; height: 520px; pointer-events: none; z-index: -1;
+  background: radial-gradient(900px 380px at 18% -120px, rgba(52,96,168,.16), transparent 70%),
+              radial-gradient(700px 300px at 88% -160px, rgba(212,160,23,.08), transparent 70%);
+}
+::selection { background: rgba(240,192,64,.28); color: #fff; }
+::-webkit-scrollbar { width: 10px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #232c3d; border-radius: 8px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: #2f3a50; }
+::-webkit-scrollbar-track { background: transparent; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.ico { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ico.sm { width: 15px; height: 15px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+.num { font-variant-numeric: tabular-nums; }
 
+/* ===== 상단 바 ===== */
+.topbar { position: sticky; top: 0; z-index: 120; height: var(--top-h); background: rgba(8,11,18,.82); backdrop-filter: saturate(140%) blur(14px); -webkit-backdrop-filter: saturate(140%) blur(14px); border-bottom: 1px solid var(--line); }
+.topbar .wrap { height: 100%; display: flex; align-items: center; gap: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; flex: none; }
+.brand img { width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-strong); }
+.brand-name { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; white-space: nowrap; }
+.brand-name em { font-style: normal; color: var(--gold); margin-left: 4px; font-weight: 700; }
+.tb-nav { display: flex; gap: 2px; }
+.tb-nav a { padding: 7px 11px; border-radius: 8px; color: var(--text-2); font-size: 13.5px; font-weight: 500; white-space: nowrap; transition: color .2s, background .2s; }
+.tb-nav a:hover { color: var(--text); background: rgba(255,255,255,.04); }
+.tb-nav a[aria-current="page"] { color: var(--text); font-weight: 650; }
+.search { flex: 1; min-width: 0; max-width: 420px; margin-left: auto; position: relative; }
+.search .ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-3); pointer-events: none; }
+.search input { width: 100%; height: 38px; padding: 0 36px 0 38px; background: rgba(255,255,255,.045); border: 1px solid var(--line); border-radius: 10px; outline: none; font-size: 14px; transition: border-color .2s, background .2s; }
+.search input::placeholder { color: var(--text-3); }
+.search input:focus { border-color: rgba(240,192,64,.55); background: rgba(255,255,255,.06); }
+.search .clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; display: none; align-items: center; justify-content: center; border-radius: 6px; color: var(--text-3); }
+.search .clear:hover { color: var(--text); background: rgba(255,255,255,.06); }
+.search.has .clear { display: flex; }
+.tb-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.icon-btn { height: 38px; min-width: 38px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; color: var(--text-2); border: 1px solid var(--line); background: rgba(255,255,255,.02); font-size: 13px; font-weight: 600; white-space: nowrap; transition: color .2s, border-color .2s, background .2s; }
+.icon-btn:hover, .icon-btn[aria-expanded="true"] { color: var(--text); border-color: var(--line-strong); background: rgba(255,255,255,.05); }
+.btn-gold { height: 38px; padding: 0 16px; border-radius: 10px; background: var(--gold); color: var(--gold-ink); font-weight: 700; font-size: 13.5px; white-space: nowrap; transition: background .2s, transform .2s var(--ease); }
+.btn-gold:hover { background: #f6cf5c; }
+.btn-gold:active { transform: translateY(1px); }
+.sync-dot { font-size: 12px; color: var(--text-3); white-space: nowrap; }
+.sync-dot.saving { color: var(--gold); }
+.sync-dot.saved { color: var(--green); }
+.avatar { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #2a4a85, #1a2d5a); color: #dbe6ff; font-size: 12px; font-weight: 800; }
+.acct-name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+
+/* ===== 팝오버 / 메뉴 ===== */
+.pop { overscroll-behavior: contain; position: fixed; z-index: 300; min-width: 220px; max-width: calc(100vw - 20px); background: #121826; border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: var(--shadow-2); padding: 8px; display: none; transform-origin: top; }
+.pop.show { display: block; animation: popIn .22s var(--ease); }
+@keyframes popIn { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+.pop-sec + .pop-sec { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
+.pop-title { font-size: 12px; font-weight: 650; color: var(--text-3); padding: 6px 10px 8px; }
+.pop-item { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; padding: 9px 10px; border-radius: 9px; font-size: 13.5px; color: var(--text); transition: background .15s; }
+.pop-item:hover { background: rgba(255,255,255,.055); }
+.pop-item .ico { color: var(--text-3); }
+.pop-item .check { margin-left: auto; color: var(--gold); opacity: 0; }
+.pop-item[aria-checked="true"] .check { opacity: 1; }
+.pop-item img { width: 18px; height: 18px; flex: none; }
+.pop-note { font-size: 12px; color: var(--text-3); line-height: 1.55; padding: 6px 10px 4px; }
+.pop-pills { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 8px 6px; }
+.pill { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); font-size: 12.5px; color: var(--text-2); background: rgba(255,255,255,.02); transition: all .15s; }
+.pill:hover { color: var(--text); border-color: var(--line-strong); }
+.pill.active { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); font-weight: 700; }
+.pop-sns { display: flex; gap: 8px; padding: 2px 8px 4px; }
+.pop-sns a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 9px; border-radius: 9px; border: 1px solid var(--line); font-size: 12.5px; color: var(--text-2); }
+.pop-sns a:hover { color: var(--text); border-color: var(--line-strong); }
+
+/* ===== 머리말 ===== */
+.hero { padding: 34px 0 6px; }
+.hero-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.hero h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+.hero h1 b { color: var(--gold); font-weight: 800; }
+.hero .sub { margin-top: 6px; color: var(--text-2); font-size: 14px; }
+.seg { display: inline-flex; padding: 4px; gap: 2px; border-radius: 12px; background: rgba(255,255,255,.035); border: 1px solid var(--line); }
+.seg button { height: 34px; padding: 0 14px; border-radius: 9px; color: var(--text-2); font-size: 13.5px; font-weight: 600; white-space: nowrap; transition: color .2s, background .25s var(--ease); }
+.seg button:hover { color: var(--text); }
+.seg button.active { background: var(--gold); color: var(--gold-ink); box-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.seg.sm button { height: 30px; padding: 0 11px; font-size: 13px; }
+.seg.sm button.active { background: rgba(255,255,255,.1); color: var(--text); box-shadow: none; }
+
+.news { margin-top: 22px; display: flex; align-items: center; gap: 12px; padding: 11px 12px 11px 16px; border-radius: 14px; background: linear-gradient(90deg, rgba(240,192,64,.13), rgba(240,192,64,.03) 70%); border: 1px solid rgba(240,192,64,.24); }
+.news[hidden] { display: none; }
+.news .tag { flex: none; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--gold-ink); background: var(--gold); padding: 3px 7px; border-radius: 6px; }
+.news .msg { flex: 1; min-width: 0; font-size: 14px; color: var(--text); }
+.news .msg b { color: var(--gold); font-weight: 700; }
+.news .go { flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: var(--gold); padding: 6px 10px; border-radius: 8px; }
+.news .go:hover { background: rgba(240,192,64,.12); }
+.news .x { flex: none; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--text-3); }
+.news .x:hover { color: var(--text); background: rgba(255,255,255,.06); }
+
+/* ===== 세트 타일 ===== */
+.rail-wrap { position: relative; margin: 22px -28px 0; }
+.set-rail { display: flex; gap: 12px; overflow-x: auto; padding: 4px 28px 14px; scroll-padding: 0 28px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.set-tile { position: relative; flex: none; width: 192px; height: 112px; border-radius: 14px; overflow: hidden; text-align: left; scroll-snap-align: start; background: #141b29; border: 1px solid var(--line); transition: transform .35s var(--ease), border-color .2s, box-shadow .35s var(--ease); }
+.set-tile:hover { transform: translateY(-2px); border-color: var(--line-strong); box-shadow: var(--shadow-1); }
+.set-tile .art { position: absolute; inset: 0; background-size: cover; background-position: center 24%; transform: scale(1.04); transition: transform .6s var(--ease), filter .3s; filter: saturate(.9) brightness(.82); }
+.set-tile:hover .art { transform: scale(1.09); filter: saturate(1) brightness(.9); }
+.set-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,11,18,0) 18%, rgba(8,11,18,.55) 52%, rgba(8,11,18,.94) 100%); }
+.set-tile .body { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; }
+.set-tile .code, .set-tile .name { display: block; }
+.set-tile .code { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: rgba(232,236,244,.75); }
+.set-tile .name { font-size: 15px; font-weight: 750; letter-spacing: -0.02em; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.set-tile .meta { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-size: 12px; color: var(--text-2); }
+.set-tile .bar { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.16); overflow: hidden; }
+.set-tile .bar i { display: block; height: 100%; background: var(--green); border-radius: 2px; }
+.set-tile .new { position: absolute; z-index: 1; top: 9px; right: 9px; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; padding: 2px 6px; border-radius: 5px; background: var(--gold); color: var(--gold-ink); }
+.set-tile.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 8px 20px rgba(0,0,0,.45); }
+.set-tile.active .art { filter: saturate(1.05) brightness(.95); }
+.set-tile.all { background: linear-gradient(150deg, #1d2a45, #121a2b 60%); }
+.set-tile.all .art { display: none; }
+.set-tile.all::after { background: radial-gradient(160px 90px at 85% 10%, rgba(240,192,64,.18), transparent 70%); }
+.set-tile.all .big { position: absolute; z-index: 1; top: 12px; left: 12px; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
+
+/* ===== 진행 상황 ===== */
+.summary { margin-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.summary.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.panel { background: var(--bg-raise); border: 1px solid var(--line); border-radius: var(--r-l); padding: 16px 18px; display: flex; flex-direction: column; }
+.prog-foot { margin-top: auto !important; padding-top: 12px; }
+.prog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.prog-scope { font-size: 13px; color: var(--text-2); font-weight: 600; }
+.prog-scope b { color: var(--text); }
+.prog-pct { font-size: 13px; color: var(--green); font-weight: 700; }
+.prog-main { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; }
+.prog-main .big { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+.prog-main .of { font-size: 15px; color: var(--text-3); font-weight: 600; }
+.prog-bar { height: 6px; border-radius: 4px; background: rgba(255,255,255,.07); overflow: hidden; margin-top: 10px; }
+.prog-bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #2ea043, #56d364); transition: width .6s var(--ease); }
+.prog-foot { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; color: var(--text-2); }
+.prog-foot b { color: var(--text); font-weight: 700; }
+.prog-foot .val b { color: var(--gold); }
+.prog-foot small { color: var(--text-3); font-size: 12px; }
+.boxes-title { font-size: 13px; color: var(--text-2); font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+.boxes-title small { color: var(--text-3); font-weight: 500; font-size: 12px; }
+.boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 6px; margin-top: 10px; }
+.box { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.025); border: 1px solid var(--line); transition: border-color .2s, background .2s; }
+.box:hover { border-color: var(--line-strong); background: rgba(255,255,255,.045); }
+.box .ab { font-size: 11.5px; font-weight: 700; letter-spacing: .05em; color: var(--text-3); }
+.box .pr { font-size: 14.5px; font-weight: 700; }
+.box .ch { font-size: 12px; font-weight: 600; }
+.up { color: #4ade80; } .down { color: #f87171; } .flat { color: var(--text-3); }
+
+/* ===== 필터 막대 ===== */
+.filterbar { position: sticky; top: var(--top-h); z-index: 100; margin-top: 18px; background: rgba(8,11,18,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); }
+.filterbar .wrap { position: relative; display: flex; align-items: center; gap: 8px; height: 56px; overflow-x: auto; scrollbar-width: none; }
+.filterbar .wrap::-webkit-scrollbar { display: none; }
+.f-btn { height: 34px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border-radius: 9px; border: 1px solid var(--line); color: var(--text-2); font-size: 13px; font-weight: 600; white-space: nowrap; flex: none; transition: all .15s; background: rgba(255,255,255,.02); }
+.f-btn:hover, .f-btn[aria-expanded="true"] { color: var(--text); border-color: var(--line-strong); }
+.f-btn.on { color: var(--text); border-color: rgba(240,192,64,.5); background: var(--gold-soft); }
+.f-btn .cnt { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--gold); color: var(--gold-ink); font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.f-btn .icons { display: inline-flex; }
+.f-btn .icons img { width: 16px; height: 16px; margin-left: -4px; border-radius: 50%; box-shadow: 0 0 0 2px #10151f; }
+.f-btn .icons img:first-child { margin-left: 0; }
+.f-sep { width: 1px; height: 22px; background: var(--line); flex: none; margin: 0 2px; }
+.f-select { position: relative; flex: none; }
+.f-select select { appearance: none; -webkit-appearance: none; height: 34px; padding: 0 30px 0 12px; border-radius: 9px; border: 1px solid var(--line); background: rgba(255,255,255,.02); color: var(--text-2); font-size: 13px; font-weight: 600; outline: none; cursor: pointer; }
+.f-select select:hover { color: var(--text); border-color: var(--line-strong); }
+.f-select select option { background: #121826; color: var(--text); }
+.f-select .ico { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-3); width: 14px; height: 14px; }
+.switch { position: relative; display: inline-flex; align-items: center; gap: 8px; flex: none; font-size: 13px; color: var(--text-2); font-weight: 600; cursor: pointer; user-select: none; padding: 0 4px; white-space: nowrap; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch .track { width: 32px; height: 18px; border-radius: 10px; background: rgba(255,255,255,.12); position: relative; transition: background .2s; }
+.switch .track::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #cdd5e2; transition: transform .25s var(--ease); }
+.switch input:checked + .track { background: var(--green); }
+.switch input:checked + .track::after { transform: translateX(14px); background: #fff; }
+.switch input:focus-visible + .track { outline: 2px solid var(--gold); outline-offset: 2px; }
+.f-reset { flex: none; height: 34px; padding: 0 10px; border-radius: 9px; color: var(--gold); font-size: 13px; font-weight: 700; display: none; align-items: center; gap: 5px; }
+.f-reset.show { display: inline-flex; }
+.f-reset:hover { background: var(--gold-soft); }
+.f-count { margin-left: auto; flex: none; font-size: 13px; color: var(--text-3); white-space: nowrap; padding-left: 10px; }
+.f-count b { color: var(--text); font-weight: 700; }
+
+/* ===== 카드 그리드 ===== */
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 22px 18px; padding: 24px 28px 40px; max-width: var(--wrap); margin: 0 auto; }
+.card { position: relative; display: flex; flex-direction: column; border-radius: 14px; content-visibility: auto; contain-intrinsic-size: auto 330px; }
+.card .imgwrap { position: relative; aspect-ratio: 744/1039; border-radius: 12px; overflow: hidden; background: #111724; cursor: zoom-in; box-shadow: var(--shadow-1); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.card .imgwrap::after { content: ''; position: absolute; inset: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); pointer-events: none; transition: box-shadow .25s; }
+.card:hover .imgwrap { transform: translateY(-3px); box-shadow: var(--shadow-2); }
+.card .imgwrap img { width: 100%; height: 100%; object-fit: contain; display: block; opacity: 0; transition: opacity .35s, filter .3s; }
+.card .imgwrap img.ok { opacity: 1; }
+.card .imgwrap .noimg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--text-3); font-size: 12.5px; }
+.card.owned .imgwrap::after { box-shadow: inset 0 0 0 2px var(--green); }
+.own-badge { position: absolute; top: 8px; left: 8px; z-index: 1; display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 8px 0 6px; border-radius: 12px; background: var(--green); color: #04130a; font-size: 12.5px; font-weight: 800; box-shadow: 0 2px 8px rgba(0,0,0,.45); }
+.own-badge .ico { width: 13px; height: 13px; stroke-width: 3; }
+body.dim .card:not(.owned) .imgwrap img { filter: grayscale(.85) brightness(.55); }
+.card-body { padding: 10px 2px 0; }
+.card-name { font-size: 14px; font-weight: 650; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-row { display: flex; align-items: center; gap: 6px; margin-top: 4px; min-height: 30px; }
+.card-code { display: inline-flex; align-items: center; gap: 3px; flex: 1; min-width: 0; font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.card-code .dm { width: 14px; height: 14px; flex: none; }
+.card-code .rar { width: 14px; height: 14px; flex: none; margin-left: 2px; }
+.card-code span { overflow: hidden; text-overflow: ellipsis; }
+.stepper { margin-left: auto; flex: none; display: inline-flex; align-items: center; height: 30px; border-radius: 9px; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+.stepper button { width: 26px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--text-2); transition: color .15s, background .15s; }
+.stepper button:hover { background: rgba(255,255,255,.07); color: var(--text); }
+.stepper .minus:hover { color: var(--red); }
+.stepper .plus:hover { color: var(--green); }
+.stepper button:disabled { opacity: .3; pointer-events: none; }
+.stepper .ico { width: 14px; height: 14px; stroke-width: 2.2; }
+.stepper .qty-num { min-width: 16px; text-align: center; font-size: 13px; font-weight: 700; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.stepper .qty-num.has { color: var(--green); }
+.card.owned .stepper { border-color: rgba(63,185,80,.35); }
+.card.pop .own-badge { animation: badgePop .45s var(--ease); }
+@keyframes badgePop { 0% { transform: scale(.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+.card.ad-card .ad-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; aspect-ratio: 744/1039; border-radius: 12px; border: 1px dashed var(--line-strong); color: var(--text-3); text-align: center; padding: 12px; transition: border-color .2s, color .2s; }
+.card.ad-card .ad-link:hover { border-color: rgba(240,192,64,.5); color: var(--text-2); }
+.card.ad-card .ad-link strong { color: var(--text-2); font-size: 13.5px; }
+.card.ad-card .ad-link span { font-size: 12px; }
+.card.ad-card .imgwrap img { object-fit: cover; opacity: 1; }
+.card .ad-tag { position: absolute; top: 8px; left: 8px; z-index: 2; background: rgba(0,0,0,.6); color: var(--gold); font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; letter-spacing: .08em; }
+
+.empty-msg { grid-column: 1/-1; display: flex; flex-direction: column; align-items: center; gap: 14px; color: var(--text-2); padding: 80px 0; font-size: 15px; }
+#loading { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 90px 0; color: var(--text-3); }
+#loading::before { content: ''; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line-strong); border-top-color: var(--gold); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+footer { border-top: 1px solid var(--line); padding: 26px 0 34px; color: var(--text-3); font-size: 12.5px; }
+footer .wrap { display: flex; gap: 14px 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+footer .sns { display: flex; gap: 8px; }
+footer .sns a { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid var(--line); color: var(--text-2); transition: all .2s; }
+footer .sns a:hover { color: var(--text); border-color: var(--line-strong); transform: translateY(-1px); }
+
+/* ===== 확대 / 상세 모달 ===== */
+#modal { position: fixed; inset: 0; background: rgba(3,5,9,.9); display: none; align-items: center; justify-content: center; z-index: 400; cursor: zoom-out; padding: 20px; }
+#modal.show { display: flex; animation: fade .2s; }
+#modal img { max-width: 92vw; max-height: 92vh; border-radius: 16px; box-shadow: var(--shadow-2); }
+@keyframes fade { from { opacity: 0; } }
+#detailModal { position: fixed; inset: 0; background: rgba(3,5,9,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 250; padding: 18px; }
+#detailModal.show { display: flex; animation: fade .2s; }
+.detail-box { position: relative; background: #0f1420; border: 1px solid var(--line-strong); border-radius: 22px; width: 880px; max-width: 100%; max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-2); animation: rise .35s var(--ease); }
+@keyframes rise { from { transform: translateY(14px); opacity: .4; } }
+.d-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 10px; color: var(--text-2); background: rgba(255,255,255,.04); }
+.d-close:hover { color: var(--text); background: rgba(255,255,255,.09); }
+.detail-body { display: flex; gap: 28px; padding: 26px; }
+.detail-left { flex: 0 0 330px; max-width: 100%; }
+.detail-left .dimg { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 744/1039; background: #141b29; box-shadow: var(--shadow-2); cursor: zoom-in; }
+.detail-left img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.detail-right { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.d-kicker { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-3); font-weight: 600; padding-right: 40px; }
+.d-kicker img { width: 18px; height: 18px; }
+.d-title { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-top: 8px; }
+.d-sub { margin-top: 4px; font-size: 14px; color: var(--text-2); }
+.d-list { margin-top: 18px; border-top: 1px solid var(--line); }
+.d-field { display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.d-field .lbl { flex: 0 0 96px; color: var(--text-3); }
+.d-field .val { flex: 1; min-width: 0; color: var(--text); display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+.d-field .val .dm-chip { display: inline-flex; align-items: center; gap: 5px; }
+.d-field .val .dm-chip img { width: 16px; height: 16px; }
+.d-field .val .rar { width: 16px; height: 16px; margin-right: 5px; }
+.d-kicker svg { width: 18px; height: 18px; }
+.detail-qty { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.03); border: 1px solid var(--line); }
+.detail-qty .lbl { font-size: 14px; color: var(--text-2); font-weight: 600; margin-right: auto; }
+.detail-qty button { width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center; color: var(--text); transition: background .15s, border-color .15s; }
+.detail-qty button:hover { background: rgba(255,255,255,.06); }
+.detail-qty .dq-num { font-size: 20px; font-weight: 800; min-width: 34px; text-align: center; font-variant-numeric: tabular-nums; }
+.buy-box { margin-top: 12px; }
+.buy-btn { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; background: var(--gold); color: var(--gold-ink); border-radius: 12px; padding: 13px 16px; font-size: 14.5px; font-weight: 750; transition: background .2s; }
+.buy-btn:hover { background: #f6cf5c; }
+.buy-btn .price { font-size: 15.5px; font-variant-numeric: tabular-nums; }
+.buy-btn.off { background: rgba(255,255,255,.06); color: var(--text-2); pointer-events: none; }
+.buy-note { font-size: 12px; color: var(--text-3); margin-top: 8px; text-align: center; }
+
+#toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(16px); background: #1a2232; color: var(--text); border: 1px solid var(--line-strong); border-radius: 12px; padding: 12px 20px; font-size: 14px; z-index: 500; opacity: 0; pointer-events: none; transition: all .3s var(--ease); box-shadow: var(--shadow-2); }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+#authModal { position: fixed; inset: 0; background: rgba(3,5,9,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 350; padding: 18px; }
+#authModal.show { display: flex; animation: fade .2s; }
+.auth-box { position: relative; background: #0f1420; border: 1px solid var(--line-strong); border-radius: 20px; padding: 30px 28px 24px; width: 380px; max-width: 100%; box-shadow: var(--shadow-2); animation: rise .35s var(--ease); }
+.auth-box h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px; }
+.auth-box input { width: 100%; height: 44px; margin-bottom: 10px; padding: 0 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line-strong); border-radius: 11px; outline: none; font-size: 14px; }
+.auth-box input:focus { border-color: rgba(240,192,64,.6); }
+.auth-box .full-btn { width: 100%; height: 44px; border-radius: 11px; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.auth-box .primary { background: var(--gold); color: var(--gold-ink); }
+.auth-box .primary:hover { background: #f6cf5c; }
+.auth-box .google { background: #fff; color: #1f2328; display: flex; align-items: center; justify-content: center; gap: 9px; }
+.auth-box .switch-link { display: block; width: 100%; font-size: 13px; color: var(--text-2); text-align: center; margin-top: 8px; }
+.auth-box .switch-link:hover { color: var(--text); }
+.auth-box .divider { display: flex; align-items: center; gap: 10px; color: var(--text-3); font-size: 12px; margin: 14px 0; }
+.auth-box .divider::before, .auth-box .divider::after { content: ''; flex: 1; height: 1px; background: var(--line-strong); }
+.auth-box .err { color: var(--red); font-size: 13px; margin-bottom: 8px; min-height: 18px; }
+.auth-box .close-auth { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 9px; color: var(--text-3); }
+.auth-box .close-auth:hover { color: var(--text); background: rgba(255,255,255,.06); }
+
+/* ===== 반응형 ===== */
+@media (max-width: 1100px) {
+  .tb-nav { display: none; }
+}
+@media (max-width: 860px) {
+  .summary, .summary.two { grid-template-columns: minmax(0, 1fr); }
+  .detail-body { flex-direction: column; gap: 18px; padding: 18px; }
+  .detail-left { flex: none; width: min(300px, 100%); margin: 0 auto; }
+}
 @media (max-width: 640px) {
-  header { padding: 8px 10px; }
-  h1 { font-size: 14px; gap: 6px; margin-bottom: 4px; }
-  h1 small { display: none; }
-  .sns-btn { width: 28px; height: 28px; }
-  .sns-btn svg { width: 15px; height: 15px; }
-  #hdrToggle { display: inline-flex; }
-  #hdrCollapse { display: none; }
-  #hdrCollapse.open { display: block; }
-  #hdrTools { display: flex; }
-  .hdr-quick { margin-top: 8px; }
-  #siteNav { margin: 8px 0 !important; }
-  .toolbar { gap: 6px; }
-  .filter-row { gap: 5px; margin-top: 6px; }
-  .stats-bar { padding: 6px 10px; gap: 2px 10px; font-size: 11.5px; align-items: center; }
-  .stats-bar #statValueWrap small { display: none !important; }
-  .progress { flex: 1; min-width: 70px; max-width: none; height: 6px; margin-left: 4px; }
-  #statPct { font-size: 11px; }
-  .ticker-bar { font-size: 12px; }
-  #grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; padding: 12px; }
-  .btn { padding: 8px 10px; font-size: 12.5px; }
-  .card-actions button { padding: 11px 0; font-size: 19px; }
-  .filter-label { min-width: auto; }
+  :root { --top-h: 56px; }
+  .wrap { padding: 0 14px; }
+  .topbar .wrap { gap: 8px; }
+  .brand-name { display: none; }
+  .search input { height: 36px; font-size: 16px; }
+  .icon-btn { height: 36px; min-width: 36px; padding: 0 8px; }
+  .icon-btn .lbl, .acct-name, .sync-dot { display: none; }
+  .btn-gold { height: 36px; padding: 0 12px; font-size: 13px; }
+  .hero { padding: 22px 0 2px; }
+  .hero h1 { font-size: 23px; }
+  .hero .sub { font-size: 13px; }
+  .hero-top { align-items: stretch; flex-direction: column; gap: 14px; }
+  .hero-top .seg { display: flex; }
+  .hero-top .seg button { flex: 1; padding: 0 8px; }
+  .news { margin-top: 16px; padding: 10px 8px 10px 12px; gap: 8px; }
+  .news .msg { font-size: 13px; }
+  .news .go .lbl { display: none; }
+  .rail-wrap { margin: 16px -14px 0; }
+  .set-rail { padding: 4px 14px 12px; scroll-padding: 0 14px; gap: 10px; }
+  .set-tile { width: 150px; height: 96px; }
+  .set-tile .name { font-size: 14px; }
+  .set-tile.all .big { font-size: 22px; }
+  .panel { padding: 14px; }
+  .prog-main .big { font-size: 24px; }
+  .prog-foot { gap: 6px 14px; }
+  .boxes { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .boxes::-webkit-scrollbar { display: none; }
+  .box { flex: none; min-width: 108px; }
+  .filterbar { margin-top: 14px; }
+  .filterbar .wrap { height: 52px; gap: 6px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+  .f-count { display: none; }
+  #grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; padding: 16px 14px 32px; }
+  .card-name { font-size: 13.5px; }
+  .card-code { font-size: 11.5px; }
+  .stepper button { width: 30px; height: 30px; }
+  .d-title { font-size: 22px; }
+  .d-field .lbl { flex-basis: 82px; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  #grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 </style>
 </head>
 <body>
-<header>
-  <h1 style="display:flex;align-items:center;flex-wrap:wrap;gap:8px"><span id="siteTitle">민물고래의 RIFTBOUND 도감</span> <small>League of Legends TCG Collection Tracker</small>
-    <a class="sns-btn" href="https://www.youtube.com/@riftbound-whale" target="_blank" rel="noopener" title="민물고래 유튜브"><svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg></a>
-    <a class="sns-btn" href="https://www.instagram.com/riftbound_whale/" target="_blank" rel="noopener" title="민물고래 인스타그램"><svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="#E1306C" stroke="none"/></svg></a>
-    <span style="flex:1"></span>
-    <span style="position:relative" data-hdr-tool><button class="btn outline" id="exportBtn">⬇ 내보내기</button>
-      <div id="exportMenu" style="display:none;position:absolute;top:110%;right:0;background:var(--panel2);border:1px solid var(--border);border-radius:8px;overflow:hidden;z-index:50;min-width:230px;box-shadow:0 6px 20px rgba(0,0,0,.5)">
-        <div class="export-head" id="exportLangLabel">카드 이름 언어</div>
-        <div class="export-langs" id="exportLangs">
-          <button class="lang-opt" data-elang="kr">한국어</button>
-          <button class="lang-opt" data-elang="en">영문</button>
-          <button class="lang-opt" data-elang="cn">중문</button>
-          <button class="lang-opt" data-elang="all">전체</button>
-        </div>
-        <button class="export-opt" id="exportCsvBtn">CSV — 전체 데이터 (엑셀용)</button>
-        <button class="export-opt" id="exportTxtBtn">TXT — TCGplayer Mass Entry</button>
-        <div class="export-note" id="exportNote">TCGplayer 대량 입력에는 영문 이름이 필요합니다.</div>
-      </div></span>
-    <span style="position:relative" data-hdr-tool><button class="btn outline" id="importBtn2">⬆ 가져오기</button>
-      <div id="importMenu" style="display:none;position:absolute;top:110%;right:0;background:var(--panel2);border:1px solid var(--border);border-radius:8px;overflow:hidden;z-index:50;min-width:230px;box-shadow:0 6px 20px rgba(0,0,0,.5)">
-        <button class="export-opt" id="importFileBtn">📂 파일 선택 (CSV/TXT)</button>
-        <button class="export-opt" id="tmplCsvBtn">CSV 양식 다운로드</button>
-        <button class="export-opt" id="tmplTxtBtn">TXT 양식 다운로드</button>
-        <div class="export-note" id="importNote">한국어 · 영문 · 중문 카드 이름을 모두 인식합니다.</div>
-      </div><input type="file" id="importFile" accept=".csv,.txt" style="display:none"></span>
-    <span style="position:relative" data-hdr-tool><button class="btn outline" id="curBtn">💱 USD</button>
-      <div id="curMenu" style="display:none;position:absolute;top:110%;right:0;background:var(--panel2);border:1px solid var(--border);border-radius:8px;overflow:hidden;z-index:50;min-width:110px;box-shadow:0 6px 20px rgba(0,0,0,.5)">
-        <button class="export-opt cur-opt" data-cur="USD">USD $</button>
-        <button class="export-opt cur-opt" data-cur="EUR">EUR €</button>
-        <button class="export-opt cur-opt" data-cur="KRW">KRW ₩</button>
-        <button class="export-opt cur-opt" data-cur="JPY">JPY ¥</button>
-        <button class="export-opt cur-opt" data-cur="CNY">CNY ¥</button>
-      </div></span>
-    <button class="btn outline" id="uiLangBtn" title="Language">🌐 EN</button>
-    <span class="sync-dot" id="syncDot"></span>
-    <span class="auth-area" id="authArea"><button class="btn outline" id="loginBtn">로그인</button></span>
-  </h1>
-  <div class="hdr-quick">
-    <input type="text" id="searchInput" placeholder="카드 이름/번호 검색...">
-    <button class="btn" id="hdrToggle" type="button" aria-expanded="false" aria-controls="hdrCollapse">
-      <span id="hdrToggleLabel">필터</span><span class="badge" id="hdrBadge">0</span><span class="chev">▼</span>
-    </button>
-  </div>
-  <div id="hdrCollapse">
-  <div id="hdrTools"></div>
-  <nav id="siteNav" aria-label="사이트 메뉴" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
-    <a class="btn active" href="/" aria-current="page" style="text-decoration:none">카드 도감</a>
-    <a class="btn outline" href="/t1korean" style="text-decoration:none;color:#ff5269;border-color:#73313e">T1 한국판 시리얼 ↗</a>
-  </nav>
-  <div class="toolbar">
-    <div class="btn-group" id="setTabs"></div>
-    <div class="spacer"></div>
-    <div class="btn-group" id="langTabs">
-      <button class="btn active" data-lang="en">영문판</button>
-      <button class="btn" data-lang="kr">한국어판</button>
-      <button class="btn" data-lang="cn">중문판</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2l2.4 11h11L21 8H6.2"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18.2 5.6 12 5.6 12 5.6s-6.2 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.7.5 7.9.5 7.9.5s6.2 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8z"/><path d="m10 15 5-3-5-3z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h0"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="민물고래 홈"><img src="/profile.png" alt="" width="32" height="32"><span class="brand-name">민물고래<em>도감</em></span></a>
+    <nav class="tb-nav" id="siteNav" aria-label="사이트 메뉴">
+      <a href="/collection" aria-current="page" id="navCollection">카드 도감</a>
+      <a href="/fortune" id="navFortune">오늘의 카드 운세</a>
+      <a href="/t1korean" id="navT1">T1 한국판 시리얼</a>
+    </nav>
+    <div class="search" id="searchBox">
+      <svg class="ico"><use href="#i-search"/></svg>
+      <input type="text" id="searchInput" placeholder="카드 이름/번호 검색..." autocomplete="off" enterkeyhint="search">
+      <button class="clear" id="searchClear" type="button" aria-label="검색어 지우기"><svg class="ico sm"><use href="#i-x"/></svg></button>
     </div>
-    <select id="sortSel">
+    <div class="tb-actions">
+      <span class="sync-dot" id="syncDot" aria-live="polite"></span>
+      <button class="icon-btn" id="toolsBtn" type="button" aria-haspopup="true" aria-expanded="false"><svg class="ico"><use href="#i-sliders"/></svg><span class="lbl" id="toolsLbl">도구</span></button>
+      <span id="authArea"><button class="btn-gold" id="loginBtn" type="button">로그인</button></span>
+    </div>
+  </div>
+</header>
+
+<!-- 도구 메뉴: 내보내기 / 가져오기 / 통화 / 화면 언어 -->
+<div class="pop" id="toolsMenu" role="menu" style="width:290px">
+  <div class="pop-sec">
+    <div class="pop-title" id="exportLangLabel">내보내기 · 카드 이름 언어</div>
+    <div class="pop-pills" id="exportLangs">
+      <button class="pill" data-elang="kr">한국어</button>
+      <button class="pill" data-elang="en">영문</button>
+      <button class="pill" data-elang="cn">중문</button>
+      <button class="pill" data-elang="all">전체</button>
+    </div>
+    <button class="pop-item" id="exportCsvBtn"><svg class="ico"><use href="#i-down"/></svg><span id="exportCsvLbl">CSV — 전체 데이터 (엑셀용)</span></button>
+    <button class="pop-item" id="exportTxtBtn"><svg class="ico"><use href="#i-down"/></svg><span id="exportTxtLbl">TXT — TCGplayer Mass Entry</span></button>
+    <div class="pop-note" id="exportNote">TCGplayer 대량 입력에는 영문 이름이 필요합니다.</div>
+  </div>
+  <div class="pop-sec">
+    <div class="pop-title" id="importTitle">가져오기</div>
+    <button class="pop-item" id="importFileBtn"><svg class="ico"><use href="#i-up"/></svg><span id="importFileLbl">파일 선택 (CSV/TXT)</span></button>
+    <button class="pop-item" id="tmplCsvBtn"><svg class="ico"><use href="#i-file"/></svg><span id="tmplCsvLbl">CSV 양식 다운로드</span></button>
+    <button class="pop-item" id="tmplTxtBtn"><svg class="ico"><use href="#i-file"/></svg><span id="tmplTxtLbl">TXT 양식 다운로드</span></button>
+    <div class="pop-note" id="importNote">한국어 · 영문 · 중문 카드 이름을 모두 인식합니다.</div>
+    <input type="file" id="importFile" accept=".csv,.txt" style="display:none">
+  </div>
+  <div class="pop-sec">
+    <div class="pop-title" id="curTitle">통화</div>
+    <div class="pop-pills" id="curPills">
+      <button class="pill cur-opt" data-cur="USD">USD $</button>
+      <button class="pill cur-opt" data-cur="EUR">EUR €</button>
+      <button class="pill cur-opt" data-cur="KRW">KRW ₩</button>
+      <button class="pill cur-opt" data-cur="JPY">JPY ¥</button>
+      <button class="pill cur-opt" data-cur="CNY">CNY ¥</button>
+    </div>
+  </div>
+  <div class="pop-sec">
+    <button class="pop-item" id="uiLangBtn"><svg class="ico"><use href="#i-globe"/></svg><span id="uiLangLbl">English</span></button>
+    <div class="pop-sns">
+      <a href="https://www.youtube.com/@riftbound-whale" target="_blank" rel="noopener"><svg class="ico sm" style="color:#ff4e45"><use href="#i-yt"/></svg>YouTube</a>
+      <a href="https://www.instagram.com/riftbound_whale/" target="_blank" rel="noopener"><svg class="ico sm" style="color:#e1306c"><use href="#i-ig"/></svg>Instagram</a>
+    </div>
+  </div>
+</div>
+<!-- 계정 메뉴 -->
+<div class="pop" id="acctMenu" role="menu">
+  <div class="pop-note" id="acctEmail"></div>
+  <button class="pop-item" id="nickBtn"><svg class="ico"><use href="#i-pen"/></svg><span id="nickBtnLbl">닉네임 변경</span></button>
+  <button class="pop-item" id="logoutBtn"><svg class="ico"><use href="#i-out"/></svg><span id="logoutLbl">로그아웃</span></button>
+</div>
+<!-- 필터 메뉴 -->
+<div class="pop" id="domainMenu" role="menu"></div>
+<div class="pop" id="rarityMenu" role="menu"></div>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1 id="heroTitle"><b>RIFTBOUND</b> 카드 도감</h1>
+        <p class="sub" id="heroSub">League of Legends TCG Collection Tracker</p>
+      </div>
+      <div class="seg" id="langTabs" role="tablist">
+        <button data-lang="en" role="tab">영문판</button>
+        <button data-lang="kr" role="tab">한국어판</button>
+        <button data-lang="cn" role="tab">중문판</button>
+      </div>
+    </div>
+    <div class="news" id="newsBar" hidden>
+      <span class="tag">NEW</span>
+      <span class="msg" id="newsMsg"></span>
+      <button class="go" id="newsGo" type="button"><span class="lbl" id="newsGoLbl">보러 가기</span><svg class="ico sm"><use href="#i-arrow"/></svg></button>
+      <button class="x" id="newsClose" type="button" aria-label="닫기"><svg class="ico sm"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="rail-wrap"><div class="set-rail" id="setTabs" role="tablist"></div></div>
+    <div class="summary">
+      <div class="panel">
+        <div class="prog-head"><span class="prog-scope" id="progScope"></span><span class="prog-pct num" id="statPct">0%</span></div>
+        <div class="prog-main"><span class="big num" id="statOwnedKinds">0</span><span class="of num">/ <span id="statTotal">0</span> <span id="kindsUnit">종</span></span></div>
+        <div class="prog-bar"><i id="progressBar"></i></div>
+        <div class="prog-foot">
+          <span id="statQtyWrap"></span>
+          <span class="val" id="statValueWrap"></span>
+        </div>
+      </div>
+      <div class="panel" id="boxPanel" hidden>
+        <div class="boxes-title"><span id="boxesTitle">부스터 박스 시세</span><small>TCGplayer</small></div>
+        <div class="boxes" id="tickerTrack"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="filterbar" id="filterBar">
+  <div class="wrap">
+    <div class="seg sm" id="ownTabs">
+      <button class="active" data-own="all">전체</button>
+      <button data-own="owned">보유중</button>
+      <button data-own="unowned">미보유</button>
+    </div>
+    <span class="f-sep"></span>
+    <button class="f-btn" id="domainBtn" type="button" aria-haspopup="true" aria-expanded="false"><span id="lblDomain">도메인</span><span class="icons" id="domainIcons"></span><svg class="ico sm"><use href="#i-chev"/></svg></button>
+    <button class="f-btn" id="rarityBtn" type="button" aria-haspopup="true" aria-expanded="false"><span id="lblRarity">등급</span><span class="icons" id="rarityIcons"></span><svg class="ico sm"><use href="#i-chev"/></svg></button>
+    <span class="f-select"><select id="sortSel" aria-label="정렬">
       <option value="num">넘버순</option>
       <option value="domain">도메인 색상별</option>
       <option value="rarity">등급별</option>
       <option value="name">이름순</option>
-    </select>
+    </select><svg class="ico"><use href="#i-chev"/></svg></span>
+    <span class="f-sep"></span>
+    <label class="switch"><input type="checkbox" id="dimToggle"><span class="track"></span><span id="dimLbl">미보유 흐리게</span></label>
+    <button class="f-reset" id="resetBtn" type="button"><svg class="ico sm"><use href="#i-x"/></svg><span id="resetLbl">필터 초기화</span></button>
+    <span class="f-count" id="statShownWrap"></span>
   </div>
-  <div class="filter-row">
-    <span class="filter-label" id="lblOwn">보유</span>
-    <div class="btn-group" id="ownTabs">
-      <button class="btn active" data-own="all">전체</button>
-      <button class="btn" data-own="owned">보유중</button>
-      <button class="btn" data-own="unowned">미보유</button>
-    </div>
-    <span class="filter-label" style="margin-left:10px" id="lblDomain">도메인</span>
-    <span id="domainChips"></span>
-    <span class="filter-label" style="margin-left:10px" id="lblRarity">등급</span>
-    <span id="rarityChips"></span>
-    <div class="spacer"></div>
-  </div>
-  </div><!-- /#hdrCollapse -->
-</header>
-<div class="stats-bar">
-  <span id="statShownWrap">표시 <b id="statShown">0</b>장</span>
-  <span id="statKindsWrap">전체 도감 <b id="statOwnedKinds">0</b> / <b id="statTotal">0</b></span>
-  <span id="statQtyWrap">총 보유 수량 <b id="statOwnedQty">0</b>장</span>
-  <span id="statValueWrap" title="TCGplayer">내 도감 가치 <b id="statValue" style="color:var(--accent2)">$0</b><small style="display:block;font-size:9.5px;color:var(--muted)">영문판 보유분만 합산(TCGplayer 시세) · 12시간마다 갱신</small></span>
-  <div class="progress"><div id="progressBar" style="width:0%"></div></div>
-  <span id="statPct">0%</span>
 </div>
-<div class="ticker-bar" id="tickerBar"><div class="ticker-track" id="tickerTrack"></div></div>
+
 <div id="loading">카드 데이터 로딩 중...</div>
 <div id="grid"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="footerNote">이미지 출처: playriftbound.com (EN/KR) / playloltcg.com (CN) · 로그인 시 클라우드에, 미로그인 시 브라우저에 보유 데이터가 저장됩니다.</span>
+    <span class="sns">
+      <a href="https://www.youtube.com/@riftbound-whale" target="_blank" rel="noopener" title="민물고래 유튜브" aria-label="YouTube"><svg class="ico"><use href="#i-yt"/></svg></a>
+      <a href="https://www.instagram.com/riftbound_whale/" target="_blank" rel="noopener" title="민물고래 인스타그램" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a>
+    </span>
+  </div>
+</footer>
+
 <div id="modal"><img id="modalImg" alt=""></div>
-<div id="detailModal">
+<div id="detailModal" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="detail-box">
-    <div class="detail-head">
-      <span class="d-rarity" id="dRarityIcon"></span>
-      <div>
-        <div class="d-title" id="dTitle"></div>
-        <div class="d-sub" id="dSub"></div>
-      </div>
-      <button class="d-close" id="dClose">✕</button>
-    </div>
+    <button class="d-close" id="dClose" aria-label="닫기"><svg class="ico"><use href="#i-x"/></svg></button>
     <div class="detail-body">
       <div class="detail-left">
-        <img id="dImg" alt="">
+        <div class="dimg"><img id="dImg" alt=""></div>
+      </div>
+      <div class="detail-right">
+        <div class="d-kicker"><span id="dRarityIcon"></span><span id="dKicker"></span></div>
+        <div class="d-title" id="dTitle"></div>
+        <div class="d-sub" id="dSub"></div>
+        <div class="d-list">
+          <div class="d-field"><div class="lbl" id="dLblSet">세트</div><div class="val" id="dSet"></div></div>
+          <div class="d-field"><div class="lbl" id="dLblNum">카드 번호</div><div class="val num" id="dNum"></div></div>
+          <div class="d-field"><div class="lbl" id="dLblRarity">등급</div><div class="val" id="dRarity"></div></div>
+          <div class="d-field"><div class="lbl" id="dLblType">카드 타입</div><div class="val" id="dType"></div></div>
+          <div class="d-field"><div class="lbl" id="dLblDomains">도메인</div><div class="val" id="dDomains"></div></div>
+          <div class="d-field" id="dKrRow"><div class="lbl" id="dLblKr">한국어명</div><div class="val" id="dKrName"></div></div>
+          <div class="d-field" id="dEnRow"><div class="lbl" id="dLblEn">영문명</div><div class="val" id="dEnName"></div></div>
+          <div class="d-field" id="dCnRow"><div class="lbl" id="dLblCn">중문명</div><div class="val" id="dCnName"></div></div>
+        </div>
+        <div class="detail-qty">
+          <span class="lbl" id="dQtyLbl">보유 수량</span>
+          <button id="dMinus" aria-label="한 장 빼기"><svg class="ico"><use href="#i-minus"/></svg></button>
+          <span class="dq-num" id="dQty">0</span>
+          <button id="dPlus" aria-label="한 장 더하기"><svg class="ico"><use href="#i-plus"/></svg></button>
+        </div>
         <div class="buy-box" id="dBuyBox" style="display:none">
-          <a class="buy-btn" id="dBuyBtn" target="_blank" rel="noopener"><span id="dBuyText">🛒 TCGplayer에서 구매</span><span class="price" id="dPrice"></span></a>
+          <a class="buy-btn" id="dBuyBtn" target="_blank" rel="noopener"><span style="display:inline-flex;align-items:center;gap:8px"><svg class="ico"><use href="#i-cart"/></svg><span id="dBuyText">TCGplayer에서 구매</span></span><span class="price" id="dPrice"></span></a>
           <div class="buy-note" id="dBuyNote">TCGplayer 시세(Market Price) · 영문판 기준 · 12시간마다 갱신</div>
         </div>
       </div>
-      <div class="detail-right">
-        <div class="d-grid">
-          <div class="d-field"><div class="lbl" id="dLblName">이름</div><div class="val" id="dName"></div></div>
-          <div class="d-field"><div class="lbl" id="dLblSet">세트</div><div class="val" id="dSet"></div></div>
-          <div class="d-field"><div class="lbl" id="dLblNum">카드 번호</div><div class="val plain" id="dNum"></div></div>
-          <div class="d-field"><div class="lbl" id="dLblRarity">등급</div><div class="val" id="dRarity"></div></div>
-          <div class="d-field"><div class="lbl" id="dLblType">카드 타입</div><div class="val" id="dType"></div></div>
-          <div class="d-field wide"><div class="lbl" id="dLblDomains">도메인(색상)</div><div class="val plain" id="dDomains"></div></div>
-          <div class="d-field wide" id="dKrRow"><div class="lbl" id="dLblKr">한국어명</div><div class="val plain" id="dKrName"></div></div>
-          <div class="d-field wide" id="dEnRow"><div class="lbl" id="dLblEn">영문명</div><div class="val plain" id="dEnName"></div></div>
-          <div class="d-field wide" id="dCnRow"><div class="lbl" id="dLblCn">중문명</div><div class="val plain" id="dCnName"></div></div>
-        </div>
-        <div class="detail-qty">
-          <span style="font-size:13px;color:var(--muted)" id="dQtyLbl">보유 수량</span>
-          <button id="dMinus">−</button>
-          <span class="dq-num" id="dQty">0</span>
-          <button id="dPlus">＋</button>
-        </div>
-      </div>
     </div>
   </div>
 </div>
-<div id="toast"></div>
-<div id="authModal">
+<div id="toast" role="status"></div>
+<div id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="auth-box">
-    <button class="close-auth" id="closeAuth">✕</button>
+    <button class="close-auth" id="closeAuth" aria-label="닫기"><svg class="ico"><use href="#i-x"/></svg></button>
     <h2 id="authTitle">로그인</h2>
     <button class="full-btn google" id="googleBtn"><svg width="17" height="17" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H24v8h11.3C33.7 33.4 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.9 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 5.9 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.8 13.4-4.9l-6.2-5.2C29.2 35.3 26.7 36 24 36c-5.3 0-9.7-2.6-11.3-7l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6.2 5.2C41.4 34.9 44 29.9 44 24c0-1.3-.1-2.7-.4-4z"/></svg><span id="googleBtnText">Google로 계속</span></button>
     <div class="divider" id="authDivider">또는 이메일로</div>
@@ -331,18 +606,17 @@ footer { padding: 14px 20px; color: var(--muted); font-size: 11.5px; border-top:
     <input type="text" id="authEmail" placeholder="이메일" autocomplete="email">
     <input type="password" id="authPw" placeholder="비밀번호 (6자 이상)" autocomplete="current-password">
     <button class="full-btn primary" id="emailAuthBtn">로그인</button>
-    <div class="switch" id="authSwitch">계정이 없으신가요? 회원가입</div>
-    <div class="switch" id="resetPw">비밀번호를 잊으셨나요?</div>
+    <button class="switch-link" id="authSwitch" type="button">계정이 없으신가요? 회원가입</button>
+    <button class="switch-link" id="resetPw" type="button">비밀번호를 잊으셨나요?</button>
   </div>
 </div>
-<footer id="footerNote">이미지 출처: playriftbound.com (EN/KR) / playloltcg.com (CN) · 로그인 시 클라우드에, 미로그인 시 브라우저에 보유 데이터가 저장됩니다.</footer>
 <script>
 // ===== UI 언어 (한국어/영어) =====
 let UI = localStorage.getItem('rb_ui_lang') || 'ko';
 
 // ===== 통화 설정 + 실시간 환율 =====
 let CUR = localStorage.getItem('rb_currency') || 'USD';
-const CUR_SYM = { USD: '$', EUR: '\u20ac', KRW: '\u20a9', JPY: '\u00a5', CNY: '\u00a5' };
+const CUR_SYM = { USD: '$', EUR: '€', KRW: '₩', JPY: '¥', CNY: '¥' };
 let FX = { USD: 1 };
 function money(usd) {
   let cur = CUR, rate = FX[cur];
@@ -366,26 +640,30 @@ function money(usd) {
 const STR = {
   ko: {
     title: '민물고래의 RIFTBOUND 도감', login: '로그인', logout: '로그아웃',
+    heroTitle: '<b>RIFTBOUND</b> 카드 도감', heroSub: 'League of Legends TCG Collection Tracker · 영문판 · 한국어판 · 중문판',
+    navCollection: '카드 도감', navFortune: '오늘의 카드 운세', navT1: 'T1 한국판 시리얼',
     enPrint: '영문판', krPrint: '한국어판', cnPrint: '중문판', all: '전체', owned: '보유중', unowned: '미보유',
-    own: '보유', domain: '도메인', rarity: '등급',
+    domain: '도메인', rarity: '등급', clearSel: '선택 해제',
     sortNum: '넘버순', sortDomain: '도메인 색상별', sortRarity: '등급별', sortName: '이름순',
-    searchPh: '카드 이름/번호 검색...', filters: '필터',
-    statShown: '표시 <b id="statShown">0</b>장', statKinds: '전체 도감 <b id="statOwnedKinds">0</b> / <b id="statTotal">0</b>',
-    statQty: '총 보유 수량 <b id="statOwnedQty">0</b>장',
-    statValue: '내 도감 가치 <b id="statValue" style="color:var(--accent2)">$0</b><small style="display:block;font-size:9.5px;color:var(--muted)">영문판 보유분만 합산(TCGplayer 시세) · 12시간마다 갱신</small>',
+    searchPh: '카드 이름/번호 검색...', tools: '도구', dim: '미보유 흐리게', reset: '필터 초기화',
+    shown: '<b>{n}</b>장 표시', kindsUnit: '종', progScope: '<b>{print}</b> · {set}', allSets: '전체 세트',
+    qty: '총 보유 <b>{n}</b>장', value: '영문판 가치 <b>{v}</b> <small>TCGplayer 시세 · 12시간마다 갱신</small>',
+    boxes: '부스터 박스 시세',
+    news: '<b>스피릿포지드 한국어판</b> {n}장이 도감에 들어왔어요', newsGo: '보러 가기',
     loading: '카드 데이터 로딩 중...', empty: '조건에 맞는 카드가 없습니다.', noimg: '이미지 없음',
-    buy: '🛒 TCGplayer에서 구매', buyNote: 'TCGplayer 시세(Market Price) · 영문판 기준 · 12시간마다 갱신',
+    buy: 'TCGplayer에서 구매', buyNote: 'TCGplayer 시세(Market Price) · 영문판 기준 · 12시간마다 갱신', krNoPrice: '현재 시세 형성되지 않음',
     seePrice: '시세 보기', foil: '포일',
-    fName: '이름', fSet: '세트', fNum: '카드 번호', fRarity: '등급', fType: '카드 타입', fDomains: '도메인(색상)', fKr: '한국어명', fEn: '영문명', fCn: '중문명', fQty: '보유 수량',
+    fName: '이름', fSet: '세트', fNum: '카드 번호', fRarity: '등급', fType: '카드 타입', fDomains: '도메인', fKr: '한국어명', fEn: '영문명', fCn: '중문명', fQty: '보유 수량',
     adSlot: '광고 자리', adContact: '광고 문의: 인스타 DM', ad: '광고',
     loginToast: '로그인을 하셔야 도감이 저장됩니다.',
-    nickPrompt: '사용할 닉네임을 입력하세요 (비우면 이메일 표시)', nickTitle: '클릭해서 닉네임 변경', user: '사용자',
+    nickPrompt: '사용할 닉네임을 입력하세요 (비우면 이메일 표시)', nickChange: '닉네임 변경', user: '사용자',
     saving: '저장 중...', saved: '클라우드 저장됨', saveFail: '저장 실패 - 재시도 예정',
-    exportBtn: '⬇ 내보내기', exportCsv: 'CSV — 전체 데이터 (엑셀용)', exportTxt: 'TXT — TCGplayer Mass Entry', exportEmpty: '보유 카드가 없습니다.',
-    exportLangLabel: '카드 이름 언어', eLangKr: '한국어', eLangEn: '영문', eLangCn: '중문', eLangAll: '전체',
+    exportCsv: 'CSV — 전체 데이터 (엑셀용)', exportTxt: 'TXT — TCGplayer Mass Entry', exportEmpty: '보유 카드가 없습니다.',
+    exportLangLabel: '내보내기 · 카드 이름 언어', eLangKr: '한국어', eLangEn: '영문', eLangCn: '중문', eLangAll: '전체',
     exportNote: 'TCGplayer 대량 입력에는 영문 이름이 필요합니다.',
-    importNote: '한국어 · 영문 · 중문 카드 이름을 모두 인식합니다.',
-    importBtn2: '⬆ 가져오기', importFile: '📂 파일 선택 (CSV/TXT)', tmplCsv: 'CSV 양식 다운로드', tmplTxt: 'TXT 양식 다운로드', importConfirm: '{n}개 항목을 가져옵니다. 해당 카드의 기존 수량은 덮어씨집니다. 계속할까요?', importDone: '{n}개 항목을 가져왔습니다.', importNone: '가져올 항목을 찾지 못했습니다.',
+    importTitle: '가져오기', importNote: '한국어 · 영문 · 중문 카드 이름을 모두 인식합니다.',
+    importFile: '파일 선택 (CSV/TXT)', tmplCsv: 'CSV 양식 다운로드', tmplTxt: 'TXT 양식 다운로드', importConfirm: '{n}개 항목을 가져옵니다. 해당 카드의 기존 수량은 덮어씌워집니다. 계속할까요?', importDone: '{n}개 항목을 가져왔습니다.', importNone: '가져올 항목을 찾지 못했습니다.',
+    curTitle: '통화', uiLang: 'English로 보기',
     signup: '회원가입', googleBtn: 'Google로 계속', orEmail: '또는 이메일로',
     emailPh: '이메일', pwPh: '비밀번호 (6자 이상)',
     noAccount: '계정이 없으신가요? 회원가입', hasAccount: '이미 계정이 있나요? 로그인', forgotPw: '비밀번호를 잊으셨나요?',
@@ -393,30 +671,34 @@ const STR = {
     needResetEmail: '재설정 메일을 받을 이메일을 입력하세요.', resetSent: '재설정 메일을 보냈습니다. 메일함을 확인하세요.',
     localMode: '로컬 모드', loadFail: 'data/cards.json 로드 실패 — 먼저 python scrape.py 를 실행하세요.',
     footer: '이미지 출처: playriftbound.com (EN/KR) / playloltcg.com (CN) · 로그인 시 클라우드에, 미로그인 시 브라우저에 보유 데이터가 저장됩니다.',
-    err: '오류: ',
+    err: '오류: ', close: '닫기',
   },
   en: {
     title: "Freshwater Whale's RIFTBOUND Collection", login: 'Log in', logout: 'Log out',
+    heroTitle: '<b>RIFTBOUND</b> Card Collection', heroSub: 'League of Legends TCG collection tracker · English, Korean and Chinese prints',
+    navCollection: 'Collection', navFortune: 'Daily card fortune', navT1: 'T1 Korean serials',
     enPrint: 'EN Print', krPrint: 'KR Print', cnPrint: 'CN Print', all: 'All', owned: 'Owned', unowned: 'Not owned',
-    own: 'Owned', domain: 'Domain', rarity: 'Rarity',
+    domain: 'Domain', rarity: 'Rarity', clearSel: 'Clear',
     sortNum: 'By number', sortDomain: 'By domain color', sortRarity: 'By rarity', sortName: 'By name',
-    searchPh: 'Search card name/number...', filters: 'Filters',
-    statShown: 'Showing <b id="statShown">0</b>', statKinds: 'Collection <b id="statOwnedKinds">0</b> / <b id="statTotal">0</b>',
-    statQty: 'Total owned <b id="statOwnedQty">0</b>',
-    statValue: 'Collection value <b id="statValue" style="color:var(--accent2)">$0</b><small style="display:block;font-size:9.5px;color:var(--muted)">EN print holdings only (TCGplayer market) · updated every 12h</small>',
+    searchPh: 'Search card name/number...', tools: 'Tools', dim: 'Dim unowned', reset: 'Reset filters',
+    shown: 'Showing <b>{n}</b>', kindsUnit: 'cards', progScope: '<b>{print}</b> · {set}', allSets: 'All sets',
+    qty: '<b>{n}</b> copies owned', value: 'EN value <b>{v}</b> <small>TCGplayer market · updated every 12h</small>',
+    boxes: 'Booster box prices',
+    news: '<b>Spiritforged Korean print</b> is in — {n} cards', newsGo: 'View',
     loading: 'Loading card data...', empty: 'No cards match the filters.', noimg: 'No image',
-    buy: '🛒 Buy on TCGplayer', buyNote: 'TCGplayer Market Price · EN print · updated every 12h',
+    buy: 'Buy on TCGplayer', buyNote: 'TCGplayer Market Price · EN print · updated every 12h', krNoPrice: 'No market price yet',
     seePrice: 'See price', foil: 'Foil',
-    fName: 'Name', fSet: 'Set', fNum: 'Card number', fRarity: 'Rarity', fType: 'Card type', fDomains: 'Domain (color)', fKr: 'Korean name', fEn: 'English name', fCn: 'Chinese name', fQty: 'Owned',
+    fName: 'Name', fSet: 'Set', fNum: 'Card number', fRarity: 'Rarity', fType: 'Card type', fDomains: 'Domain', fKr: 'Korean name', fEn: 'English name', fCn: 'Chinese name', fQty: 'Owned',
     adSlot: 'Ad slot', adContact: 'Ad inquiries: Instagram DM', ad: 'Ad',
     loginToast: 'Log in to save your collection.',
-    nickPrompt: 'Enter a nickname (leave empty to show email)', nickTitle: 'Click to change nickname', user: 'User',
+    nickPrompt: 'Enter a nickname (leave empty to show email)', nickChange: 'Change nickname', user: 'User',
     saving: 'Saving...', saved: 'Saved to cloud', saveFail: 'Save failed - will retry',
-    exportBtn: '⬇ Export', exportCsv: 'CSV — full data (for Excel)', exportTxt: 'TXT — TCGplayer Mass Entry', exportEmpty: 'No owned cards to export.',
-    exportLangLabel: 'Card name language', eLangKr: 'Korean', eLangEn: 'English', eLangCn: 'Chinese', eLangAll: 'All',
+    exportCsv: 'CSV — full data (for Excel)', exportTxt: 'TXT — TCGplayer Mass Entry', exportEmpty: 'No owned cards to export.',
+    exportLangLabel: 'Export · card name language', eLangKr: 'Korean', eLangEn: 'English', eLangCn: 'Chinese', eLangAll: 'All',
     exportNote: 'TCGplayer mass entry requires English card names.',
-    importNote: 'Korean, English and Chinese card names are all recognized.',
-    importBtn2: '⬆ Import', importFile: '📂 Choose file (CSV/TXT)', tmplCsv: 'Download CSV template', tmplTxt: 'Download TXT template', importConfirm: 'Import {n} entries? Existing quantities for these cards will be overwritten.', importDone: 'Imported {n} entries.', importNone: 'No valid entries found.',
+    importTitle: 'Import', importNote: 'Korean, English and Chinese card names are all recognized.',
+    importFile: 'Choose file (CSV/TXT)', tmplCsv: 'Download CSV template', tmplTxt: 'Download TXT template', importConfirm: 'Import {n} entries? Existing quantities for these cards will be overwritten.', importDone: 'Imported {n} entries.', importNone: 'No valid entries found.',
+    curTitle: 'Currency', uiLang: '한국어로 보기',
     signup: 'Sign up', googleBtn: 'Continue with Google', orEmail: 'or with email',
     emailPh: 'Email', pwPh: 'Password (6+ characters)',
     noAccount: "Don't have an account? Sign up", hasAccount: 'Already have an account? Log in', forgotPw: 'Forgot your password?',
@@ -424,42 +706,63 @@ const STR = {
     needResetEmail: 'Enter the email to receive the reset link.', resetSent: 'Reset email sent. Check your inbox.',
     localMode: 'Local mode', loadFail: 'Failed to load data/cards.json — run python scrape.py first.',
     footer: 'Images: playriftbound.com (EN/KR) / playloltcg.com (CN) · Collection is saved to the cloud when logged in, otherwise in your browser.',
-    err: 'Error: ',
+    err: 'Error: ', close: 'Close',
   },
 };
 function t(k) { return STR[UI][k] || STR.ko[k] || k; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch])); }
+function ico(id, cls) { return '<svg class="ico' + (cls ? ' ' + cls : '') + '"><use href="#i-' + id + '"/></svg>'; }
 
 const DOMAIN_META = {
   fury:  { label: '분노', en: 'Fury',  color: '#e5484d' },
-  calm:  { label: '평온', en: 'Calm',  color: '#46a758' },
+  calm:  { label: '평정', en: 'Calm',  color: '#46a758' },
   mind:  { label: '정신', en: 'Mind',  color: '#3e8ede' },
   body:  { label: '신체', en: 'Body',  color: '#f76b15' },
   chaos: { label: '혼돈', en: 'Chaos', color: '#8e4ec6' },
   order: { label: '질서', en: 'Order', color: '#f5d90a' },
 };
 function domainLabel(id) { const m = DOMAIN_META[id]; return UI === 'en' ? m.en : m.label; }
+function domainIcon(id, cls) { return '<img class="' + (cls || 'dm') + '" src="img/domains/' + id + '.svg" alt="' + domainLabel(id) + '" title="' + domainLabel(id) + '" width="14" height="14">'; }
 // CN color id -> EN domain id
 const CN_COLOR_MAP = { red:'fury', green:'calm', blue:'mind', orange:'body', purple:'chaos', yellow:'order' };
-const RARITY_ORDER = ['common','uncommon','rare','epic','showcase'];
+const RARITY_ORDER = ['common','uncommon','rare','epic','showcase','promo'];
 const RARITY_META = {
-  common:   { ko: '커먼',      en: 'Common',   color: '#9aa4ae', shape: '●' }, // 회색 원
-  uncommon: { ko: '언커먼',  en: 'Uncommon', color: '#41b4d8', shape: '▲' }, // 파란 삼각형
-  rare:     { ko: '레어',      en: 'Rare',     color: '#a06be0', shape: '◆' }, // 보라 다이아몬드
-  epic:     { ko: '에픽',      en: 'Epic',     color: '#f76b15', shape: '⬟' }, // 주황 오각형
-  showcase: { ko: '쇼케이스', en: 'Showcase', color: '#f5d90a', shape: '⬢' }, // 노란 육각형
-  promo:    { ko: '프로모',    en: 'Promo',    color: '#e04080', shape: '★' }, // 핑크 별
+  common:   { ko: '커먼',      en: 'Common',   color: '#9aa4ae', icon: 'img/rarity/common.png' },
+  uncommon: { ko: '언커먼',    en: 'Uncommon', color: '#41b4d8', icon: 'img/rarity/uncommon.png' },
+  rare:     { ko: '레어',      en: 'Rare',     color: '#c86be0', icon: 'img/rarity/rare.png' },
+  epic:     { ko: '에픽',      en: 'Epic',     color: '#f78a2a', icon: 'img/rarity/epic.png' },
+  showcase: { ko: '쇼케이스',  en: 'Showcase', color: '#f5d90a', icon: 'img/rarity/showcase.png' },
+  promo:    { ko: '프로모',    en: 'Promo',    color: '#e04080', icon: '' },
 };
 function rarityName(k) { const m = RARITY_META[k]; return m ? (UI === 'en' ? m.en : m.ko) : k; }
-const SET_NAME_KO = { ARC: 'Project K 아케인 콜라보', FND: 'Project K 프로모', OGN: 'Origins', OGS: 'Proving Grounds', RAD: 'Radiance', SFD: 'Spiritforged', UNL: 'Unleashed', VEN: 'Vendetta' };
-const SET_NAME_EN = { ARC: 'Project K Arcane Collab', FND: 'Project K Promo', OGN: 'Origins', OGS: 'Proving Grounds', RAD: 'Radiance', SFD: 'Spiritforged', UNL: 'Unleashed', VEN: 'Vendetta' };
+function rarityIcon(k, cls) {
+  const m = RARITY_META[k];
+  if (!m) return '';
+  if (m.icon) return '<img class="' + (cls || 'rar') + '" src="' + m.icon + '" alt="' + rarityName(k) + '" title="' + rarityName(k) + '" width="14" height="14">';
+  return '<svg class="' + (cls || 'rar') + '" viewBox="0 0 24 24" style="fill:' + m.color + ';stroke:none" role="img" aria-label="' + rarityName(k) + '"><use href="#i-star"/></svg>';
+}
+// 세트 표시 순서(발매순) + 이름
+const SET_ORDER = ['OGN', 'OGS', 'SFD', 'UNL', 'VEN', 'RAD', 'W26', 'KDA', 'T1A', 'T1S', 'SGN', 'ARC', 'FND'];
+const SET_NAME_KO = { OGN: '오리진', OGS: '증명의 전장', SFD: '스피릿포지드', UNL: '언리시드', VEN: '벤데타', RAD: '레디언스', W26: '월즈 2026', KDA: 'K/DA', T1A: 'T1 에디션', T1S: 'T1 시그니처', ARC: 'Project K 아케인 콜라보', FND: 'Project K 프로모' };
+const SET_NAME_EN = { OGN: 'Origins', OGS: 'Proving Grounds', SFD: 'Spiritforged', UNL: 'Unleashed', VEN: 'Vendetta', RAD: 'Radiance', W26: 'Worlds 2026', KDA: 'K/DA', T1A: 'T1 Edition', T1S: 'T1 Signature', ARC: 'Project K Arcane Collab', FND: 'Project K Promo' };
 function setName(id, fallback) { return (UI === 'en' ? SET_NAME_EN[id] : SET_NAME_KO[id]) || fallback || id; }
+function setIdx(id) { const i = SET_ORDER.indexOf(id); return i < 0 ? 99 : i; }
+// 새로 들어온 판본·세트 (세트 타일 NEW 표시 + 안내 띠)
+const NEW_SETS = { kr: ['SFD'] };
 const TYPE_NAMES = {
-  unit: { ko: '유닛', en: 'Unit' }, spell: { ko: '스펠', en: 'Spell' }, legend: { ko: '레전드', en: 'Legend' },
-  gear: { ko: '기어', en: 'Gear' }, battlefield: { ko: '전장', en: 'Battlefield' }, rune: { ko: '룬', en: 'Rune' },
+  unit: { ko: '유닛', en: 'Unit' }, spell: { ko: '주문', en: 'Spell' }, legend: { ko: '전설', en: 'Legend' },
+  gear: { ko: '장비', en: 'Gear' }, battlefield: { ko: '전장', en: 'Battlefield' }, rune: { ko: '룬', en: 'Rune' },
   legendary: { ko: '레전더리', en: 'Legendary' }, hero_unit: { ko: '영웅 유닛', en: 'Hero Unit' },
   equipment: { ko: '장비', en: 'Equipment' }, indicator_unit: { ko: '토큰 유닛', en: 'Token Unit' },
 };
 function typeName(id) { const m = TYPE_NAMES[id]; return m ? (UI === 'en' ? m.en : m.ko) : id; }
+// 카드 이미지 썸네일 (공식 CDN이 크기 조절을 지원: 원본 PNG 2MB → webp 30KB 안팎)
+function thumb(u, w) {
+  if (!u) return '';
+  if (u.indexOf('cmsassets.rgpub.io') >= 0) return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'w=' + w + '&fm=webp&q=82';
+  if (u.indexOf('cdn.playloltcg.com') >= 0) return u.split('?')[0] + '?imageView2/2/w/' + w + '/format/webp';
+  return u;
+}
 let PRICES = {};
 let ADS = { every: 12, ads: [] };
 
@@ -470,7 +773,8 @@ let currentUid = null;      // 로그인 상태면 uid, 아니면 null(게스트
 let cloudSaver = null;      // Firebase 모듈이 주입하는 저장 함수
 let cloudTimer = null;
 let collection = loadCollection();
-let state = { set: 'ALL', lang: 'en', sort: 'num', own: 'all', domains: new Set(), rarities: new Set(), search: '' };
+const savedPrint = localStorage.getItem('rb_print');
+let state = { set: 'ALL', lang: ['en', 'kr', 'cn'].includes(savedPrint) ? savedPrint : 'en', sort: 'num', own: 'all', domains: new Set(), rarities: new Set(), search: '' };
 
 function lsKey() { return currentUid ? LS_KEY + '_' + currentUid : LS_KEY; }
 function loadCollection() {
@@ -508,34 +812,73 @@ function saveCollection(pushCloud = true) {
 }
 function qty(code) { return collection[state.lang][code] || 0; }
 
+// ===== 팝오버 (버튼 아래에 고정 위치로 띄움 — 가로 스크롤 막대 안에서도 잘리지 않게) =====
+let openPop = null;
+function closePops() {
+  if (!openPop) return;
+  openPop.menu.classList.remove('show');
+  openPop.btn.setAttribute('aria-expanded', 'false');
+  openPop = null;
+}
+function togglePop(btn, menu, align) {
+  const same = openPop && openPop.menu === menu;
+  closePops();
+  if (same) return;
+  menu.classList.add('show');
+  const r = btn.getBoundingClientRect();
+  const w = menu.offsetWidth;
+  let left = align === 'right' ? r.right - w : r.left;
+  left = Math.max(10, Math.min(left, window.innerWidth - w - 10));
+  menu.style.left = left + 'px';
+  menu.style.top = (r.bottom + 8) + 'px';
+  menu.style.maxHeight = (window.innerHeight - r.bottom - 20) + 'px';
+  menu.style.overflowY = 'auto';
+  btn.setAttribute('aria-expanded', 'true');
+  openPop = { btn, menu };
+}
+document.addEventListener('click', e => {
+  if (openPop && !openPop.menu.contains(e.target) && !openPop.btn.contains(e.target)) closePops();
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (openPop) { closePops(); return; }
+  ['detailModal', 'modal', 'authModal'].forEach(id => document.getElementById(id).classList.remove('show'));
+});
+window.addEventListener('resize', closePops);
+document.getElementById('filterBar').querySelector('.wrap').addEventListener('scroll', closePops, { passive: true });
+window.addEventListener('scroll', closePops, { passive: true });
+
 // ===== Firebase 모듈이 사용하는 훅 =====
 let currentUser = null;
 function renderAuthArea() {
   const area = document.getElementById('authArea');
   if (currentUser) {
     const label = collection.nick || currentUser.email || t('user');
-    area.innerHTML = '<span class="user-email" id="nickLabel" title="' + t('nickTitle') + '" style="cursor:pointer">' + label + ' ✏️</span>' +
-      '<button class="btn outline" id="logoutBtn">' + t('logout') + '</button>';
-    document.getElementById('logoutBtn').onclick = () => window.fbLogout && window.fbLogout();
-    document.getElementById('nickLabel').onclick = () => {
-      const nick = prompt(t('nickPrompt'), collection.nick || '');
-      if (nick === null) return;
-      collection.nick = nick.trim().slice(0, 20);
-      saveCollection();
-      renderAuthArea();
-    };
+    area.innerHTML = '<button class="icon-btn" id="acctBtn" type="button" aria-haspopup="true" aria-expanded="false">' +
+      '<span class="avatar">' + esc(label.trim().charAt(0).toUpperCase() || '?') + '</span><span class="acct-name">' + esc(label) + '</span></button>';
+    document.getElementById('acctBtn').onclick = e => { e.stopPropagation(); togglePop(e.currentTarget, document.getElementById('acctMenu'), 'right'); };
+    document.getElementById('acctEmail').textContent = currentUser.email || '';
   } else {
-    area.innerHTML = '<button class="btn outline" id="loginBtn">' + t('login') + '</button>';
+    area.innerHTML = '<button class="btn-gold" id="loginBtn" type="button">' + t('login') + '</button>';
     bindLoginBtn();
   }
 }
+document.getElementById('logoutBtn').onclick = () => { closePops(); window.fbLogout && window.fbLogout(); };
+document.getElementById('nickBtn').onclick = () => {
+  closePops();
+  const nick = prompt(t('nickPrompt'), collection.nick || '');
+  if (nick === null) return;
+  collection.nick = nick.trim().slice(0, 20);
+  saveCollection();
+  renderAuthArea();
+};
 window.appHooks = {
   getCollection: () => collection,
   setCollection(data) {
     collection = { en: (data && data.en) || {}, kr: (data && data.kr) || {}, cn: (data && data.cn) || {}, nick: (data && data.nick) || '' };
     saveCollection(false);
     renderAuthArea();
-    if (DATA) render();
+    if (DATA) { buildSetTabs(); render(); }
   },
   setUser(user) {
     currentUid = user ? user.uid : null;
@@ -545,13 +888,13 @@ window.appHooks = {
     } else {
       collection = loadCollection();
       setSync('', '');
-      if (DATA) render();
+      if (DATA) { buildSetTabs(); render(); }
     }
     renderAuthArea();
   },
   setCloudSaver(fn) { cloudSaver = fn; },
   cloudDisabled() {
-    document.getElementById('authArea').innerHTML = '<span style="color:var(--muted);font-size:12px" title="firebase-config.js">' + t('localMode') + '</span>';
+    document.getElementById('authArea').innerHTML = '<span class="sync-dot" style="display:inline" title="firebase-config.js">' + t('localMode') + '</span>';
   },
 };
 
@@ -577,52 +920,119 @@ function inCurrentLang(card) {
   if (state.lang === 'kr') return !!card.imgKr;
   return state.lang === 'cn' ? !!card.imgCn : !!card.imgEn;
 }
+function printLabel(lang) { return t({ en: 'enPrint', kr: 'krPrint', cn: 'cnPrint' }[lang || state.lang]); }
+function displayCodeOf(c, full) {
+  let code = c.publicCode || c.code;
+  if (!full) code = code.split('/')[0];
+  code = code.replace(/·/g, '-');
+  if (state.lang === 'kr') code = code.replace(/\*/g, 'S');
+  return code;
+}
+function isNewSet(id) { return (NEW_SETS[state.lang] || []).includes(id); }
 
+// 세트 타일 배경: 그 세트(현재 판본)에서 첫 번째 쇼케이스 카드 그림
+function setArt(pool) {
+  const pick = pool.find(c => c.rarity === 'showcase' && /unit|legend/.test(c.typeIds.join(' '))) || pool.find(c => c.rarity === 'showcase') || pool.find(c => c.rarity === 'epic') || pool[0];
+  return pick ? thumb(cardImg(pick), 420) : '';
+}
 function buildSetTabs() {
   const el = document.getElementById('setTabs');
   el.innerHTML = '';
   const pool = DATA.cards.filter(inCurrentLang);
-  const counts = {};
-  pool.forEach(c => counts[c.set] = (counts[c.set] || 0) + 1);
-  if (state.set !== 'ALL' && !counts[state.set]) state.set = 'ALL';
-  const mk = (id, name, cnt) => {
+  const bySet = {};
+  pool.forEach(c => (bySet[c.set] = bySet[c.set] || []).push(c));
+  if (state.set !== 'ALL' && !bySet[state.set]) state.set = 'ALL';
+  const ownedIn = list => list.filter(c => qty(c.code) > 0).length;
+  const mk = (id, list, art) => {
     const b = document.createElement('button');
-    b.className = 'btn' + (state.set === id ? ' active' : '');
-    b.innerHTML = name + '<span class="cnt">' + cnt + '</span>';
+    const owned = ownedIn(list), pct = list.length ? owned / list.length * 100 : 0;
+    b.className = 'set-tile' + (id === 'ALL' ? ' all' : '') + (state.set === id ? ' active' : '');
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', state.set === id ? 'true' : 'false');
+    b.dataset.set = id;
+    b.innerHTML = '<span class="art"></span>' +
+      (id === 'ALL' ? '<span class="big num">' + list.length.toLocaleString() + '</span>' : '') +
+      (id !== 'ALL' && isNewSet(id) ? '<span class="new">NEW</span>' : '') +
+      '<span class="body">' +
+        (id === 'ALL' ? '' : '<span class="code">' + esc(id) + '</span>') +
+        '<span class="name">' + esc(id === 'ALL' ? t('allSets') : setName(id, (DATA.sets.find(s => s.id === id) || {}).name)) + '</span>' +
+        '<span class="meta"><span class="num">' + owned + ' / ' + list.length + '</span><span class="bar"><i style="width:' + pct + '%"></i></span></span>' +
+      '</span>';
+    if (art) b.querySelector('.art').style.backgroundImage = 'url("' + art + '")';
     b.onclick = () => { state.set = id; buildSetTabs(); render(); };
     el.appendChild(b);
   };
-  mk('ALL', t('all'), pool.length);
-  DATA.sets.filter(s => counts[s.id]).forEach(s => mk(s.id, setName(s.id, s.name), counts[s.id]));
+  mk('ALL', pool, '');
+  Object.keys(bySet).sort((a, b) => setIdx(a) - setIdx(b)).forEach(id => mk(id, bySet[id], setArt(bySet[id])));
+  const act = el.querySelector('.set-tile.active');
+  if (act && act.dataset.set !== 'ALL') {
+    const r = act.offsetLeft - el.offsetLeft;
+    if (r < el.scrollLeft || r + act.offsetWidth > el.scrollLeft + el.clientWidth) el.scrollLeft = r - 28;
+  }
 }
 
 function buildChips() {
-  const dEl = document.getElementById('domainChips');
-  dEl.innerHTML = '';
-  Object.entries(DOMAIN_META).forEach(([id, m]) => {
-    const c = document.createElement('span');
-    c.className = 'chip' + (state.domains.has(id) ? ' active' : '');
-    c.style.setProperty('--chip-color', m.color);
-    c.innerHTML = '<span class="dot"></span>' + domainLabel(id);
-    c.onclick = () => { state.domains.has(id) ? state.domains.delete(id) : state.domains.add(id); c.classList.toggle('active'); render(); };
-    dEl.appendChild(c);
+  // 도메인 메뉴
+  const dm = document.getElementById('domainMenu');
+  dm.innerHTML = '';
+  Object.keys(DOMAIN_META).forEach(id => {
+    const b = document.createElement('button');
+    b.className = 'pop-item';
+    b.setAttribute('role', 'menuitemcheckbox');
+    b.setAttribute('aria-checked', state.domains.has(id) ? 'true' : 'false');
+    b.innerHTML = domainIcon(id, '') + '<span>' + domainLabel(id) + '</span>' + ico('check', 'check');
+    b.onclick = () => { state.domains.has(id) ? state.domains.delete(id) : state.domains.add(id); b.setAttribute('aria-checked', state.domains.has(id) ? 'true' : 'false'); syncFilterUI(); render(); };
+    dm.appendChild(b);
   });
-  const rEl = document.getElementById('rarityChips');
-  rEl.innerHTML = '';
+  dm.appendChild(clearItem(() => state.domains.clear(), dm));
+  // 등급 메뉴
+  const rm = document.getElementById('rarityMenu');
+  rm.innerHTML = '';
   const present = [...new Set(DATA.cards.map(rarityKey))];
   const rIdx = k => { const i = RARITY_ORDER.indexOf(k); return i < 0 ? 99 : i; };
   present.sort((a, b) => rIdx(a) - rIdx(b));
   present.forEach(k => {
-    const c = document.createElement('span');
-    c.className = 'chip' + (state.rarities.has(k) ? ' active' : '');
-    const m = RARITY_META[k];
-    if (m) {
-      c.style.setProperty('--chip-color', m.color);
-      c.innerHTML = '<span style="color:' + m.color + ';font-size:11px">' + m.shape + '</span>' + rarityName(k);
-    } else c.textContent = k;
-    c.onclick = () => { state.rarities.has(k) ? state.rarities.delete(k) : state.rarities.add(k); c.classList.toggle('active'); render(); };
-    rEl.appendChild(c);
+    const b = document.createElement('button');
+    b.className = 'pop-item';
+    b.setAttribute('role', 'menuitemcheckbox');
+    b.setAttribute('aria-checked', state.rarities.has(k) ? 'true' : 'false');
+    b.innerHTML = (RARITY_META[k] ? rarityIcon(k, '') : '<span style="width:18px"></span>') + '<span>' + esc(RARITY_META[k] ? rarityName(k) : k) + '</span>' + ico('check', 'check');
+    b.querySelectorAll('svg:not(.ico)').forEach(s => { s.style.width = '18px'; s.style.height = '18px'; });
+    b.onclick = () => { state.rarities.has(k) ? state.rarities.delete(k) : state.rarities.add(k); b.setAttribute('aria-checked', state.rarities.has(k) ? 'true' : 'false'); syncFilterUI(); render(); };
+    rm.appendChild(b);
   });
+  rm.appendChild(clearItem(() => state.rarities.clear(), rm));
+  syncFilterUI();
+}
+function clearItem(fn, menu) {
+  const wrap = document.createElement('div');
+  wrap.className = 'pop-sec';
+  const b = document.createElement('button');
+  b.className = 'pop-item';
+  b.innerHTML = ico('x') + '<span>' + t('clearSel') + '</span>';
+  b.onclick = () => { fn(); menu.querySelectorAll('[aria-checked]').forEach(x => x.setAttribute('aria-checked', 'false')); syncFilterUI(); render(); };
+  wrap.appendChild(b);
+  return wrap;
+}
+// 필터 버튼에 고른 항목 아이콘 표시 + 초기화 버튼 노출
+function syncFilterUI() {
+  const dIcons = document.getElementById('domainIcons');
+  dIcons.innerHTML = [...state.domains].map(id => domainIcon(id, '')).join('');
+  document.getElementById('domainBtn').classList.toggle('on', state.domains.size > 0);
+  const rIcons = document.getElementById('rarityIcons');
+  rIcons.innerHTML = [...state.rarities].filter(k => RARITY_META[k] && RARITY_META[k].icon).map(k => rarityIcon(k, '')).join('');
+  document.getElementById('rarityBtn').classList.toggle('on', state.rarities.size > 0);
+  const active = state.domains.size || state.rarities.size || state.own !== 'all' || state.search;
+  document.getElementById('resetBtn').classList.toggle('show', !!active);
+}
+function resetFilters() {
+  state.domains.clear(); state.rarities.clear(); state.own = 'all'; state.search = '';
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchBox').classList.remove('has');
+  document.querySelectorAll('#ownTabs button').forEach(x => x.classList.toggle('active', x.dataset.own === 'all'));
+  buildChips();
+  render();
 }
 
 function filteredCards() {
@@ -652,7 +1062,7 @@ function filteredCards() {
     return ds.length ? Object.keys(DOMAIN_META).indexOf(ds[0]) : 99;
   };
   const rarityIdx = c => { const i = RARITY_ORDER.indexOf(rarityKey(c)); return i < 0 ? 99 : i; };
-  const byNum = (a, b) => a.set.localeCompare(b.set) || (a.num - b.num) || a.code.localeCompare(b.code);
+  const byNum = (a, b) => (setIdx(a.set) - setIdx(b.set)) || a.set.localeCompare(b.set) || (a.num - b.num) || a.code.localeCompare(b.code);
   if (state.sort === 'num') list.sort(byNum);
   else if (state.sort === 'domain') list.sort((a, b) => domainIdx(a) - domainIdx(b) || byNum(a, b));
   else if (state.sort === 'rarity') list.sort((a, b) => rarityIdx(a) - rarityIdx(b) || byNum(a, b));
@@ -660,19 +1070,22 @@ function filteredCards() {
   return list;
 }
 
+const AD_PLACEHOLDER_EVERY = 48;  // 광고가 없을 때 '광고 자리' 안내는 드물게만
 function render() {
   const grid = document.getElementById('grid');
   const list = filteredCards();
   grid.innerHTML = '';
   if (!list.length) {
-    grid.innerHTML = '<div class="empty-msg">' + t('empty') + '</div>';
+    grid.innerHTML = '<div class="empty-msg"><span>' + t('empty') + '</span><button class="btn-gold" type="button" id="emptyReset">' + t('reset') + '</button></div>';
+    document.getElementById('emptyReset').onclick = resetFilters;
   }
   const frag = document.createDocumentFragment();
   let adIdx = 0;
+  const every = ADS.ads.length ? (ADS.every || 12) : AD_PLACEHOLDER_EVERY;
   list.forEach((c, i) => {
     frag.appendChild(cardEl(c));
     // 광고 삽입: every장마다 광고 카드 한 장씩 순환
-    if ((i + 1) % (ADS.every || 12) === 0 && i < list.length - 1) {
+    if ((i + 1) % every === 0 && i < list.length - 1) {
       if (ADS.ads.length) {
         frag.appendChild(adEl(ADS.ads[adIdx % ADS.ads.length]));
         adIdx++;
@@ -682,54 +1095,63 @@ function render() {
     }
   });
   grid.appendChild(frag);
+  syncFilterUI();
   updateStats(list.length);
 }
 
 function adPlaceholderEl() {
   const div = document.createElement('div');
   div.className = 'card ad-card';
-  div.innerHTML = '<span class="ad-tag">AD</span>' +
-    '<a href="https://www.instagram.com/riftbound_whale/" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:5/7;text-decoration:none;color:var(--muted);background:repeating-linear-gradient(45deg,var(--panel),var(--panel) 10px,var(--panel2) 10px,var(--panel2) 20px)">' +
-    '<span style="font-size:26px">📢</span><span style="font-size:13px;font-weight:700;color:var(--accent2)">' + t('adSlot') + '</span><span style="font-size:11px">' + t('adContact') + '</span></a>';
+  div.innerHTML = '<a class="ad-link" href="https://www.instagram.com/riftbound_whale/" target="_blank" rel="noopener">' +
+    ico('ig') + '<strong>' + t('adSlot') + '</strong><span>' + t('adContact') + '</span></a>';
   return div;
 }
 
 function adEl(ad) {
   const div = document.createElement('div');
   div.className = 'card ad-card';
-  const inner = '<span class="ad-tag">AD</span><div class="imgwrap"><img loading="lazy" src="' + ad.img + '" alt="' + (ad.alt || t('ad')) + '"></div>';
+  const inner = '<span class="ad-tag">AD</span><div class="imgwrap"><img loading="lazy" src="' + esc(ad.img) + '" alt="' + esc(ad.alt || t('ad')) + '"></div>';
   if (ad.link) {
-    div.innerHTML = '<a href="' + ad.link + '" target="_blank" rel="noopener sponsored" style="display:block">' + inner + '</a>';
+    div.innerHTML = '<a href="' + esc(ad.link) + '" target="_blank" rel="noopener sponsored" style="display:block">' + inner + '</a>';
   } else div.innerHTML = inner;
   return div;
 }
 
+function badgeHtml(n) { return '<span class="own-badge">' + ico('check') + n + '</span>'; }
 function cardEl(c) {
   const own = qty(c.code);
   const div = document.createElement('div');
-  div.className = 'card' + (own === 0 ? ' unowned' : '');
+  div.className = 'card' + (own > 0 ? ' owned' : '');
   const ds = normDomains(c);
   const img = cardImg(c);
-  var displayCode = (c.publicCode || c.code);
-  if (state.lang === 'kr') displayCode = displayCode.replace(/\*/g, 'S');
-  const dotHtml = ds.map(d => '<span class="domain-dot" style="background:' + DOMAIN_META[d].color + '" title="' + domainLabel(d) + '"></span>').join('');
+  const name = cardName(c);
   div.innerHTML =
-    '<div class="imgwrap">' +
-      (img ? '<img loading="lazy" src="' + img + '" alt="">' : '<div class="noimg">' + t('noimg') + '</div>') +
-      (own > 0 ? '<div class="qty-badge">' + own + '</div>' : '') +
+    '<div class="imgwrap" role="button" tabindex="0" aria-label="' + esc(name) + '">' +
+      (img ? '<img loading="lazy" decoding="async" src="' + esc(thumb(img, 480)) + '" alt="">' : '<div class="noimg">' + t('noimg') + '</div>') +
+      (own > 0 ? badgeHtml(own) : '') +
     '</div>' +
-    '<div class="card-info">' +
-      '<div class="card-name" title="' + cardName(c).replace(/"/g, '&quot;') + '">' + cardName(c) + '</div>' +
-      '<div class="card-meta">' + dotHtml + '<span>' + displayCode + '</span>' +
-        '<span class="rarity-tag"' + (RARITY_META[rarityKey(c)] ? ' style="color:' + RARITY_META[rarityKey(c)].color + '"' : '') + '>' + (RARITY_META[rarityKey(c)] ? RARITY_META[rarityKey(c)].shape + ' ' : '') + rarityLabel(c) + '</span></div>' +
-    '</div>' +
-    '<div class="card-actions">' +
-      '<button class="minus">−</button>' +
-      '<span class="qty-num' + (own > 0 ? ' has' : '') + '">' + own + '</span>' +
-      '<button class="plus">＋</button>' +
+    '<div class="card-body">' +
+      '<div class="card-name" title="' + esc(name) + '">' + esc(name) + '</div>' +
+      '<div class="card-row">' +
+        '<span class="card-code">' + ds.map(d => domainIcon(d)).join('') + '<span>' + esc(displayCodeOf(c)) + '</span>' + rarityIcon(rarityKey(c)) + '</span>' +
+        '<span class="stepper">' +
+          '<button class="minus" type="button" aria-label="−1"' + (own ? '' : ' disabled') + '>' + ico('minus') + '</button>' +
+          '<span class="qty-num' + (own > 0 ? ' has' : '') + '">' + own + '</span>' +
+          '<button class="plus" type="button" aria-label="+1">' + ico('plus') + '</button>' +
+        '</span>' +
+      '</div>' +
     '</div>';
   div.dataset.code = c.code;
-  div.querySelector('.imgwrap').onclick = () => openDetail(c);
+  const im = div.querySelector('img');
+  if (im) {
+    im.onload = () => im.classList.add('ok');
+    // 썸네일이 실패하면 원본 주소로 한 번 더
+    im.onerror = () => { if (!im.dataset.fb && im.getAttribute('src') !== img) { im.dataset.fb = '1'; im.src = img; } else im.classList.add('ok'); };
+    if (im.complete && im.naturalWidth) im.classList.add('ok');
+  }
+  const iw = div.querySelector('.imgwrap');
+  iw.onclick = () => openDetail(c);
+  iw.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(c); } };
   div.querySelector('.plus').onclick = () => changeQty(c.code, 1, div, c);
   div.querySelector('.minus').onclick = () => changeQty(c.code, -1, div, c);
   return div;
@@ -750,44 +1172,54 @@ function changeQty(code, delta, div, c) {
     document.getElementById('authModal').classList.add('show');
     return;
   }
-  const n = Math.max(0, qty(code) + delta);
+  const before = qty(code);
+  const n = Math.max(0, before + delta);
   if (n === 0) delete collection[state.lang][code]; else collection[state.lang][code] = n;
   saveCollection();
   // update card in place
-  div.className = 'card' + (n === 0 ? ' unowned' : '');
-  const qn = div.querySelector('.qty-num');
-  qn.textContent = n;
-  qn.className = 'qty-num' + (n > 0 ? ' has' : '');
-  let badge = div.querySelector('.qty-badge');
-  if (n > 0) {
-    if (!badge) { badge = document.createElement('div'); badge.className = 'qty-badge'; div.querySelector('.imgwrap').appendChild(badge); }
-    badge.textContent = n;
-  } else if (badge) badge.remove();
-  updateStats(document.querySelectorAll('#grid .card').length);
+  if (div) {
+    div.className = 'card' + (n > 0 ? ' owned' : '') + (n > before ? ' pop' : '');
+    const qn = div.querySelector('.qty-num');
+    qn.textContent = n;
+    qn.className = 'qty-num' + (n > 0 ? ' has' : '');
+    div.querySelector('.minus').disabled = n === 0;
+    let badge = div.querySelector('.own-badge');
+    if (n > 0) {
+      if (badge) badge.remove();
+      div.querySelector('.imgwrap').insertAdjacentHTML('beforeend', badgeHtml(n));
+    } else if (badge) badge.remove();
+  }
+  updateStats(document.querySelectorAll('#grid .card:not(.ad-card)').length);
+  refreshSetTileCounts();
   if (state.own !== 'all') render();
+}
+// 세트 타일의 보유 수·막대만 갱신 (타일 전체를 다시 그리면 이미지가 깜빡임)
+function refreshSetTileCounts() {
+  const pool = DATA.cards.filter(inCurrentLang);
+  document.querySelectorAll('#setTabs .set-tile').forEach(tile => {
+    const id = tile.dataset.set;
+    const list = id === 'ALL' ? pool : pool.filter(c => c.set === id);
+    const owned = list.filter(c => qty(c.code) > 0).length;
+    tile.querySelector('.meta .num').textContent = owned + ' / ' + list.length;
+    tile.querySelector('.bar i').style.width = (list.length ? owned / list.length * 100 : 0) + '%';
+  });
 }
 
 function updateStats(shown) {
-  if (window.updateFilterBadge) window.updateFilterBadge();
-  // 전체 도감(영문판+중문판) 기준 통계
-  const enPool = DATA.cards.filter(c => c.imgEn);
-  const krPool = DATA.cards.filter(c => c.imgKr);
-  const cnPool = DATA.cards.filter(c => c.imgCn);
-  const ownedKinds = enPool.filter(c => (collection.en[c.code] || 0) > 0).length
-                   + krPool.filter(c => (collection.kr[c.code] || 0) > 0).length
-                   + cnPool.filter(c => (collection.cn[c.code] || 0) > 0).length;
-  const totalKinds = enPool.length + krPool.length + cnPool.length;
-  const ownedQty = enPool.reduce((s, c) => s + (collection.en[c.code] || 0), 0)
-                 + krPool.reduce((s, c) => s + (collection.kr[c.code] || 0), 0)
-                 + cnPool.reduce((s, c) => s + (collection.cn[c.code] || 0), 0);
-  // 시세는 영문판(TCGplayer)만 존재하므로 영문판 보유분만 합산
-  const totalValue = enPool.reduce((s, c) => s + (collection.en[c.code] || 0) * priceOf(c.code), 0);
-  document.getElementById('statValue').textContent = money(totalValue);
-  document.getElementById('statShown').textContent = shown;
-  document.getElementById('statOwnedKinds').textContent = ownedKinds;
-  document.getElementById('statTotal').textContent = totalKinds;
-  document.getElementById('statOwnedQty').textContent = ownedQty;
-  const pct = totalKinds ? Math.round(ownedKinds / totalKinds * 1000) / 10 : 0;
+  // 지금 보고 있는 판본 + 세트 기준
+  const scope = DATA.cards.filter(c => inCurrentLang(c) && (state.set === 'ALL' || c.set === state.set));
+  const ownedKinds = scope.filter(c => qty(c.code) > 0).length;
+  const ownedQty = scope.reduce((s, c) => s + qty(c.code), 0);
+  // 시세는 영문판(TCGplayer)만 존재하므로 영문판 보유분만 합산 (선택한 세트 기준)
+  const enScope = DATA.cards.filter(c => c.imgEn && (state.set === 'ALL' || c.set === state.set));
+  const totalValue = enScope.reduce((s, c) => s + (collection.en[c.code] || 0) * priceOf(c.code), 0);
+  document.getElementById('statShownWrap').innerHTML = t('shown').replace('{n}', shown.toLocaleString());
+  document.getElementById('progScope').innerHTML = t('progScope').replace('{print}', printLabel()).replace('{set}', esc(state.set === 'ALL' ? t('allSets') : setName(state.set)));
+  document.getElementById('statOwnedKinds').textContent = ownedKinds.toLocaleString();
+  document.getElementById('statTotal').textContent = scope.length.toLocaleString();
+  document.getElementById('statQtyWrap').innerHTML = t('qty').replace('{n}', ownedQty.toLocaleString());
+  document.getElementById('statValueWrap').innerHTML = t('value').replace('{v}', money(totalValue));
+  const pct = scope.length ? Math.round(ownedKinds / scope.length * 1000) / 10 : 0;
   document.getElementById('progressBar').style.width = pct + '%';
   document.getElementById('statPct').textContent = pct + '%';
 }
@@ -807,19 +1239,22 @@ let detailCard = null;
 function openDetail(c) {
   detailCard = c;
   const img = cardImg(c);
-  const rm = RARITY_META[rarityKey(c)];
-  document.getElementById('dRarityIcon').innerHTML = rm ? '<span style="color:' + rm.color + '">' + rm.shape + '</span>' : '';
-  document.getElementById('dTitle').textContent = (c.publicCode || c.code) + ' ' + cardName(c);
+  const rk = rarityKey(c);
+  document.getElementById('dRarityIcon').innerHTML = RARITY_META[rk] ? rarityIcon(rk, '') : '';
+  document.getElementById('dKicker').textContent = setName(c.set) + ' · ' + displayCodeOf(c, true);
+  document.getElementById('dTitle').textContent = cardName(c);
   document.getElementById('dSub').textContent = c.typeIds.map(typeName).join(' / ');
-  document.getElementById('dImg').src = img;
-  document.getElementById('dName').textContent = c.nameEn || c.nameCn || c.code;
-  document.getElementById('dSet').textContent = c.set + ' - ' + setName(c.set);
-  document.getElementById('dNum').textContent = c.publicCode || c.code;
-  document.getElementById('dRarity').innerHTML = rm ? '<span style="color:' + rm.color + '">' + rm.shape + ' ' + rarityName(rarityKey(c)) + '</span>' : rarityLabel(c);
+  const dImg = document.getElementById('dImg');
+  dImg.dataset.fb = '';
+  dImg.onerror = () => { if (!dImg.dataset.fb && dImg.getAttribute('src') !== img) { dImg.dataset.fb = '1'; dImg.src = img; } };
+  dImg.src = thumb(img, 900);
+  document.getElementById('dSet').textContent = c.set + ' — ' + setName(c.set);
+  document.getElementById('dNum').textContent = displayCodeOf(c, true);
+  document.getElementById('dRarity').innerHTML = RARITY_META[rk] ? rarityIcon(rk, 'rar') + esc(rarityName(rk)) : esc(rarityLabel(c));
   document.getElementById('dType').textContent = c.typeIds.map(typeName).join(', ') || '-';
   const ds = normDomains(c);
   document.getElementById('dDomains').innerHTML = ds.length
-    ? ds.map(d => '<span class="domain-dot" style="background:' + DOMAIN_META[d].color + ';display:inline-block"></span>' + domainLabel(d)).join(' &nbsp; ')
+    ? ds.map(d => '<span class="dm-chip">' + domainIcon(d, '') + domainLabel(d) + '</span>').join('')
     : '-';
   const krRow = document.getElementById('dKrRow');
   if (c.nameKr) { krRow.style.display = ''; document.getElementById('dKrName').textContent = c.nameKr; }
@@ -833,26 +1268,24 @@ function openDetail(c) {
   // 가격
   const p = PRICES[c.code];
   const buyBox = document.getElementById('dBuyBox');
+  const buyBtn = document.getElementById('dBuyBtn');
   if (state.lang === 'kr') {
     buyBox.style.display = '';
     document.getElementById('dPrice').textContent = '';
-    document.getElementById('dBuyBtn').removeAttribute('href');
-    document.getElementById('dBuyBtn').style.pointerEvents = 'none';
-    document.getElementById('dBuyBtn').style.opacity = '0.6';
-    document.getElementById('dBuyNote').textContent = '현재 시세 형성되지 않음';
+    buyBtn.removeAttribute('href');
+    buyBtn.classList.add('off');
+    document.getElementById('dBuyNote').textContent = t('krNoPrice');
   } else if (p && (p.usd || p.foil)) {
     buyBox.style.display = '';
-    document.getElementById('dBuyBtn').style.pointerEvents = '';
-    document.getElementById('dBuyBtn').style.opacity = '';
+    buyBtn.classList.remove('off');
     document.getElementById('dPrice').textContent = money(p.usd || p.foil) + (p.foil && p.usd ? ' (' + t('foil') + ' ' + money(p.foil) + ')' : '');
-    document.getElementById('dBuyBtn').href = p.url;
+    buyBtn.href = p.url;
     document.getElementById('dBuyNote').textContent = t('buyNote');
   } else if (p && p.url) {
     buyBox.style.display = '';
-    document.getElementById('dBuyBtn').style.pointerEvents = '';
-    document.getElementById('dBuyBtn').style.opacity = '';
+    buyBtn.classList.remove('off');
     document.getElementById('dPrice').textContent = t('seePrice');
-    document.getElementById('dBuyBtn').href = p.url;
+    buyBtn.href = p.url;
     document.getElementById('dBuyNote').textContent = t('buyNote');
   } else buyBox.style.display = 'none';
   updateDetailQty();
@@ -863,35 +1296,80 @@ function updateDetailQty() {
 }
 document.getElementById('dClose').onclick = () => document.getElementById('detailModal').classList.remove('show');
 document.getElementById('detailModal').onclick = e => { if (e.target.id === 'detailModal') e.target.classList.remove('show'); };
-document.getElementById('dImg').onclick = () => { if (detailCard) openModal(cardImg(detailCard)); };
+document.getElementById('dImg').parentNode.onclick = () => { if (detailCard) openModal(cardImg(detailCard)); };
 document.getElementById('dPlus').onclick = () => { if (detailCard) { detailChangeQty(1); } };
 document.getElementById('dMinus').onclick = () => { if (detailCard) { detailChangeQty(-1); } };
 function detailChangeQty(delta) {
-  const div = document.querySelector('#grid .card[data-code="' + detailCard.code + '"]');
-  if (div) changeQty(detailCard.code, delta, div, detailCard);
+  const div = document.querySelector('#grid .card[data-code="' + CSS.escape(detailCard.code) + '"]');
+  changeQty(detailCard.code, delta, div, detailCard);
   updateDetailQty();
 }
 
-document.getElementById('langTabs').querySelectorAll('.btn').forEach(b => {
-  b.onclick = () => {
-    state.lang = b.dataset.lang;
-    document.querySelectorAll('#langTabs .btn').forEach(x => x.classList.toggle('active', x === b));
-    buildSetTabs();
-    render();
-  };
+function setPrint(lang) {
+  state.lang = lang;
+  localStorage.setItem('rb_print', lang);
+  document.querySelectorAll('#langTabs button').forEach(x => {
+    x.classList.toggle('active', x.dataset.lang === lang);
+    x.setAttribute('aria-selected', x.dataset.lang === lang ? 'true' : 'false');
+  });
+}
+document.querySelectorAll('#langTabs button').forEach(b => {
+  b.onclick = () => { setPrint(b.dataset.lang); if (DATA) { buildSetTabs(); render(); } };
 });
-document.getElementById('ownTabs').querySelectorAll('.btn').forEach(b => {
+setPrint(state.lang);
+document.querySelectorAll('#ownTabs button').forEach(b => {
   b.onclick = () => {
     state.own = b.dataset.own;
-    document.querySelectorAll('#ownTabs .btn').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('#ownTabs button').forEach(x => x.classList.toggle('active', x === b));
     render();
   };
 });
 document.getElementById('sortSel').onchange = e => { state.sort = e.target.value; render(); };
+document.getElementById('domainBtn').onclick = e => { e.stopPropagation(); togglePop(e.currentTarget, document.getElementById('domainMenu')); };
+document.getElementById('rarityBtn').onclick = e => { e.stopPropagation(); togglePop(e.currentTarget, document.getElementById('rarityMenu')); };
+document.getElementById('resetBtn').onclick = resetFilters;
+const dimToggle = document.getElementById('dimToggle');
+dimToggle.checked = localStorage.getItem('rb_dim_unowned') === '1';
+document.body.classList.toggle('dim', dimToggle.checked);
+dimToggle.onchange = () => {
+  document.body.classList.toggle('dim', dimToggle.checked);
+  localStorage.setItem('rb_dim_unowned', dimToggle.checked ? '1' : '0');
+};
 let searchTimer;
 document.getElementById('searchInput').oninput = e => {
+  document.getElementById('searchBox').classList.toggle('has', !!e.target.value);
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => { state.search = e.target.value.trim(); render(); }, 200);
+};
+document.getElementById('searchClear').onclick = () => {
+  const inp = document.getElementById('searchInput');
+  inp.value = ''; state.search = '';
+  document.getElementById('searchBox').classList.remove('has');
+  inp.focus();
+  render();
+};
+
+// ===== 새 소식 띠 (스피릿포지드 한국어판) =====
+const NEWS_KEY = 'rb_news_sfd_kr_dismissed';
+function renderNews() {
+  const bar = document.getElementById('newsBar');
+  if (!DATA || localStorage.getItem(NEWS_KEY) === '1') { bar.hidden = true; return; }
+  const n = DATA.cards.filter(c => c.set === 'SFD' && c.imgKr).length;
+  if (!n) { bar.hidden = true; return; }
+  document.getElementById('newsMsg').innerHTML = t('news').replace('{n}', n);
+  document.getElementById('newsGoLbl').textContent = t('newsGo');
+  bar.hidden = false;
+}
+document.getElementById('newsGo').onclick = () => {
+  setPrint('kr');
+  state.set = 'SFD';
+  buildSetTabs();
+  render();
+  document.getElementById('setTabs').scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
+document.getElementById('newsClose').onclick = () => {
+  localStorage.setItem(NEWS_KEY, '1');
+  document.getElementById('newsBar').hidden = true;
 };
 
 // ===== 인증 모달 UI =====
@@ -952,7 +1430,7 @@ document.getElementById('resetPw').onclick = () => {
   if (!email) { document.getElementById('authErr').textContent = t('needResetEmail'); return; }
   if (!window.fbResetPw) { document.getElementById('authErr').textContent = t('noCloud'); return; }
   window.fbResetPw(email)
-    .then(() => { document.getElementById('authErr').style.color = 'var(--owned)'; document.getElementById('authErr').textContent = t('resetSent'); })
+    .then(() => { document.getElementById('authErr').style.color = 'var(--green)'; document.getElementById('authErr').textContent = t('resetSent'); })
     .catch(authError);
 };
 
@@ -972,13 +1450,13 @@ Promise.all([
     buildSetTabs();
     buildChips();
     renderTicker();
+    renderNews();
     render();
   })
   .catch(() => {
     document.getElementById('loading').textContent = t('loadFail');
   });
 
-// ===== 부스터 박스 가격 티커 =====
 // ===== 보유 카드 내보내기 (CSV / TXT) =====
 function downloadFile(name, content, mime) {
   const a = document.createElement('a');
@@ -1012,7 +1490,7 @@ function cardNameIn(c, lang) {
 }
 function renderExportLangs() {
   const keys = { kr: 'eLangKr', en: 'eLangEn', cn: 'eLangCn', all: 'eLangAll' };
-  document.querySelectorAll('#exportLangs .lang-opt').forEach(b => {
+  document.querySelectorAll('#exportLangs .pill').forEach(b => {
     b.classList.toggle('active', b.dataset.elang === EXPORT_LANG);
     b.textContent = t(keys[b.dataset.elang]);
   });
@@ -1035,7 +1513,7 @@ function exportCollection(fmt) {
       return [r.c.code].concat(names, [r.c.set, r.c.rarity, r.print, r.qty,
         price ? price.toFixed(2) : '', price ? (price * r.qty).toFixed(2) : '']).map(csvEsc).join(',');
     });
-    downloadFile('rbwhale_collection_' + today + '_' + lang + '.csv', '\uFEFF' + head.join(',') + '\n' + lines.join('\n'), 'text/csv;charset=utf-8');
+    downloadFile('rbwhale_collection_' + today + '_' + lang + '.csv', '﻿' + head.join(',') + '\n' + lines.join('\n'), 'text/csv;charset=utf-8');
   } else {
     // "수량 카드이름" — 영문/전체 선택 시에는 TCGplayer 대량 입력 형식(영문판 보유분만)
     const nameLang = lang === 'all' ? 'en' : lang;
@@ -1044,44 +1522,20 @@ function exportCollection(fmt) {
     if (!lines.length) { showToast(t('exportEmpty')); return; }
     downloadFile('rbwhale_tcgplayer_' + today + '_' + nameLang + '.txt', lines.join('\n'), 'text/plain;charset=utf-8');
   }
-  document.getElementById('exportMenu').style.display = 'none';
+  closePops();
 }
-function closeMenus() {
-  document.getElementById('exportMenu').style.display = 'none';
-  document.getElementById('importMenu').style.display = 'none';
-  document.getElementById('curMenu').style.display = 'none';
+document.getElementById('toolsBtn').onclick = e => { e.stopPropagation(); togglePop(e.currentTarget, document.getElementById('toolsMenu'), 'right'); };
+function renderCurPills() {
+  document.querySelectorAll('#curPills .cur-opt').forEach(b => b.classList.toggle('active', b.dataset.cur === CUR));
 }
-document.getElementById('exportBtn').onclick = e => {
-  e.stopPropagation();
-  const m = document.getElementById('exportMenu');
-  const open = m.style.display === 'none';
-  closeMenus();
-  if (open) m.style.display = 'block';
-};
-document.getElementById('importBtn2').onclick = e => {
-  e.stopPropagation();
-  const m = document.getElementById('importMenu');
-  const open = m.style.display === 'none';
-  closeMenus();
-  if (open) m.style.display = 'block';
-};
-document.addEventListener('click', closeMenus);
-document.getElementById('curBtn').textContent = '💱 ' + CUR;
-document.getElementById('curBtn').onclick = e => {
-  e.stopPropagation();
-  const m = document.getElementById('curMenu');
-  const open = m.style.display === 'none';
-  closeMenus();
-  if (open) m.style.display = 'block';
-};
 document.querySelectorAll('.cur-opt').forEach(b => b.onclick = () => {
   CUR = b.dataset.cur;
   localStorage.setItem('rb_currency', CUR);
-  document.getElementById('curBtn').textContent = '💱 ' + CUR;
-  closeMenus();
+  renderCurPills();
   if (typeof DATA !== 'undefined' && DATA) { render(); renderTicker(); }
 });
-document.querySelectorAll('#exportLangs .lang-opt').forEach(b => b.onclick = e => {
+renderCurPills();
+document.querySelectorAll('#exportLangs .pill').forEach(b => b.onclick = e => {
   e.stopPropagation();
   EXPORT_LANG = b.dataset.elang;
   localStorage.setItem('rb_export_lang', EXPORT_LANG);
@@ -1107,11 +1561,11 @@ function parseCsvLine(line) {
   return out;
 }
 function importCollection(text) {
-  text = text.replace(/^\uFEFF/, '');
+  text = text.replace(/^﻿/, '');
   const lines = text.split(/\r?\n/).filter(l => l.trim());
   if (!lines.length) { showToast(t('importNone')); return; }
   // 매칭용 맵: 카드 코드(대문자) / 단순화한 이름(영문·중문)
-  const simplify = v => String(v).toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff\uac00-\ud7af]/g, '');
+  const simplify = v => String(v).toLowerCase().replace(/[^a-z0-9一-鿿가-힯]/g, '');
   const codeMap = {}, nameMap = {};
   DATA.cards.forEach(c => {
     codeMap[c.code.toUpperCase()] = c;
@@ -1122,7 +1576,7 @@ function importCollection(text) {
     if (c.imgCn && c.nameCn && !(simplify(c.nameCn) in nameMap)) nameMap[simplify(c.nameCn)] = { code: c.code, lang: 'cn' };
   });
   const normCode = v => {
-    const u = String(v).trim().toUpperCase().replace(/[\u00b7\s]+/g, '-');
+    const u = String(v).trim().toUpperCase().replace(/[·\s]+/g, '-');
     if (codeMap[u]) return u;
     const m = u.match(/^([A-Z]{2,4})-?0*(\d{1,3})(\*?[A-Z]?)$/);
     if (m) {
@@ -1190,13 +1644,14 @@ function importCollection(text) {
   if (!confirm(t('importConfirm').replace('{n}', updates.length))) return;
   updates.forEach(u => { collection[u.lang][u.code] = u.qty; });
   saveCollection();
+  buildSetTabs();
   render();
   showToast(t('importDone').replace('{n}', updates.length));
 }
-document.getElementById('importFileBtn').onclick = () => { document.getElementById('importFile').click(); };
+document.getElementById('importFileBtn').onclick = () => { closePops(); document.getElementById('importFile').click(); };
 document.getElementById('tmplCsvBtn').onclick = () => {
   const tmpl = 'Code,Name,Print,Qty\nOGN-001,"Annie, Dark Child",EN,4\nOGN-119,아리,KR,2\nVEN-189*,"Akali, Rogue Assassin",EN,1\n';
-  downloadFile('rbwhale_import_template.csv', '\uFEFF' + tmpl, 'text/csv;charset=utf-8');
+  downloadFile('rbwhale_import_template.csv', '﻿' + tmpl, 'text/csv;charset=utf-8');
 };
 document.getElementById('tmplTxtBtn').onclick = () => {
   const tmpl = ['# 한 줄에 한 카드씩 아래 형식 중 아무거나 사용하세요 (# 줄은 무시됩니다)',
@@ -1215,49 +1670,40 @@ document.getElementById('importFile').onchange = e => {
   e.target.value = '';
 };
 
-const BOX_ORDER = ['OGN', 'OGS', 'SFD', 'UNL', 'VEN', 'RAD'];
+// ===== 부스터 박스 시세 =====
 function renderTicker() {
   const boxes = (PRICES._boxes || []).slice();
   if (!boxes.length) return;
-  boxes.sort((a, b) => {
-    const ia = BOX_ORDER.indexOf(a.abbr), ib = BOX_ORDER.indexOf(b.abbr);
-    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-  });
-  const html = boxes.map(b => {
-    const cls = b.chg > 0 ? 'tk-up' : b.chg < 0 ? 'tk-down' : 'tk-flat';
+  boxes.sort((a, b) => setIdx(a.abbr) - setIdx(b.abbr));
+  document.getElementById('tickerTrack').innerHTML = boxes.map(b => {
+    const cls = b.chg > 0 ? 'up' : b.chg < 0 ? 'down' : 'flat';
     const sign = b.chg > 0 ? '+' : '';
-    return '<a class="ticker-item" href="https://www.tcgplayer.com/product/' + b.pid + '" target="_blank" rel="noopener" title="' + b.name + '">' +
-      '<span class="tk-abbr">' + b.abbr + '</span>' +
-      '<span>' + money(b.usd) + '</span>' +
-      '<span class="' + cls + '">' + sign + b.chg.toFixed(1) + '%</span></a>';
+    return '<a class="box" href="https://www.tcgplayer.com/product/' + b.pid + '" target="_blank" rel="noopener" title="' + esc(b.name) + '">' +
+      '<span class="ab">' + esc(b.abbr) + ' · ' + esc(setName(b.abbr)) + '</span>' +
+      '<span class="pr num">' + money(b.usd) + '</span>' +
+      '<span class="ch num ' + cls + '">' + sign + b.chg.toFixed(1) + '%</span></a>';
   }).join('');
-  const track = document.getElementById('tickerTrack');
-  document.getElementById('tickerBar').style.display = 'block';
-  // 화면 폭을 채울 때까지 반복한 뒤 2배 복제 → 심리스 루프
-  track.innerHTML = html;
-  let unit = html, reps = 1;
-  while (track.scrollWidth < window.innerWidth && reps < 10) { unit += html; reps++; track.innerHTML = unit; }
-  track.innerHTML = unit + unit;
-  track.style.setProperty('--ticker-dur', (boxes.length * reps * 5) + 's');
+  document.getElementById('boxPanel').hidden = false;
+  document.querySelector('.summary').classList.add('two');
 }
 
 // ===== UI 언어 토글 =====
 function applyUILang() {
   document.documentElement.lang = UI === 'en' ? 'en' : 'ko';
   document.title = t('title');
-  document.getElementById('siteTitle').textContent = t('title');
-  document.getElementById('uiLangBtn').textContent = UI === 'en' ? '🌐 한국어' : '🌐 EN';
-  document.getElementById('exportBtn').textContent = t('exportBtn');
-  document.getElementById('exportCsvBtn').textContent = t('exportCsv');
-  document.getElementById('exportTxtBtn').textContent = t('exportTxt');
-  document.getElementById('importBtn2').textContent = t('importBtn2');
-  document.getElementById('importFileBtn').textContent = t('importFile');
-  document.getElementById('exportLangLabel').textContent = t('exportLangLabel');
-  document.getElementById('exportNote').textContent = t('exportNote');
-  document.getElementById('importNote').textContent = t('importNote');
+  const setTxt = (id, k) => { const el = document.getElementById(id); if (el) el.textContent = t(k); };
+  document.getElementById('heroTitle').innerHTML = t('heroTitle');
+  setTxt('heroSub', 'heroSub');
+  setTxt('navCollection', 'navCollection'); setTxt('navFortune', 'navFortune'); setTxt('navT1', 'navT1');
+  setTxt('toolsLbl', 'tools');
+  setTxt('uiLangLbl', 'uiLang');
+  setTxt('exportCsvLbl', 'exportCsv'); setTxt('exportTxtLbl', 'exportTxt');
+  setTxt('exportLangLabel', 'exportLangLabel'); setTxt('exportNote', 'exportNote');
+  setTxt('importTitle', 'importTitle'); setTxt('importNote', 'importNote');
+  setTxt('importFileLbl', 'importFile'); setTxt('tmplCsvLbl', 'tmplCsv'); setTxt('tmplTxtLbl', 'tmplTxt');
+  setTxt('curTitle', 'curTitle');
+  setTxt('nickBtnLbl', 'nickChange'); setTxt('logoutLbl', 'logout');
   renderExportLangs();
-  document.getElementById('tmplCsvBtn').textContent = t('tmplCsv');
-  document.getElementById('tmplTxtBtn').textContent = t('tmplTxt');
   document.querySelector('#langTabs [data-lang="en"]').textContent = t('enPrint');
   document.querySelector('#langTabs [data-lang="kr"]').textContent = t('krPrint');
   document.querySelector('#langTabs [data-lang="cn"]').textContent = t('cnPrint');
@@ -1267,45 +1713,33 @@ function applyUILang() {
   sortSel.options[2].text = t('sortRarity');
   sortSel.options[3].text = t('sortName');
   document.getElementById('searchInput').placeholder = t('searchPh');
-  document.getElementById('hdrToggleLabel').textContent = t('filters');
-  document.getElementById('lblOwn').textContent = t('own');
-  document.getElementById('lblDomain').textContent = t('domain');
-  document.getElementById('lblRarity').textContent = t('rarity');
+  setTxt('lblDomain', 'domain'); setTxt('lblRarity', 'rarity');
+  setTxt('dimLbl', 'dim'); setTxt('resetLbl', 'reset');
   document.querySelector('#ownTabs [data-own="all"]').textContent = t('all');
   document.querySelector('#ownTabs [data-own="owned"]').textContent = t('owned');
   document.querySelector('#ownTabs [data-own="unowned"]').textContent = t('unowned');
-  document.getElementById('statShownWrap').innerHTML = t('statShown');
-  document.getElementById('statKindsWrap').innerHTML = t('statKinds');
-  document.getElementById('statQtyWrap').innerHTML = t('statQty');
-  document.getElementById('statValueWrap').innerHTML = t('statValue');
-  document.getElementById('loading').textContent = t('loading');
-  document.getElementById('dBuyText').textContent = t('buy');
-  document.getElementById('dBuyNote').textContent = t('buyNote');
-  document.getElementById('dLblName').textContent = t('fName');
-  document.getElementById('dLblSet').textContent = t('fSet');
-  document.getElementById('dLblNum').textContent = t('fNum');
-  document.getElementById('dLblRarity').textContent = t('fRarity');
-  document.getElementById('dLblType').textContent = t('fType');
-  document.getElementById('dLblDomains').textContent = t('fDomains');
-  document.getElementById('dLblKr').textContent = t('fKr');
-  document.getElementById('dLblEn').textContent = t('fEn');
-  document.getElementById('dLblCn').textContent = t('fCn');
-  document.getElementById('dQtyLbl').textContent = t('fQty');
-  document.getElementById('googleBtnText').textContent = t('googleBtn');
-  document.getElementById('authDivider').textContent = t('orEmail');
+  setTxt('kindsUnit', 'kindsUnit');
+  setTxt('boxesTitle', 'boxes');
+  if (!DATA) document.getElementById('loading').textContent = t('loading');
+  setTxt('dBuyText', 'buy'); setTxt('dBuyNote', 'buyNote');
+  setTxt('dLblSet', 'fSet'); setTxt('dLblNum', 'fNum'); setTxt('dLblRarity', 'fRarity');
+  setTxt('dLblType', 'fType'); setTxt('dLblDomains', 'fDomains'); setTxt('dLblKr', 'fKr'); setTxt('dLblEn', 'fEn'); setTxt('dLblCn', 'fCn');
+  setTxt('dQtyLbl', 'fQty');
+  setTxt('googleBtnText', 'googleBtn'); setTxt('authDivider', 'orEmail');
   document.getElementById('authEmail').placeholder = t('emailPh');
   document.getElementById('authPw').placeholder = t('pwPh');
-  document.getElementById('resetPw').textContent = t('forgotPw');
-  document.getElementById('footerNote').textContent = t('footer');
+  setTxt('resetPw', 'forgotPw');
+  setTxt('footerNote', 'footer');
   refreshAuthModal();
   renderAuthArea();
-  if (DATA) { buildSetTabs(); buildChips(); render(); }
+  if (DATA) { buildSetTabs(); buildChips(); renderTicker(); renderNews(); render(); }
 }
 document.getElementById('uiLangBtn').onclick = () => {
   UI = UI === 'ko' ? 'en' : 'ko';
   localStorage.setItem('rb_ui_lang', UI);
+  closePops();
   applyUILang();
-  if (detailCard) openDetail(detailCard); // 열려있는 상세 모달도 갱신
+  if (detailCard && document.getElementById('detailModal').classList.contains('show')) openDetail(detailCard); // 열려있는 상세 모달도 갱신
 };
 applyUILang();
 </script>
@@ -1358,58 +1792,6 @@ if (window.FIREBASE_CONFIG) {
 } else {
   window.appHooks.cloudDisabled();
 }
-
-/* ===== 헤더 접기 / 펼치기 (모바일) ===== */
-(function () {
-  const MQ = window.matchMedia('(max-width: 640px)');
-  const collapse = document.getElementById('hdrCollapse');
-  const toggle = document.getElementById('hdrToggle');
-  const badge = document.getElementById('hdrBadge');
-  const toolbox = document.getElementById('hdrTools');
-  const h1 = document.querySelector('header h1');
-  const langBtn = document.getElementById('uiLangBtn');
-  const tools = Array.from(document.querySelectorAll('[data-hdr-tool]'));
-
-  /* 모바일에서는 내보내기/가져오기/통화 버튼을 접이식 패널 안으로 옮겨 헤더를 짧게 유지 */
-  function placeTools() {
-    if (MQ.matches) {
-      tools.forEach(function (t) { if (t.parentNode !== toolbox) toolbox.appendChild(t); });
-    } else {
-      tools.forEach(function (t) { if (t.parentNode !== h1) h1.insertBefore(t, langBtn); });
-    }
-  }
-
-  function setOpen(open) {
-    collapse.classList.toggle('open', open);
-    toggle.classList.toggle('open', open);
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    try { localStorage.setItem('rb_hdr_open', open ? '1' : '0'); } catch (e) {}
-  }
-
-  toggle.addEventListener('click', function () {
-    setOpen(!collapse.classList.contains('open'));
-  });
-
-  /* 접힌 상태에서도 몇 개의 필터가 걸려 있는지 보이게 */
-  window.updateFilterBadge = function () {
-    if (typeof state === 'undefined') return;
-    let n = 0;
-    if (state.set && state.set !== 'ALL') n++;
-    if (state.own && state.own !== 'all') n++;
-    n += state.domains ? state.domains.size : 0;
-    n += state.rarities ? state.rarities.size : 0;
-    badge.textContent = n;
-    badge.classList.toggle('show', n > 0);
-  };
-
-  let open = false;
-  try { open = localStorage.getItem('rb_hdr_open') === '1'; } catch (e) {}
-  setOpen(open);
-  placeTools();
-  window.updateFilterBadge();
-
-  MQ.addEventListener ? MQ.addEventListener('change', placeTools) : MQ.addListener(placeTools);
-})();
 </script>
 </body>
 </html>
