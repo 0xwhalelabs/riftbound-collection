@@ -336,6 +336,126 @@ footer .sns a:hover { color: var(--text); border-color: var(--line-strong); tran
 .auth-box .close-auth { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 9px; color: var(--text-3); }
 .auth-box .close-auth:hover { color: var(--text); background: rgba(255,255,255,.06); }
 
+/* ===== 커뮤니티 · 수집가 랭크 · 업적 · 찜 ===== */
+.hero-meta { margin-top: 12px; display: inline-flex; align-items: center; gap: 9px; font-size: 13px; color: var(--text-2); padding: 6px 13px 6px 11px; border-radius: 999px; background: rgba(255,255,255,.035); border: 1px solid var(--line); }
+.hero-meta[hidden] { display: none; }
+.hero-meta b { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
+.hero-meta .live { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: livePulse 2.4s ease-out infinite; }
+@keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgba(63,185,80,.55); } 75%, 100% { box-shadow: 0 0 0 9px rgba(63,185,80,0); } }
+.rar-break { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.rar-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px 0 7px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255,255,255,.025); font-size: 12px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; transition: border-color .15s, background .15s, color .15s; }
+.rar-chip:hover { border-color: var(--line-strong); color: var(--text); background: rgba(255,255,255,.05); }
+.rar-chip img, .rar-chip svg { width: 15px; height: 15px; }
+.rar-chip.full { color: var(--gold); border-color: rgba(240,192,64,.35); }
+.collector { margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: 14px; }
+.rank-panel { position: relative; overflow: hidden; flex-direction: row; align-items: center; gap: 16px; cursor: pointer; text-align: left; transition: border-color .2s; }
+.rank-panel:hover { border-color: var(--line-strong); }
+.rank-panel::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(240px 150px at 8% 50%, var(--tier-glow, rgba(240,192,64,.12)), transparent 72%); }
+.emblem { position: relative; flex: none; width: 74px; height: 82px; }
+.emblem svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 6px 14px rgba(0,0,0,.55)); }
+.emblem.lg { width: 96px; height: 106px; }
+.emblem.pulse svg { animation: emblemUp .9s var(--ease); }
+@keyframes emblemUp { 0% { transform: scale(.7) rotate(-8deg); } 55% { transform: scale(1.14) rotate(3deg); } 100% { transform: none; } }
+.rank-info { position: relative; flex: 1; min-width: 0; }
+.rank-kicker { font-size: 12px; color: var(--text-3); font-weight: 700; letter-spacing: .02em; }
+.rank-name { font-size: 23px; font-weight: 850; letter-spacing: -0.025em; line-height: 1.2; margin-top: 2px; background: linear-gradient(90deg, var(--tier-b, #fff), #fff 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.xp-bar { height: 8px; border-radius: 5px; background: rgba(255,255,255,.07); overflow: hidden; margin-top: 10px; }
+.xp-bar i { display: block; height: 100%; width: 0; border-radius: 5px; background: linear-gradient(90deg, var(--tier-a, #2ea043), var(--tier-b, #56d364)); transition: width .9s var(--ease); }
+.xp-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font-size: 12.5px; color: var(--text-2); }
+.xp-meta b { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
+.ach-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--text-2); font-weight: 600; }
+.ach-head b { color: var(--text); font-weight: 800; }
+.ach-head button { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--gold); padding: 5px 8px; border-radius: 8px; }
+.ach-head button:hover { background: rgba(240,192,64,.1); }
+.ach-strip { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+.ach-strip::-webkit-scrollbar { display: none; }
+.ach { flex: none; width: 92px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 11px 7px 9px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.02); text-align: center; cursor: pointer; transition: border-color .2s, transform .3s var(--ease); }
+.ach:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.medal { position: relative; width: 42px; height: 42px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.05); color: var(--text-3); border: 1px dashed rgba(255,255,255,.12); }
+.medal .ico { width: 20px; height: 20px; }
+.medal img { width: 30px; height: 30px; border-radius: 50%; filter: grayscale(1) brightness(.6); }
+.ach.on .medal, .am-ach.on .medal, .c-ico.medal { border: 0; background: radial-gradient(circle at 34% 28%, #fff6d0, #f0c040 52%, #8a600a); color: #2a1d02; box-shadow: 0 0 0 3px rgba(240,192,64,.16), 0 5px 14px rgba(240,192,64,.28); }
+.ach.on .medal img, .am-ach.on .medal img, .c-ico.medal img { filter: none; }
+.ach .nm { font-size: 11.5px; font-weight: 700; line-height: 1.25; color: var(--text-3); min-height: 28px; display: flex; align-items: center; }
+.ach.on .nm { color: var(--text); }
+.ach .pg, .am-ach .pg { width: 100%; height: 3px; border-radius: 2px; background: rgba(255,255,255,.08); overflow: hidden; }
+.ach .pg i, .am-ach .pg i { display: block; height: 100%; background: linear-gradient(90deg, #8a93a6, #c9d1df); border-radius: 2px; }
+.ach.on .pg i, .am-ach.on .pg i { background: linear-gradient(90deg, var(--gold-deep), var(--gold)); }
+.ach.next { border-color: rgba(240,192,64,.3); background: rgba(240,192,64,.04); }
+.set-tile .done-b { display: none; position: absolute; z-index: 1; top: 9px; left: 9px; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; padding: 2px 7px 2px 5px; border-radius: 5px; background: var(--green); color: #04130a; }
+.set-tile .done-b .ico { width: 11px; height: 11px; stroke-width: 3.2; }
+.set-tile.done .done-b { display: inline-flex; }
+.set-tile.done .bar i { background: linear-gradient(90deg, var(--gold-deep), var(--gold)); }
+.seg .cnt { margin-left: 5px; font-size: 11.5px; font-weight: 800; color: #ff7d93; font-variant-numeric: tabular-nums; }
+.seg .cnt:empty { display: none; }
+.wish-btn { position: absolute; bottom: 7px; right: 7px; z-index: 2; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(8,12,20,.66); border: 1px solid rgba(255,255,255,.14); color: #fff; opacity: 0; transform: scale(.85); transition: opacity .2s, transform .3s var(--ease), color .2s, background .2s; }
+.wish-btn .ico { width: 16px; height: 16px; stroke-width: 2.1; }
+.card:hover .wish-btn, .wish-btn:focus-visible, .wish-btn.on { opacity: 1; transform: none; }
+.wish-btn:hover { background: rgba(8,12,20,.85); }
+.wish-btn.on { color: #ff5d7a; border-color: rgba(255,93,122,.45); }
+.wish-btn.on .ico { fill: currentColor; }
+.wish-btn.bump { animation: heartBump .5s var(--ease); }
+@keyframes heartBump { 0% { transform: scale(.7); } 50% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@media (hover: none) { .wish-btn { opacity: .9; transform: none; } }
+.card.wished:not(.owned) .imgwrap::after { box-shadow: inset 0 0 0 2px rgba(255,93,122,.65); }
+.d-wish { width: 100%; height: 42px; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; border: 1px solid var(--line-strong); font-size: 13.5px; font-weight: 700; color: var(--text-2); transition: all .2s; }
+.d-wish:hover { color: var(--text); background: rgba(255,255,255,.04); }
+.d-wish.on { color: #ff7d93; border-color: rgba(255,93,122,.45); background: rgba(255,93,122,.08); }
+.d-wish.on .ico { fill: currentColor; }
+#achModal { position: fixed; inset: 0; background: rgba(3,5,9,.8); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 260; padding: 18px; }
+#achModal.show { display: flex; animation: fade .2s; }
+.am-box { position: relative; background: #0f1420; border: 1px solid var(--line-strong); border-radius: 22px; width: 760px; max-width: 100%; max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-2); animation: rise .35s var(--ease); padding: 26px 26px 22px; }
+.am-head { position: relative; display: flex; align-items: center; gap: 18px; padding-right: 40px; }
+.am-head .rank-info { flex: 1; }
+.am-title { font-size: 28px; font-weight: 850; letter-spacing: -0.03em; line-height: 1.15; margin-top: 2px; }
+.am-ladder { display: flex; gap: 6px; margin-top: 18px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.am-ladder::-webkit-scrollbar { display: none; }
+.lad { flex: none; display: flex; flex-direction: column; gap: 2px; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); font-size: 12px; font-weight: 700; color: var(--text-3); white-space: nowrap; }
+.lad small { font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lad .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+.lad.past { color: var(--text-2); }
+.lad.cur { color: var(--text); border-color: var(--tier-b, var(--gold)); background: rgba(255,255,255,.04); }
+.am-sec { margin-top: 22px; font-size: 13px; font-weight: 700; color: var(--text-2); display: flex; justify-content: space-between; }
+.am-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
+.am-ach { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 13px; border: 1px solid var(--line); background: rgba(255,255,255,.02); }
+.am-ach.on { border-color: rgba(240,192,64,.28); background: linear-gradient(120deg, rgba(240,192,64,.07), transparent 70%); }
+.am-ach .tx { flex: 1; min-width: 0; }
+.am-ach .nm { font-size: 13.5px; font-weight: 750; }
+.am-ach .ds { font-size: 12px; color: var(--text-3); margin-top: 1px; }
+.am-ach .pv { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 11.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.am-ach .pv .pg { flex: 1; }
+.am-xp { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.am-xp span { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 8px; background: rgba(255,255,255,.035); border: 1px solid var(--line); font-size: 12.5px; color: var(--text-2); }
+.am-xp span b { color: var(--text); }
+.am-xp img, .am-xp svg { width: 15px; height: 15px; }
+.am-note { margin-top: 8px; font-size: 12px; color: var(--text-3); }
+.am-foot { margin-top: 20px; display: flex; justify-content: flex-end; }
+.am-foot .btn-gold { display: inline-flex; align-items: center; gap: 8px; }
+#celebrate { position: fixed; top: calc(var(--top-h) + 16px); left: 50%; z-index: 600; display: flex; align-items: center; gap: 14px; padding: 13px 22px 13px 13px; border-radius: 18px; background: linear-gradient(135deg, #2a210b, #131a28 62%); border: 1px solid rgba(240,192,64,.5); box-shadow: var(--shadow-2), 0 0 50px rgba(240,192,64,.16); opacity: 0; transform: translate(-50%, -24px) scale(.94); pointer-events: none; transition: opacity .35s, transform .55s var(--ease); width: max-content; max-width: calc(100vw - 28px); }
+#celebrate.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+#celebrate .c-ico { width: 50px; height: 50px; }
+#celebrate .c-ico .ico { width: 24px; height: 24px; }
+#celebrate .c-ico svg:not(.ico) { width: 50px; height: 56px; }
+#celebrate .c-ico.raw { background: none; box-shadow: none; }
+#celebrate .c-k { font-size: 11px; font-weight: 850; letter-spacing: .1em; color: var(--gold); }
+#celebrate .c-t { font-size: 17px; font-weight: 850; letter-spacing: -0.02em; line-height: 1.25; }
+#celebrate .c-s { font-size: 12.5px; color: var(--text-2); }
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 590; }
+@media (max-width: 860px) {
+  .collector { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .hero-meta { font-size: 12.5px; margin-top: 10px; }
+  .emblem { width: 60px; height: 66px; }
+  .rank-name { font-size: 20px; }
+  .ach { width: 84px; }
+  .am-box { padding: 20px 16px 16px; border-radius: 18px; }
+  .am-title { font-size: 22px; }
+  .emblem.lg { width: 74px; height: 82px; }
+  .am-grid { grid-template-columns: minmax(0, 1fr); }
+  .wish-btn { width: 30px; height: 30px; bottom: 6px; right: 6px; }
+}
+
 /* ===== 반응형 ===== */
 @media (max-width: 1100px) {
   .tb-nav { display: none; }
@@ -413,6 +533,17 @@ footer .sns a:hover { color: var(--text); border-color: var(--line-strong); tran
   <symbol id="i-yt" viewBox="0 0 24 24"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18.2 5.6 12 5.6 12 5.6s-6.2 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.7.5 7.9.5 7.9.5s6.2 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8z"/><path d="m10 15 5-3-5-3z"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h0"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3s-8-4.7-8-10.6A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.7c0 5.9-8 10.6-8 10.6z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3.5 3.5 0 0 0 4 4.2M16 6h3.5a3.5 3.5 0 0 1-4 4.2M12 13v4M8 20.5h8M9.5 17h5"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6.5 4h11L21 9l-9 11L3 9zM3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-hex" viewBox="0 0 24 24"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.3c-.6-.8-1.6-1.3-2.8-1.3-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2 2.8.8 2.8 2-1.2 2-2.8 2c-1.2 0-2.2-.5-2.8-1.3M12 6.5V8M12 16v1.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
 </svg>
 
 <header class="topbar">
@@ -492,6 +623,7 @@ footer .sns a:hover { color: var(--text); border-color: var(--line-strong); tran
       <div>
         <h1 id="heroTitle"><b>RIFTBOUND</b> 카드 도감</h1>
         <p class="sub" id="heroSub">League of Legends TCG Collection Tracker</p>
+        <div class="hero-meta" id="heroMeta" hidden><span class="live"></span><span id="communityTxt"></span></div>
       </div>
       <div class="seg" id="langTabs" role="tablist">
         <button data-lang="en" role="tab">영문판</button>
@@ -511,14 +643,31 @@ footer .sns a:hover { color: var(--text); border-color: var(--line-strong); tran
         <div class="prog-head"><span class="prog-scope" id="progScope"></span><span class="prog-pct num" id="statPct">0%</span></div>
         <div class="prog-main"><span class="big num" id="statOwnedKinds">0</span><span class="of num">/ <span id="statTotal">0</span> <span id="kindsUnit">종</span></span></div>
         <div class="prog-bar"><i id="progressBar"></i></div>
+        <div class="rar-break" id="rarBreak"></div>
         <div class="prog-foot">
           <span id="statQtyWrap"></span>
           <span class="val" id="statValueWrap"></span>
+          <span id="statWishWrap"></span>
         </div>
       </div>
       <div class="panel" id="boxPanel" hidden>
         <div class="boxes-title"><span id="boxesTitle">부스터 박스 시세</span><small>TCGplayer</small></div>
         <div class="boxes" id="tickerTrack"></div>
+      </div>
+    </div>
+    <div class="collector" id="collectorRow" hidden>
+      <button class="panel rank-panel" id="rankPanel" type="button">
+        <span class="emblem" id="rankEmblem"></span>
+        <span class="rank-info">
+          <span class="rank-kicker" id="rankKicker"></span>
+          <span class="rank-name" id="rankName" style="display:block"></span>
+          <span class="xp-bar" style="display:block"><i id="xpBar"></i></span>
+          <span class="xp-meta"><span id="xpNow"></span><span id="xpNext"></span></span>
+        </span>
+      </button>
+      <div class="panel ach-panel">
+        <div class="ach-head"><span id="achTitle"></span><button type="button" id="achAll"><span id="achAllLbl"></span><svg class="ico sm"><use href="#i-arrow"/></svg></button></div>
+        <div class="ach-strip" id="achStrip"></div>
       </div>
     </div>
   </div>
@@ -530,6 +679,7 @@ footer .sns a:hover { color: var(--text); border-color: var(--line-strong); tran
       <button class="active" data-own="all">전체</button>
       <button data-own="owned">보유중</button>
       <button data-own="unowned">미보유</button>
+      <button data-own="wish"><span id="wishLbl">찜</span><span class="cnt" id="wishCnt"></span></button>
     </div>
     <span class="f-sep"></span>
     <button class="f-btn" id="domainBtn" type="button" aria-haspopup="true" aria-expanded="false"><span id="lblDomain">도메인</span><span class="icons" id="domainIcons"></span><svg class="ico sm"><use href="#i-chev"/></svg></button>
@@ -589,6 +739,7 @@ footer .sns a:hover { color: var(--text); border-color: var(--line-strong); tran
           <span class="dq-num" id="dQty">0</span>
           <button id="dPlus" aria-label="한 장 더하기"><svg class="ico"><use href="#i-plus"/></svg></button>
         </div>
+        <button class="d-wish" id="dWish" type="button"><svg class="ico"><use href="#i-heart"/></svg><span id="dWishLbl">찜하기</span></button>
         <div class="buy-box" id="dBuyBox" style="display:none">
           <a class="buy-btn" id="dBuyBtn" target="_blank" rel="noopener"><span style="display:inline-flex;align-items:center;gap:8px"><svg class="ico"><use href="#i-cart"/></svg><span id="dBuyText">TCGplayer에서 구매</span></span><span class="price" id="dPrice"></span></a>
           <div class="buy-note" id="dBuyNote">TCGplayer 시세(Market Price) · 영문판 기준 · 12시간마다 갱신</div>
@@ -598,6 +749,29 @@ footer .sns a:hover { color: var(--text); border-color: var(--line-strong); tran
   </div>
 </div>
 <div id="toast" role="status"></div>
+<div id="achModal" role="dialog" aria-modal="true" aria-labelledby="amTitle">
+  <div class="am-box">
+    <button class="d-close" id="amClose" aria-label="닫기"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div class="am-head">
+      <span class="emblem lg" id="amEmblem"></span>
+      <div class="rank-info">
+        <div class="rank-kicker" id="amKicker"></div>
+        <div class="am-title" id="amTitle"></div>
+        <div class="xp-bar"><i id="amXp"></i></div>
+        <div class="xp-meta"><span id="amXpNow"></span><span id="amXpNext"></span></div>
+      </div>
+    </div>
+    <div class="am-ladder" id="amLadder"></div>
+    <div class="am-sec"><span id="amAchTitle"></span></div>
+    <div class="am-grid" id="amGrid"></div>
+    <div class="am-sec"><span id="amXpTitle"></span></div>
+    <div class="am-xp" id="amXpRules"></div>
+    <div class="am-note" id="amXpNote"></div>
+    <div class="am-foot"><button class="btn-gold" id="amShare" type="button"><svg class="ico"><use href="#i-share"/></svg><span id="amShareLbl"></span></button></div>
+  </div>
+</div>
+<div id="celebrate" role="status" aria-live="polite"><div class="c-ico medal" id="cIco"></div><div><div class="c-k" id="cK"></div><div class="c-t" id="cT"></div><div class="c-s" id="cS"></div></div></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
 <div id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="auth-box">
     <button class="close-auth" id="closeAuth" aria-label="닫기"><svg class="ico"><use href="#i-x"/></svg></button>
@@ -752,6 +926,38 @@ const STR = {
   },
 };
 function t(k) { return STR[UI][k] || STR.ko[k] || k; }
+// ===== 수집가 랭크 · 업적 · 찜 · 커뮤니티 문구 =====
+Object.assign(STR.ko, {
+  done: '완성', community: '누적 수집가 <b>{n}</b>명이 도감을 채우는 중',
+  wish: '찜', wishAdd: '찜하기', wishOn: '찜한 카드', wishFoot: '찜 <b>{n}</b>장', wishFootV: '찜 <b>{n}</b>장 · <b>{v}</b>',
+  rankKicker: '수집가 랭크 · 모든 판본 합산', xpNext: '{name}까지 <b>{n}</b> XP', xpMax: '최고 랭크 달성!',
+  achTitle: '업적 <b>{n}</b> / {m}', achAll: '전체 보기', amAch: '업적', amXpTitle: 'XP 얻는 법',
+  xpRuleAch: '업적 달성', xpRuleNote: '판본마다 따로 계산해요. 같은 판본의 같은 카드는 여러 장이어도 한 번만 들어가요.',
+  share: '내 도감 이미지 저장', cAch: '업적 달성', cRank: '랭크 업!', cSet: '세트 완성!', cSetSub: '{print} · {n}종을 전부 모았어요',
+  rarMissing: '미보유 {r}만 보기', shareTitle: 'RIFTBOUND 카드 도감', shareCards: '모은 카드', shareAch: '업적', shareCopies: '총 보유',
+  shareSets: '{print} 세트 진행도', saved2: '이미지를 저장했어요',
+});
+Object.assign(STR.en, {
+  done: 'Complete', community: '<b>{n}</b> collectors building their binders',
+  wish: 'Wishlist', wishAdd: 'Add to wishlist', wishOn: 'On wishlist', wishFoot: 'Wishlist <b>{n}</b>', wishFootV: 'Wishlist <b>{n}</b> · <b>{v}</b>',
+  rankKicker: 'Collector rank · all prints', xpNext: '<b>{n}</b> XP to {name}', xpMax: 'Top rank reached!',
+  achTitle: 'Achievements <b>{n}</b> / {m}', achAll: 'View all', amAch: 'Achievements', amXpTitle: 'How to earn XP',
+  xpRuleAch: 'Achievement', xpRuleNote: 'Each print counts separately. Extra copies of the same card in one print count once.',
+  share: 'Save my collection image', cAch: 'ACHIEVEMENT UNLOCKED', cRank: 'RANK UP!', cSet: 'SET COMPLETE!', cSetSub: '{print} · all {n} cards collected',
+  rarMissing: 'Show missing {r} only', shareTitle: 'RIFTBOUND Card Collection', shareCards: 'Cards collected', shareAch: 'Achievements', shareCopies: 'Total copies',
+  shareSets: '{print} set progress', saved2: 'Image saved',
+});
+Object.assign(STR.zh, {
+  done: '已集齐', community: '累计 <b>{n}</b> 位收藏家正在填满图鉴',
+  wish: '心愿单', wishAdd: '加入心愿单', wishOn: '已加入心愿单', wishFoot: '心愿单 <b>{n}</b> 张', wishFootV: '心愿单 <b>{n}</b> 张 · <b>{v}</b>',
+  rankKicker: '收藏家段位 · 全部版本合计', xpNext: '距离{name}还差 <b>{n}</b> XP', xpMax: '已达最高段位！',
+  achTitle: '成就 <b>{n}</b> / {m}', achAll: '查看全部', amAch: '成就', amXpTitle: '如何获得 XP',
+  xpRuleAch: '达成成就', xpRuleNote: '每个版本分别计算。同一版本的同一张卡，多张也只计一次。',
+  share: '保存我的图鉴图片', cAch: '达成成就', cRank: '段位提升！', cSet: '系列收集完成！', cSetSub: '{print} · 已集齐全部 {n} 张',
+  rarMissing: '只看未拥有的{r}', shareTitle: 'RIFTBOUND 卡牌图鉴', shareCards: '已收集', shareAch: '成就', shareCopies: '总张数',
+  shareSets: '{print} 系列进度', saved2: '图片已保存',
+});
+
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch])); }
 function ico(id, cls) { return '<svg class="ico' + (cls ? ' ' + cls : '') + '"><use href="#i-' + id + '"/></svg>'; }
 
@@ -825,18 +1031,20 @@ function loadCollection() {
   const v2 = localStorage.getItem(lsKey());
   if (v2) {
     const obj = JSON.parse(v2);
-    return { en: obj.en || {}, kr: obj.kr || {}, cn: obj.cn || {}, nick: obj.nick || '' };
+    return { en: obj.en || {}, kr: obj.kr || {}, cn: obj.cn || {}, nick: obj.nick || '', wish: normWish(obj.wish) };
   }
   // v1(언어 구분 없음) 데이터가 있으면 영문판으로 이전
   const v1 = localStorage.getItem(LS_KEY_OLD);
   if (v1 && !currentUid) {
-    const migrated = { en: JSON.parse(v1), kr: {}, cn: {} };
+    const migrated = { en: JSON.parse(v1), kr: {}, cn: {}, wish: normWish() };
     localStorage.setItem(LS_KEY, JSON.stringify(migrated));
     localStorage.removeItem(LS_KEY_OLD);
     return migrated;
   }
-  return { en: {}, kr: {}, cn: {} };
+  return { en: {}, kr: {}, cn: {}, wish: normWish() };
 }
+function normWish(w) { w = w || {}; return { en: w.en || {}, kr: w.kr || {}, cn: w.cn || {} }; }
+function isWished(code) { return !!(collection.wish && collection.wish[state.lang][code]); }
 function setSync(cls, txt) {
   const el = document.getElementById('syncDot');
   el.className = 'sync-dot ' + (cls || '');
@@ -886,7 +1094,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (openPop) { closePops(); return; }
-  ['detailModal', 'modal', 'authModal'].forEach(id => document.getElementById(id).classList.remove('show'));
+  ['detailModal', 'modal', 'authModal', 'achModal'].forEach(id => document.getElementById(id).classList.remove('show'));
 });
 window.addEventListener('resize', closePops);
 document.getElementById('filterBar').querySelector('.wrap').addEventListener('scroll', closePops, { passive: true });
@@ -919,7 +1127,7 @@ document.getElementById('nickBtn').onclick = () => {
 window.appHooks = {
   getCollection: () => collection,
   setCollection(data) {
-    collection = { en: (data && data.en) || {}, kr: (data && data.kr) || {}, cn: (data && data.cn) || {}, nick: (data && data.nick) || '' };
+    collection = { en: (data && data.en) || {}, kr: (data && data.kr) || {}, cn: (data && data.cn) || {}, nick: (data && data.nick) || '', wish: normWish(data && data.wish) };
     saveCollection(false);
     renderAuthArea();
     if (DATA) { buildSetTabs(); render(); }
@@ -937,6 +1145,8 @@ window.appHooks = {
     renderAuthArea();
   },
   setCloudSaver(fn) { cloudSaver = fn; },
+  setCommunity(n) { COMMUNITY = n; renderCommunity(); },
+  bumpCommunity() { if (COMMUNITY != null) { COMMUNITY++; renderCommunity(); } },
   cloudDisabled() {
     document.getElementById('authArea').innerHTML = '<span class="sync-dot" style="display:inline" title="firebase-config.js">' + t('localMode') + '</span>';
   },
@@ -990,7 +1200,7 @@ function buildSetTabs() {
   const mk = (id, list, art) => {
     const b = document.createElement('button');
     const owned = ownedIn(list), pct = list.length ? owned / list.length * 100 : 0;
-    b.className = 'set-tile' + (id === 'ALL' ? ' all' : '') + (state.set === id ? ' active' : '');
+    b.className = 'set-tile' + (id === 'ALL' ? ' all' : '') + (state.set === id ? ' active' : '') + (id !== 'ALL' && list.length && owned === list.length ? ' done' : '');
     b.type = 'button';
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-selected', state.set === id ? 'true' : 'false');
@@ -998,6 +1208,7 @@ function buildSetTabs() {
     b.innerHTML = '<span class="art"></span>' +
       (id === 'ALL' ? '<span class="big num">' + list.length.toLocaleString() + '</span>' : '') +
       (id !== 'ALL' && isNewSet(id) ? '<span class="new">NEW</span>' : '') +
+      (id !== 'ALL' ? '<span class="done-b">' + ico('check') + t('done') + '</span>' : '') +
       '<span class="body">' +
         (id === 'ALL' ? '' : '<span class="code">' + esc(id) + '</span>') +
         '<span class="name">' + esc(id === 'ALL' ? t('allSets') : setName(id, (DATA.sets.find(s => s.id === id) || {}).name)) + '</span>' +
@@ -1087,6 +1298,7 @@ function filteredCards() {
     const own = qty(c.code);
     if (state.own === 'owned' && own === 0) return false;
     if (state.own === 'unowned' && own > 0) return false;
+    if (state.own === 'wish' && !isWished(c.code)) return false;
     if (state.domains.size) {
       const ds = normDomains(c);
       if (!ds.some(d => state.domains.has(d))) return false;
@@ -1174,7 +1386,8 @@ function imgNote(c) {
 function cardEl(c) {
   const own = qty(c.code);
   const div = document.createElement('div');
-  div.className = 'card' + (own > 0 ? ' owned' : '');
+  const wished = isWished(c.code);
+  div.className = 'card' + (own > 0 ? ' owned' : '') + (wished ? ' wished' : '');
   const ds = normDomains(c);
   const img = cardImg(c);
   const name = cardName(c);
@@ -1182,6 +1395,7 @@ function cardEl(c) {
     '<div class="imgwrap" role="button" tabindex="0" aria-label="' + esc(name) + '">' +
       (img ? '<img loading="lazy" decoding="async" src="' + esc(thumb(img, 480)) + '" alt="">' : '<div class="noimg">' + t('noimg') + '</div>') +
       (own > 0 ? badgeHtml(own) : '') +
+      '<button class="wish-btn' + (wished ? ' on' : '') + '" type="button" aria-pressed="' + wished + '" aria-label="' + esc(t('wishAdd')) + '" title="' + esc(wished ? t('wishOn') : t('wishAdd')) + '">' + ico('heart') + '</button>' +
       (imgNote(c) ? '<span class="img-note' + (c.fan ? ' fan' : '') + '">' + esc(imgNote(c)) + '</span>' : '') +
     '</div>' +
     '<div class="card-body">' +
@@ -1205,7 +1419,8 @@ function cardEl(c) {
   }
   const iw = div.querySelector('.imgwrap');
   iw.onclick = () => openDetail(c);
-  iw.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(c); } };
+  iw.onkeydown = e => { if (e.target !== iw) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(c); } };
+  div.querySelector('.wish-btn').onclick = e => { e.stopPropagation(); toggleWish(c, div); };
   div.querySelector('.plus').onclick = () => changeQty(c.code, 1, div, c);
   div.querySelector('.minus').onclick = () => changeQty(c.code, -1, div, c);
   return div;
@@ -1242,10 +1457,38 @@ function changeQty(code, delta, div, c) {
       if (badge) badge.remove();
       div.querySelector('.imgwrap').insertAdjacentHTML('beforeend', badgeHtml(n));
     } else if (badge) badge.remove();
+    div.classList.toggle('wished', isWished(code));
   }
+  celebrateArmed = true;
   updateStats(document.querySelectorAll('#grid .card:not(.ad-card)').length);
   refreshSetTileCounts();
   if (state.own !== 'all') render();
+}
+// 찜 (로그인해야 저장됨 — 수량과 같은 규칙)
+function toggleWish(c, div) {
+  if (!currentUid && window.FIREBASE_CONFIG) {
+    showToast(t('loginToast'));
+    document.getElementById('authModal').classList.add('show');
+    return;
+  }
+  collection.wish = normWish(collection.wish);
+  const w = collection.wish[state.lang];
+  const on = !w[c.code];
+  if (on) w[c.code] = 1; else delete w[c.code];
+  saveCollection();
+  if (!div) div = document.querySelector('#grid .card[data-code="' + CSS.escape(c.code) + '"]');
+  if (div) {
+    div.classList.toggle('wished', on);
+    const b = div.querySelector('.wish-btn');
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on);
+    b.title = on ? t('wishOn') : t('wishAdd');
+    b.classList.remove('bump'); void b.offsetWidth; if (on) b.classList.add('bump');
+  }
+  if (detailCard && detailCard.code === c.code) updateDetailQty();
+  celebrateArmed = true;
+  updateStats(document.querySelectorAll('#grid .card:not(.ad-card)').length);
+  if (state.own === 'wish') render();
 }
 // 세트 타일의 보유 수·막대만 갱신 (타일 전체를 다시 그리면 이미지가 깜빡임)
 function refreshSetTileCounts() {
@@ -1256,6 +1499,7 @@ function refreshSetTileCounts() {
     const owned = list.filter(c => qty(c.code) > 0).length;
     tile.querySelector('.meta .num').textContent = owned + ' / ' + list.length;
     tile.querySelector('.bar i').style.width = (list.length ? owned / list.length * 100 : 0) + '%';
+    if (id !== 'ALL') tile.classList.toggle('done', !!list.length && owned === list.length);
   });
 }
 
@@ -1276,7 +1520,331 @@ function updateStats(shown) {
   const pct = scope.length ? Math.round(ownedKinds / scope.length * 1000) / 10 : 0;
   document.getElementById('progressBar').style.width = pct + '%';
   document.getElementById('statPct').textContent = pct + '%';
+  // 등급별 진행도 (누르면 그 등급의 미보유 카드만)
+  const rb = {};
+  scope.forEach(c => { const k = rarityKey(c); if (!RARITY_META[k]) return; const o = rb[k] || (rb[k] = [0, 0]); o[1]++; if (qty(c.code) > 0) o[0]++; });
+  const rbEl = document.getElementById('rarBreak');
+  rbEl.innerHTML = RARITY_ORDER.filter(k => rb[k]).map(k =>
+    '<button type="button" class="rar-chip' + (rb[k][0] === rb[k][1] ? ' full' : '') + '" data-r="' + k + '" title="' + esc(t('rarMissing').replace('{r}', rarityName(k))) + '">' +
+    rarityIcon(k, '') + '<span>' + rb[k][0] + '/' + rb[k][1] + '</span></button>').join('');
+  rbEl.querySelectorAll('.rar-chip').forEach(b => b.onclick = () => {
+    state.rarities = new Set([b.dataset.r]); state.own = 'unowned';
+    document.querySelectorAll('#ownTabs button').forEach(x => x.classList.toggle('active', x.dataset.own === 'unowned'));
+    buildChips(); render();
+    document.getElementById('filterBar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  // 찜
+  const wl = scope.filter(c => isWished(c.code));
+  const wCnt = DATA.cards.filter(c => inCurrentLang(c) && isWished(c.code)).length;
+  document.getElementById('wishCnt').textContent = wCnt || '';
+  const wv = state.lang === 'en' ? wl.reduce((s, c) => s + priceOf(c), 0) : 0;
+  document.getElementById('statWishWrap').innerHTML = wl.length
+    ? (wv ? t('wishFootV').replace('{n}', wl.length).replace('{v}', money(wv)) : t('wishFoot').replace('{n}', wl.length)) : '';
+  renderCollector();
 }
+
+// ===== 수집가 랭크 · 업적 =====
+let COMMUNITY = null;
+function renderCommunity() {
+  const el = document.getElementById('heroMeta');
+  if (!COMMUNITY || COMMUNITY < 1) { el.hidden = true; return; }
+  el.hidden = false;
+  document.getElementById('communityTxt').innerHTML = t('community').replace('{n}', COMMUNITY.toLocaleString());
+}
+const RAR_XP = { common: 1, uncommon: 2, rare: 4, epic: 8, showcase: 20, promo: 6 };
+const ACH_XP = 25;
+const TIERS = [
+  { min: 0,    a: '#5d636d', b: '#b6bcc6', ko: '아이언',       en: 'Iron',        zh: '坚韧黑铁' },
+  { min: 40,   a: '#7a4a28', b: '#dc9b62', ko: '브론즈',       en: 'Bronze',      zh: '英勇黄铜' },
+  { min: 120,  a: '#6f7f90', b: '#e6eef6', ko: '실버',         en: 'Silver',      zh: '不屈白银' },
+  { min: 300,  a: '#a8741a', b: '#ffe08a', ko: '골드',         en: 'Gold',        zh: '荣耀黄金' },
+  { min: 600,  a: '#16857b', b: '#86ecdc', ko: '플래티넘',     en: 'Platinum',    zh: '华贵铂金' },
+  { min: 1000, a: '#127a46', b: '#74f2aa', ko: '에메랄드',     en: 'Emerald',     zh: '流光翡翠' },
+  { min: 1600, a: '#3d4fcf', b: '#bac8ff', ko: '다이아몬드',   en: 'Diamond',     zh: '璀璨钻石' },
+  { min: 2500, a: '#7027ad', b: '#e6adff', ko: '마스터',       en: 'Master',      zh: '超凡大师' },
+  { min: 3600, a: '#9c1c25', b: '#ff9a84', ko: '그랜드마스터', en: 'Grandmaster', zh: '傲世宗师' },
+  { min: 5000, a: '#1f74b0', b: '#ffe7a3', ko: '챌린저',       en: 'Challenger',  zh: '最强王者' },
+];
+const DIV_NAMES = ['', 'I', 'II', 'III', 'IV'];
+function tierName(i) { const T = TIERS[i]; return L3(T.ko, T.en, T.zh); }
+function rankOf(xp) {
+  let i = 0;
+  while (i < TIERS.length - 1 && xp >= TIERS[i + 1].min) i++;
+  const tier = TIERS[i], next = TIERS[i + 1];
+  let div = 0, lo = tier.min, hi = next ? next.min : null;
+  if (next && i < 7) {
+    const step = (next.min - tier.min) / 4;
+    const k = Math.min(3, Math.floor((xp - tier.min) / step));
+    div = 4 - k; lo = tier.min + k * step; hi = lo + step;
+  }
+  const label = tierName(i) + (div ? ' ' + DIV_NAMES[div] : '');
+  const nextLabel = !next ? '' : (div > 1 ? tierName(i) + ' ' + DIV_NAMES[div - 1] : tierName(i + 1) + (i + 1 < 7 ? ' ' + DIV_NAMES[4] : ''));
+  return { i, tier, next, div, lo, hi, xp, label, nextLabel, pct: hi ? Math.max(0, Math.min(1, (xp - lo) / (hi - lo))) : 1 };
+}
+const ACHS = [
+  { id: 'first',    ico: 'star',   goal: 1,    val: p => p.uniq,          ko: ['첫 카드', '카드 1장 등록'],                  en: ['First Card', 'Register 1 card'],                 zh: ['第一张卡', '登记 1 张卡牌'] },
+  { id: 'c50',      ico: 'layers', goal: 50,   val: p => p.uniq,          ko: ['수집가 입문', '50종 모으기'],                en: ['Getting Started', 'Collect 50 cards'],           zh: ['收藏入门', '收集 50 种'] },
+  { id: 'c200',     ico: 'layers', goal: 200,  val: p => p.uniq,          ko: ['열혈 수집가', '200종 모으기'],               en: ['Dedicated Collector', 'Collect 200 cards'],      zh: ['热血收藏家', '收集 200 种'] },
+  { id: 'c500',     ico: 'layers', goal: 500,  val: p => p.uniq,          ko: ['베테랑 컬렉터', '500종 모으기'],             en: ['Veteran Collector', 'Collect 500 cards'],        zh: ['资深收藏家', '收集 500 种'] },
+  { id: 'c1000',    ico: 'crown',  goal: 1000, val: p => p.uniq,          ko: ['전설의 수집가', '1,000종 모으기'],           en: ['Legendary Collector', 'Collect 1,000 cards'],    zh: ['传奇收藏家', '收集 1,000 种'] },
+  { id: 'epic25',   ico: 'gem',    goal: 25,   val: p => p.rar.epic || 0, ko: ['에픽 헌터', '에픽 25종'],                    en: ['Epic Hunter', '25 Epic cards'],                  zh: ['史诗猎人', '25 种史诗卡'] },
+  { id: 'show1',    ico: 'gem',    goal: 1,    val: p => p.rar.showcase || 0, ko: ['첫 쇼케이스', '쇼케이스 1종'],           en: ['First Showcase', '1 Showcase card'],             zh: ['首张异画', '1 张异画卡'] },
+  { id: 'show10',   ico: 'gem',    goal: 10,   val: p => p.rar.showcase || 0, ko: ['쇼케이스 마니아', '쇼케이스 10종'],      en: ['Showcase Maniac', '10 Showcase cards'],          zh: ['异画狂热', '10 种异画卡'] },
+  { id: 'legend10', ico: 'shield', goal: 10,   val: p => p.legends,       ko: ['전설의 집결', '전설 카드 10종'],             en: ['Assemble the Legends', '10 Legend cards'],       zh: ['传奇集结', '10 种传奇卡'] },
+  { id: 'domains',  ico: 'hex',    goal: 6,    val: p => p.domains.size,  ko: ['여섯 룬의 주인', '6개 도메인 카드 모두 보유'], en: ['Master of Six Runes', 'Own cards of all 6 domains'], zh: ['六符文之主', '拥有全部 6 个领域的卡'] },
+  { id: 'playset',  ico: 'copy',   goal: 3,    val: p => p.maxQty,        ko: ['플레이셋', '같은 카드 3장'],                 en: ['Playset', '3 copies of one card'],               zh: ['满编', '同一张卡 3 张'] },
+  { id: 'copies100',ico: 'box',    goal: 100,  val: p => p.copies,        ko: ['카드 부자', '총 100장 보유'],                en: ['Card Hoarder', 'Own 100 cards in total'],        zh: ['卡牌富翁', '共拥有 100 张'] },
+  { id: 'tri',      ico: 'globe',  goal: 3,    val: p => p.prints,        ko: ['세계 여행자', '영문·한국어·중문판 모두 수집'], en: ['World Traveler', 'Collect EN, KR and CN prints'], zh: ['环球旅行者', '英文·韩文·中文版都收集'] },
+  { id: 'set1',     ico: 'trophy', goal: 1,    val: p => p.bigSets,       ko: ['세트 마스터', '20장 이상 세트 하나 완성'],   en: ['Set Master', 'Complete a set of 20+ cards'],     zh: ['系列大师', '集齐一个 20 张以上的系列'] },
+  { id: 'set3',     ico: 'trophy', goal: 3,    val: p => p.bigSets,       ko: ['그랜드 컬렉션', '20장 이상 세트 3개 완성'],  en: ['Grand Collection', 'Complete 3 sets of 20+ cards'], zh: ['宏伟收藏', '集齐 3 个 20 张以上的系列'] },
+  { id: 'value1k',  ico: 'coin',   goal: 1000, val: p => Math.floor(p.value), money: true, ko: ['큰손', '영문판 가치 $1,000'], en: ['High Roller', 'EN collection worth $1,000'],  zh: ['大手笔', '英文版价值 $1,000'] },
+  { id: 'wish1',    ico: 'heart',  goal: 1,    val: p => p.wish,          ko: ['위시리스트', '갖고 싶은 카드 찜하기'],       en: ['Wishful', 'Add a card to your wishlist'],        zh: ['许个愿', '把想要的卡加入心愿单'] },
+  { id: 'whale',    ico: 'whale',  goal: 1,    val: p => p.whale,         ko: ['민물고래의 친구', '민물고래 팬카드 보유'],   en: ["RBWHALE's Friend", 'Own the RBWHALE fan card'],  zh: ['RBWHALE 的朋友', '拥有 RBWHALE 粉丝卡'] },
+];
+function achText(a) { return L3(a.ko, a.en, a.zh); }
+function medalHtml(a) { return '<span class="medal">' + (a.ico === 'whale' ? '<img src="/profile.png" alt="">' : ico(a.ico)) + '</span>'; }
+function achProgText(a) { return a.money ? money(a.cur) + ' / ' + money(a.goal) : a.cur.toLocaleString() + ' / ' + a.goal.toLocaleString(); }
+function computeProfile() {
+  const p = { xp: 0, uniq: 0, copies: 0, rar: {}, legends: 0, domains: new Set(), maxQty: 0, whale: 0, value: 0, prints: 0, bigSets: 0, wish: 0, doneKeys: new Set() };
+  const tot = {}, own = {}, printHas = { en: 0, kr: 0, cn: 0 };
+  const W = normWish(collection.wish);
+  for (const c of DATA.cards) {
+    for (const pr of ['en', 'kr', 'cn']) {
+      if (!(pr === 'en' ? c.imgEn : pr === 'kr' ? c.imgKr : c.imgCn)) continue;
+      const key = pr + '|' + c.set;
+      tot[key] = (tot[key] || 0) + 1;
+      if (W[pr][c.code]) p.wish++;
+      const n = collection[pr][c.code] || 0;
+      if (!n) continue;
+      own[key] = (own[key] || 0) + 1;
+      printHas[pr] = 1;
+      p.uniq++; p.copies += n;
+      if (n > p.maxQty) p.maxQty = n;
+      const r = rarityKey(c);
+      p.rar[r] = (p.rar[r] || 0) + 1;
+      p.xp += RAR_XP[r] || 1;
+      if (c.typeIds.some(x => x === 'legend' || x === 'legendary')) p.legends++;
+      normDomains(c).forEach(d => p.domains.add(d));
+      if (c.set === 'WAL') p.whale = 1;
+      if (pr === 'en') p.value += n * priceOf(c);
+    }
+  }
+  for (const k in tot) if (own[k] === tot[k]) { p.doneKeys.add(k); if (tot[k] >= 20) p.bigSets++; }
+  p.setTot = tot;
+  p.prints = printHas.en + printHas.kr + printHas.cn;
+  p.ach = ACHS.map(a => { const cur = Math.min(a.goal, a.val(p)); return Object.assign({}, a, { cur, done: cur >= a.goal }); });
+  p.achDone = new Set(p.ach.filter(a => a.done).map(a => a.id));
+  p.xp += p.achDone.size * ACH_XP;
+  return p;
+}
+let EMB_SEQ = 0;
+function emblemSvg(r, standalone) {
+  const T = r.tier, g = 'eg' + (++EMB_SEQ), h = 'eh' + EMB_SEQ;
+  const crown = r.i >= 7 ? '<path d="M24 14 31 21 40 9 49 21 56 14 54 27H26z" fill="url(#' + g + ')" stroke="rgba(0,0,0,.35)" stroke-width="1"/>' : '';
+  const wings = r.i >= 4 ? '<path d="M8 40c-6 6-6 16 2 22l6-8zM72 40c6 6 6 16-2 22l-6-8z" fill="url(#' + g + ')" opacity=".85"/>' : '';
+  const pips = r.div ? Array.from({ length: 5 - r.div }, (_, k) => '<circle cx="' + (40 - (4 - r.div) * 4.5 + k * 9) + '" cy="80" r="2.6" fill="' + T.b + '"/>').join('') : '';
+  return '<svg viewBox="0 0 80 88"' + (standalone ? ' xmlns="http://www.w3.org/2000/svg" width="320" height="352"' : '') + '><defs>' +
+    '<linearGradient id="' + g + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + T.b + '"/><stop offset="1" stop-color="' + T.a + '"/></linearGradient>' +
+    '<linearGradient id="' + h + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="' + T.b + '" stop-opacity=".2"/></linearGradient></defs>' +
+    wings + crown +
+    '<path d="M40 12 66 24v26c0 13-12 22-26 27C26 72 14 63 14 50V24z" fill="url(#' + g + ')"/>' +
+    '<path d="M40 18 60 28v21c0 10-9 17-20 21-11-4-20-11-20-21V28z" fill="#0b0f18" opacity=".82"/>' +
+    '<path d="M40 27 50 41 40 58 30 41z" fill="url(#' + g + ')"/><path d="M40 27 50 41H30z" fill="url(#' + h + ')" opacity=".55"/>' +
+    pips + '</svg>';
+}
+let prevProfile = null, celebrateArmed = false;
+function renderCollector() {
+  if (!DATA) return;
+  const p = computeProfile(), r = rankOf(p.xp);
+  document.getElementById('collectorRow').hidden = false;
+  const root = document.getElementById('collectorRow');
+  root.style.setProperty('--tier-a', r.tier.a); root.style.setProperty('--tier-b', r.tier.b);
+  root.style.setProperty('--tier-glow', r.tier.b + '26');
+  const emb = document.getElementById('rankEmblem');
+  const sig = r.i + '-' + r.div;
+  if (emb.dataset.sig !== sig) {
+    const up = emb.dataset.sig && prevProfile && rankOf(prevProfile.xp).xp < r.xp;
+    emb.innerHTML = emblemSvg(r); emb.dataset.sig = sig;
+    emb.classList.remove('pulse'); if (up) { void emb.offsetWidth; emb.classList.add('pulse'); }
+  }
+  document.getElementById('rankKicker').textContent = t('rankKicker');
+  document.getElementById('rankName').textContent = r.label;
+  document.getElementById('xpBar').style.width = (r.pct * 100) + '%';
+  document.getElementById('xpNow').innerHTML = '<b>' + p.xp.toLocaleString() + '</b> XP';
+  document.getElementById('xpNext').innerHTML = r.hi ? t('xpNext').replace('{n}', Math.ceil(r.hi - p.xp).toLocaleString()).replace('{name}', esc(r.nextLabel)) : t('xpMax');
+  document.getElementById('achTitle').innerHTML = t('achTitle').replace('{n}', p.achDone.size).replace('{m}', ACHS.length);
+  document.getElementById('achAllLbl').textContent = t('achAll');
+  // 다음 목표(진행 중) → 달성 → 나머지 순
+  const prog = a => a.cur / a.goal;
+  const pend = p.ach.filter(a => !a.done).sort((x, y) => prog(y) - prog(x));
+  const order = pend.slice(0, 3).concat(p.ach.filter(a => a.done), pend.slice(3));
+  document.getElementById('achStrip').innerHTML = order.map((a, k) => {
+    const [nm, ds] = achText(a);
+    return '<div class="ach' + (a.done ? ' on' : '') + (!a.done && k === 0 ? ' next' : '') + '" title="' + esc(nm + ' — ' + ds + ' (' + achProgText(a) + ')') + '">' +
+      medalHtml(a) + '<span class="nm">' + esc(nm) + '</span><span class="pg"><i style="width:' + (prog(a) * 100) + '%"></i></span></div>';
+  }).join('');
+  if (document.getElementById('achModal').classList.contains('show')) fillAchModal(p, r);
+  if (celebrateArmed && prevProfile) {
+    const pr = rankOf(prevProfile.xp);
+    [...p.doneKeys].filter(k => !prevProfile.doneKeys.has(k) && p.setTot[k] >= 3).forEach(k => {
+      const [print, set] = k.split('|');
+      queueCelebrate({ k: t('cSet'), t: setName(set), s: t('cSetSub').replace('{print}', printLabel(print)).replace('{n}', p.setTot[k]), icon: ico('trophy') });
+    });
+    p.ach.filter(a => a.done && !prevProfile.achDone.has(a.id)).forEach(a => {
+      const [nm, ds] = achText(a);
+      queueCelebrate({ k: t('cAch') + ' · +' + ACH_XP + ' XP', t: nm, s: ds, icon: a.ico === 'whale' ? '<img src="/profile.png" alt="">' : ico(a.ico) });
+    });
+    if (r.i > pr.i || (r.i === pr.i && r.div && pr.div && r.div < pr.div)) {
+      queueCelebrate({ k: t('cRank'), t: r.label, s: p.xp.toLocaleString() + ' XP', icon: emblemSvg(r), raw: true });
+    }
+  }
+  celebrateArmed = false;
+  prevProfile = p;
+}
+function fillAchModal(p, r) {
+  p = p || computeProfile(); r = r || rankOf(p.xp);
+  const box = document.querySelector('#achModal .am-box');
+  box.style.setProperty('--tier-a', r.tier.a); box.style.setProperty('--tier-b', r.tier.b);
+  document.getElementById('amEmblem').innerHTML = emblemSvg(r);
+  document.getElementById('amKicker').textContent = t('rankKicker');
+  document.getElementById('amTitle').textContent = r.label;
+  document.getElementById('amXp').style.width = (r.pct * 100) + '%';
+  document.getElementById('amXpNow').innerHTML = '<b>' + p.xp.toLocaleString() + '</b> XP';
+  document.getElementById('amXpNext').innerHTML = r.hi ? t('xpNext').replace('{n}', Math.ceil(r.hi - p.xp).toLocaleString()).replace('{name}', esc(r.nextLabel)) : t('xpMax');
+  document.getElementById('amLadder').innerHTML = TIERS.map((T, i) =>
+    '<span class="lad' + (i === r.i ? ' cur' : i < r.i ? ' past' : '') + '"><span><i class="dot" style="background:linear-gradient(135deg,' + T.b + ',' + T.a + ')"></i>' + esc(tierName(i)) + '</span><small>' + T.min.toLocaleString() + ' XP</small></span>').join('');
+  document.getElementById('amAchTitle').innerHTML = t('achTitle').replace('{n}', p.achDone.size).replace('{m}', ACHS.length);
+  document.getElementById('amGrid').innerHTML = p.ach.map(a => {
+    const [nm, ds] = achText(a);
+    return '<div class="am-ach' + (a.done ? ' on' : '') + '">' + medalHtml(a) + '<div class="tx"><div class="nm">' + esc(nm) + '</div><div class="ds">' + esc(ds) + '</div>' +
+      '<div class="pv"><span class="pg"><i style="width:' + (a.cur / a.goal * 100) + '%"></i></span><span>' + achProgText(a) + '</span></div></div></div>';
+  }).join('');
+  document.getElementById('amXpTitle').textContent = t('amXpTitle');
+  document.getElementById('amXpRules').innerHTML = RARITY_ORDER.map(k => '<span>' + rarityIcon(k, '') + esc(rarityName(k)) + ' <b>+' + RAR_XP[k] + '</b></span>').join('') +
+    '<span>' + ico('trophy', 'sm') + esc(t('xpRuleAch')) + ' <b>+' + ACH_XP + '</b></span>';
+  document.getElementById('amXpNote').textContent = t('xpRuleNote');
+  document.getElementById('amShareLbl').textContent = t('share');
+}
+function openAchModal() { fillAchModal(); document.getElementById('achModal').classList.add('show'); }
+document.getElementById('rankPanel').onclick = openAchModal;
+document.getElementById('achAll').onclick = openAchModal;
+document.getElementById('achStrip').onclick = e => { if (e.target.closest('.ach')) openAchModal(); };
+document.getElementById('amClose').onclick = () => document.getElementById('achModal').classList.remove('show');
+document.getElementById('achModal').onclick = e => { if (e.target.id === 'achModal') e.target.classList.remove('show'); };
+document.getElementById('amShare').onclick = () => saveShareImage();
+
+// ===== 축하 연출 (업적·랭크 업·세트 완성) =====
+const celebQ = [];
+let celebBusy = false;
+function queueCelebrate(c) { celebQ.push(c); if (!celebBusy) nextCelebrate(); }
+function nextCelebrate() {
+  const c = celebQ.shift();
+  const el = document.getElementById('celebrate');
+  if (!c) { celebBusy = false; el.classList.remove('show'); return; }
+  celebBusy = true;
+  const ic = document.getElementById('cIco');
+  ic.className = 'c-ico' + (c.raw ? ' raw' : ' medal');
+  ic.innerHTML = c.icon || '';
+  document.getElementById('cK').textContent = c.k;
+  document.getElementById('cT').textContent = c.t;
+  document.getElementById('cS').textContent = c.s || '';
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  confettiBurst();
+  setTimeout(() => { el.classList.remove('show'); setTimeout(nextCelebrate, 380); }, 2700);
+}
+function confettiBurst() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = document.getElementById('confetti');
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = window.innerWidth, H = window.innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cols = ['#f0c040', '#ffe08a', '#3fb950', '#56d364', '#ff7d93', '#6f8cff', '#ffffff'];
+  const parts = Array.from({ length: 150 }, (_, k) => {
+    const side = k % 2 ? 1 : -1, ang = -Math.PI / 2 + side * (0.25 + Math.random() * 0.75);
+    const sp = 9 + Math.random() * 9;
+    return { x: W / 2 + side * 120, y: 70, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: Math.random() * 6.28, vr: (Math.random() - .5) * .4,
+      w: 6 + Math.random() * 6, h: 3 + Math.random() * 4, c: cols[k % cols.length], sh: Math.random() < .3 };
+  });
+  const t0 = performance.now();
+  (function step(now) {
+    const el = (now - t0) / 1000;
+    g.clearRect(0, 0, W, H);
+    parts.forEach(q => {
+      q.vy += 0.32; q.vx *= 0.985; q.vy *= 0.985; q.x += q.vx; q.y += q.vy; q.r += q.vr;
+      g.save(); g.globalAlpha = Math.max(0, 1 - Math.max(0, el - 1.6) / 0.9);
+      g.translate(q.x, q.y); g.rotate(q.r); g.fillStyle = q.c;
+      if (q.sh) { g.beginPath(); g.arc(0, 0, q.h, 0, 6.28); g.fill(); } else g.fillRect(-q.w / 2, -q.h / 2, q.w, q.h * Math.abs(Math.cos(q.r * 2)) + 1);
+      g.restore();
+    });
+    if (el < 2.6) requestAnimationFrame(step); else g.clearRect(0, 0, W, H);
+  })(t0);
+}
+
+// ===== 내 도감 이미지 (1080×1350, 인스타 공유용) =====
+async function saveShareImage() {
+  const p = computeProfile(), r = rankOf(p.xp);
+  const W = 1080, H = 1350, cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  const F = "'Pretendard Variable', Pretendard, 'Malgun Gothic', 'Microsoft YaHei', sans-serif";
+  try { await document.fonts.ready; } catch (e) {}
+  const loadImg = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0e1526'); bg.addColorStop(1, '#05070c');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const glow = g.createRadialGradient(W / 2, 330, 20, W / 2, 330, 560); glow.addColorStop(0, r.tier.b + '40'); glow.addColorStop(1, 'transparent');
+  g.fillStyle = glow; g.fillRect(0, 0, W, H);
+  const prof = await loadImg('/profile.png');
+  if (prof) { g.save(); g.beginPath(); g.arc(98, 98, 38, 0, 6.28); g.clip(); g.drawImage(prof, 60, 60, 76, 76); g.restore(); }
+  g.fillStyle = '#e8ecf4'; g.font = '800 34px ' + F; g.textBaseline = 'middle';
+  g.fillText(UI === 'ko' ? '민물고래 도감' : 'RBWHALE', 154, 86);
+  g.fillStyle = '#8590a4'; g.font = '600 24px ' + F; g.fillText(t('shareTitle'), 154, 120);
+  const emb = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(emblemSvg(r, true)));
+  if (emb) g.drawImage(emb, W / 2 - 150, 170, 300, 330);
+  g.textAlign = 'center';
+  const nick = (collection.nick || '').trim();
+  if (nick) { g.fillStyle = '#aab3c4'; g.font = '700 30px ' + F; g.fillText(nick, W / 2, 545); }
+  const ng = g.createLinearGradient(W / 2 - 250, 0, W / 2 + 250, 0); ng.addColorStop(0, r.tier.b); ng.addColorStop(1, '#ffffff');
+  g.fillStyle = ng; g.font = '900 88px ' + F; g.fillText(r.label, W / 2, 615);
+  // XP 막대
+  const bx = 190, bw = W - 380, by = 680;
+  g.fillStyle = 'rgba(255,255,255,.09)'; roundRect(g, bx, by, bw, 16, 8); g.fill();
+  const xg = g.createLinearGradient(bx, 0, bx + bw, 0); xg.addColorStop(0, r.tier.a); xg.addColorStop(1, r.tier.b);
+  g.fillStyle = xg; roundRect(g, bx, by, Math.max(16, bw * r.pct), 16, 8); g.fill();
+  g.fillStyle = '#aab3c4'; g.font = '700 26px ' + F; g.fillText(p.xp.toLocaleString() + ' XP', W / 2, 735);
+  // 통계 3칸
+  const stats = [[t('shareCards'), p.uniq.toLocaleString()], [t('shareCopies'), p.copies.toLocaleString()], [t('shareAch'), p.achDone.size + ' / ' + ACHS.length]];
+  stats.forEach((s, k) => {
+    const x = 90 + k * 310, y = 790;
+    g.fillStyle = 'rgba(255,255,255,.04)'; roundRect(g, x, y, 280, 130, 22); g.fill();
+    g.strokeStyle = 'rgba(160,176,204,.16)'; g.lineWidth = 2; roundRect(g, x, y, 280, 130, 22); g.stroke();
+    g.fillStyle = '#ffffff'; g.font = '850 48px ' + F; g.fillText(s[1], x + 140, y + 56);
+    g.fillStyle = '#8590a4'; g.font = '600 22px ' + F; g.fillText(s[0], x + 140, y + 100);
+  });
+  // 현재 판본 세트 진행도 (큰 세트 6개)
+  const pool = DATA.cards.filter(inCurrentLang), bySet = {};
+  pool.forEach(c => { const o = bySet[c.set] || (bySet[c.set] = [0, 0]); o[1]++; if (qty(c.code) > 0) o[0]++; });
+  const sets = Object.keys(bySet).filter(k => bySet[k][1] >= 20).sort((a, b) => setIdx(a) - setIdx(b)).slice(0, 6);
+  g.textAlign = 'left'; g.fillStyle = '#aab3c4'; g.font = '700 24px ' + F;
+  g.fillText(t('shareSets').replace('{print}', printLabel()), 90, 965);
+  sets.forEach((id, k) => {
+    const y = 1005 + k * 46, [o, n] = bySet[id];
+    g.fillStyle = '#e8ecf4'; g.font = '700 23px ' + F; g.textAlign = 'left'; g.fillText(setName(id), 90, y);
+    g.fillStyle = 'rgba(255,255,255,.08)'; roundRect(g, 400, y - 7, 440, 14, 7); g.fill();
+    if (o) { g.fillStyle = o === n ? '#f0c040' : '#3fb950'; roundRect(g, 400, y - 7, Math.max(14, 440 * o / n), 14, 7); g.fill(); }
+    g.fillStyle = '#aab3c4'; g.font = '700 22px ' + F; g.textAlign = 'right'; g.fillText(o + ' / ' + n, 990, y);
+  });
+  g.textAlign = 'center'; g.fillStyle = '#f0c040'; g.font = '800 26px ' + F; g.fillText('rbwhale.com/collection', W / 2, H - 52);
+  const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+  const file = new File([blob], 'rbwhale-collection.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] }) && /Mobi|Android|iPhone/i.test(navigator.userAgent)) {
+    try { await navigator.share({ files: [file], title: t('shareTitle') }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'rbwhale-collection.png'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  showToast(t('saved2'));
+}
+function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 // 한정판·프로모는 TCGplayer 상품 번호(priceKey '#123')로, 나머지는 카드 코드로 시세를 찾는다
 function priceRec(c) { return (c.priceKey && PRICES[c.priceKey]) || (c.fan ? null : PRICES[c.code]); }
 function priceOf(c) {
@@ -1348,8 +1916,13 @@ function openDetail(c) {
   document.getElementById('detailModal').classList.add('show');
 }
 function updateDetailQty() {
-  if (detailCard) document.getElementById('dQty').textContent = qty(detailCard.code);
+  if (!detailCard) return;
+  document.getElementById('dQty').textContent = qty(detailCard.code);
+  const on = isWished(detailCard.code);
+  document.getElementById('dWish').classList.toggle('on', on);
+  document.getElementById('dWishLbl').textContent = on ? t('wishOn') : t('wishAdd');
 }
+document.getElementById('dWish').onclick = () => { if (detailCard) toggleWish(detailCard); };
 document.getElementById('dClose').onclick = () => document.getElementById('detailModal').classList.remove('show');
 document.getElementById('detailModal').onclick = e => { if (e.target.id === 'detailModal') e.target.classList.remove('show'); };
 document.getElementById('dImg').parentNode.onclick = () => { if (detailCard) openModal(cardImg(detailCard)); };
@@ -1788,6 +2361,8 @@ function applyUILang() {
   document.querySelector('#ownTabs [data-own="all"]').textContent = t('all');
   document.querySelector('#ownTabs [data-own="owned"]').textContent = t('owned');
   document.querySelector('#ownTabs [data-own="unowned"]').textContent = t('unowned');
+  setTxt('wishLbl', 'wish');
+  renderCommunity();
   setTxt('kindsUnit', 'kindsUnit');
   setTxt('boxesTitle', 'boxes');
   if (!DATA) document.getElementById('loading').textContent = t('loading');
@@ -1818,7 +2393,7 @@ if (window.FIREBASE_CONFIG) {
   const { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup,
           signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut,
           sendPasswordResetEmail } = authMod;
-  const { getFirestore, doc, getDoc, setDoc } = fsMod;
+  const { getFirestore, doc, getDoc, setDoc, writeBatch, increment } = fsMod;
   const app = initializeApp(window.FIREBASE_CONFIG);
   const auth = getAuth(app);
   const db = getFirestore(app);
@@ -1829,6 +2404,8 @@ if (window.FIREBASE_CONFIG) {
                       : signInWithEmailAndPassword(auth, email, pw);
   window.fbLogout = () => signOut(auth);
   window.fbResetPw = email => sendPasswordResetEmail(auth, email);
+  // 누적 수집가 수 (누구나 읽기, 첫 로그인 때 1씩 늘어남)
+  getDoc(doc(db, 'stats', 'global')).then(s => { if (s.exists()) window.appHooks.setCommunity(s.data().users || 0); }).catch(() => {});
 
   onAuthStateChanged(auth, async user => {
     if (user) {
@@ -1841,7 +2418,16 @@ if (window.FIREBASE_CONFIG) {
           window.appHooks.setCollection(snap.data());
         } else {
           // 첫 로그인: 게스트(로컬) 데이터를 클라우드로 이전
-          await setDoc(ref, guestData);
+          try {
+            if (user.isAnonymous) throw 0;
+            const b = writeBatch(db);
+            b.set(ref, guestData);
+            b.update(doc(db, 'stats', 'global'), { users: increment(1) });
+            await b.commit();
+            window.appHooks.bumpCommunity();
+          } catch (e) {
+            await setDoc(ref, guestData);
+          }
           window.appHooks.setCollection(guestData);
         }
         window.appHooks.setCloudSaver(col => setDoc(ref, col));
