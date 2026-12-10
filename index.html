@@ -344,8 +344,15 @@ html.native-cursor #whale-pointer{opacity:0}
 #stage.stack #todbtn{padding:.5em .8em .5em .6em}
 #stage.stack #todbtn span{display:inline-block;min-width:4.9em;text-align:left}
 #stage.stack #wx button{padding:.36em .62em}
-#stage.tight #skiplinks{display:none}
-#skiplinks .n{display:none} #stage.narrow #skiplinks .w{display:none} #stage.narrow #skiplinks .n{display:inline}
+#skiplinks .n{display:none} #stage.narrow #skiplinks{display:none}
+#stage.wx1 #wx button:not(.on){display:none}
+/* 카드 도감 바로가기: 페이지 어디서나 왼쪽 아래에 */
+#dexfab{position:fixed;left:60px;bottom:17px;z-index:100;display:inline-flex;align-items:center;gap:.45em;font:700 12.5px/1 "Pretendard","Noto Sans KR",sans-serif;color:var(--navy);background:var(--green);border:2px solid var(--navy);border-radius:999px;padding:.58em .95em .58em .75em;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 var(--navy);transition:transform .18s cubic-bezier(.2,1.4,.4,1),box-shadow .18s}
+#dexfab:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--navy)} #dexfab:active{transform:translateY(2px);box-shadow:0 1px 0 var(--navy)}
+#dexfab:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+#dexfab svg{width:1.2em;height:1.2em;flex:none} #dexfab .n{display:none}
+@media (max-width:559px){#dexfab{font-size:12px;padding:.52em .8em .52em .65em} #dexfab .w{display:none} #dexfab .n{display:inline}}
+@media (prefers-reduced-motion:reduce){#dexfab{transition:none}}
 @media (hover:none){#stage .grain{display:none}}
 @media (hover:none),(max-width:899px){.cmd-hint{display:none!important}}
 @media (prefers-reduced-motion:reduce){#sunbtn.hint{animation:none}}
@@ -489,6 +496,7 @@ html[lang^=zh] #stage .copy h2,html[lang^=zh] #stage .ptag,html[lang^=zh] #cover
   </div>
   <div class="grain"></div>
 </div>
+<a id="dexfab" href="/collection"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.6" y="5.6" width="8.6" height="11.6" rx="1.6" transform="rotate(-10 6.9 11.4)" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="8.6" y="3" width="8.6" height="11.6" rx="1.6" transform="rotate(8 12.9 8.8)" fill="currentColor"/></svg><span class="w">카드 도감</span><span class="n">도감</span></a>
 </section>
 
 <script>
@@ -536,7 +544,8 @@ var wordmark = stage.querySelector(".wordmark"), glow = stage.querySelector(".gl
 var sun = document.getElementById("sun"), moon = document.getElementById("moon"), skyglow = document.getElementById("skyglow"),
     sunbtn = document.getElementById("sunbtn"), todbtn = document.getElementById("todbtn"), todT = todbtn.querySelector("span"),
     wxBtns = [].slice.call(document.querySelectorAll("#wx button")), raftgrab = document.getElementById("raftgrab"),
-    rpC = document.getElementById("ripples"), fxC = document.getElementById("wxfx");
+    rpC = document.getElementById("ripples"), fxC = document.getElementById("wxfx"),
+    dex = document.getElementById("dexfab"), skip = document.getElementById("skiplinks"), wxBox = document.getElementById("wx");
 var VW = 1, VH = 1, LH = 1, SH = 1, PORTRAIT = false, NARROW = false, px = 0, py = 0, tpx = 0, tpy = 0, lastI = -1, lastNow = 0, LK = 0;
 var R = {left:0, top:0, width:1, height:1};       // the cover plate on the screen
 // phones: the browser bar comes and goes. Sizes come from the largest (lvh) and smallest (svh) viewport, which never change,
@@ -714,7 +723,7 @@ function setWx(n){
   if (n) need(S1, n + 3);
   if (REDUCED) render();
 }
-wxBtns.forEach(function(b){ b.addEventListener("click", function(){ setWx(+b.dataset.w); }); });
+wxBtns.forEach(function(b){ b.addEventListener("click", function(){ setWx(stage.classList.contains("wx1") ? (wxSel + 1) % 3 : +b.dataset.w); }); });
 
 // ================= the raft: drag it along the river, the water answers =================
 var raft = {x:0, v:0, to:0, max:100, drag:null, cx:.5, cy:.9, hw:.19, trail:0, idle:0};
@@ -899,9 +908,12 @@ function layout(){
   var rw = Math.min(1100, Math.round(R.width * .6)); rpC.width = rw; rpC.height = Math.round(rw * R.height * .5 / R.width);
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5); fxC.width = Math.round(VW * dpr); fxC.height = Math.round(LH * dpr); fxClean = false;
   skyKey = ""; scenes.forEach(function(s, k){ s.key = ""; if (!PORTRAIT && s.loaded) ensure(k); });
-  render();  // the bottom row on very narrow screens: when the weather pill would touch the links pill, the links pill steps aside
-  stage.classList.remove("tight");
-  if (NARROW && wxBtns[0].parentNode.getBoundingClientRect().left < document.getElementById("skiplinks").getBoundingClientRect().right + 8) stage.classList.add("tight");
+  render();  // bottom row: the collection shortcut (fixed, it follows the whole page), then the links pill.
+  // where the weather pill would touch the shortcut it folds into one button that cycles clear -> rain -> snow
+  var dr = dex.getBoundingClientRect();
+  skip.style.left = (dr.right + 8) + "px";
+  stage.classList.remove("wx1");
+  if (PORTRAIT && wxBox.getBoundingClientRect().left < dr.right + 5) stage.classList.add("wx1");
 }
 
 function progress(){
@@ -1012,7 +1024,8 @@ window.__heroLang = function(l){
   var k = ["ko", "en", "zh"].indexOf(l); if (k < 0) k = 0;
   T.forEach(function(r){ var el = stage.querySelector(r[0]); if (el) el.innerHTML = r[k + 1]; });
   LK = k; skyKey = "";
-  document.getElementById("wx").setAttribute("aria-label", ["날씨", "Weather", "天气"][k]);
+  wxBox.setAttribute("aria-label", ["날씨", "Weather", "天气"][k]);
+  dex.querySelector(".w").textContent = ["카드 도감", "Card collection", "卡牌图鉴"][k]; dex.querySelector(".n").textContent = ["도감", "Cards", "图鉴"][k];
   if (k === 2 && !zhFont){            // a heavy Chinese face only when Chinese is chosen
     zhFont = true;
     var lk = document.createElement("link"); lk.rel = "stylesheet";
