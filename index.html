@@ -304,6 +304,27 @@ html.native-cursor #whale-pointer{opacity:0}
   background:repeating-linear-gradient(104deg,transparent 0 7%,rgba(180,255,240,.16) 9% 11%,transparent 13% 21%)}
 #skiplinks{position:absolute;z-index:45;left:60px;bottom:18px;font-size:12px;font-weight:700;color:var(--cream);background:rgba(11,28,61,.78);padding:.5em .9em;border-radius:999px;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s}
 #skiplinks:hover{background:rgba(11,28,61,.95)}
+/* 해·달을 끌어 시간 바꾸기 (표지 장면) */
+#stage .lw{pointer-events:none}
+#stage img.tod{opacity:0}
+#coverline{pointer-events:none;transition:color .5s}
+#stage .wordmark{z-index:3}
+#skyglow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;z-index:1}
+#skymask{position:absolute;inset:0;pointer-events:none;z-index:2;-webkit-mask:url(/img/landing/layers/s1_skymask.webp) center/100% 100% no-repeat;mask:url(/img/landing/layers/s1_skymask.webp) center/100% 100% no-repeat}
+#sun,#moon{position:absolute;width:clamp(58px,6vw,104px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);will-change:left,top,opacity}
+#sun{background:radial-gradient(circle at 38% 34%,#fffdf0,#ffe98a 52%,#ffc64a);box-shadow:0 0 0 .35em rgba(255,244,200,.35),0 0 2.6em .7em rgba(255,214,120,.55)}
+#moon{background:radial-gradient(circle at 66% 30%,rgba(201,206,214,.9) 0 9%,transparent 10%),radial-gradient(circle at 34% 62%,rgba(201,206,214,.8) 0 13%,transparent 14%),radial-gradient(circle at 62% 70%,rgba(201,206,214,.7) 0 6%,transparent 7%),radial-gradient(circle at 40% 36%,#fffef4,#eef0e6 60%,#d5dae0);box-shadow:0 0 0 .3em rgba(210,225,255,.22),0 0 2.4em .6em rgba(150,185,255,.45)}
+#sunbtn{position:absolute;z-index:2;width:clamp(86px,8.4vw,140px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:none;border:2px dashed rgba(255,255,255,.0);cursor:grab;pointer-events:auto;touch-action:none;padding:0;transition:border-color .25s;-webkit-tap-highlight-color:transparent}
+#sunbtn:hover,#sunbtn:focus-visible,#sunbtn.hint{border-color:rgba(255,255,255,.85)}
+#sunbtn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+#sunbtn.drag{cursor:grabbing;border-color:rgba(255,255,255,.95)}
+#sunbtn.hint{animation:sunhint 2.2s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes sunhint{0%,100%{transform:translate(-50%,-50%) scale(1) rotate(0deg)}50%{transform:translate(-50%,-50%) scale(1.13) rotate(40deg)}}
+#todchip{position:absolute;z-index:31;right:20px;bottom:64px;display:flex;align-items:center;gap:.55em;font-size:12.5px;font-weight:700;color:var(--cream);background:rgba(11,28,61,.78);padding:.5em .95em .5em .7em;border-radius:999px;pointer-events:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-variant-numeric:tabular-nums;will-change:opacity}
+#todchip i{width:1.05em;height:1.05em;border-radius:50%;background:#ffd95e;box-shadow:0 0 .5em #ffd95e;transition:background .4s,box-shadow .4s}
+#todchip.night i{background:#e9eef5;box-shadow:0 0 .5em #a9c4ff}
+@media (max-aspect-ratio:115/100){#todchip{right:auto;left:14px;bottom:60px}}
+@media (prefers-reduced-motion:reduce){#sunbtn.hint{animation:none}}
 html[lang^=zh] #stage .copy h2,html[lang^=zh] #stage .ptag,html[lang^=zh] #coverline{font-family:"Paperlogy","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}
 @media (max-aspect-ratio:115/100){
   #stage .copy{max-width:86vw;left:7vw!important;right:auto!important;top:max(84px,11vh)!important;text-align:left}
@@ -360,10 +381,11 @@ html[lang^=zh] #stage .copy h2,html[lang^=zh] #stage .ptag,html[lang^=zh] #cover
 <div id="stage">
   <!-- 1 표지: 새벽 강 -->
   <section class="scene" data-id="s1" data-tone="dark">
-    <div class="lw l-scene"><img alt="" src="/img/landing/layers/s1_scene-2560.webp" srcset="/img/landing/layers/s1_scene-1280.webp 1280w, /img/landing/layers/s1_scene-2560.webp 2560w" sizes="120vw"><img class="wordmark" alt="WHALE 민물고래" src="/img/landing/whale-logo-navy.webp"></div>
-    <div class="lw l-mid"><img alt="뗏목을 탄 민물고래와 포로" src="/img/landing/layers/s1_mid-2560.webp" srcset="/img/landing/layers/s1_mid-1280.webp 1280w, /img/landing/layers/s1_mid-2560.webp 2560w" sizes="120vw"></div>
+    <div class="lw l-scene"><img alt="" data-tod="0" src="/img/landing/layers/s1_scene-2560.webp" srcset="/img/landing/layers/s1_scene-1280.webp 1280w, /img/landing/layers/s1_scene-2560.webp 2560w" sizes="120vw"><img class="tod" alt="" data-tod="1" data-src="/img/landing/layers/s1_scene_noon-2560.webp" data-srcset="/img/landing/layers/s1_scene_noon-1280.webp 1280w, /img/landing/layers/s1_scene_noon-2560.webp 2560w" sizes="120vw"><img class="tod" alt="" data-tod="2" data-src="/img/landing/layers/s1_scene_sunset-2560.webp" data-srcset="/img/landing/layers/s1_scene_sunset-1280.webp 1280w, /img/landing/layers/s1_scene_sunset-2560.webp 2560w" sizes="120vw"><img class="tod" alt="" data-tod="3" data-src="/img/landing/layers/s1_scene_night-2560.webp" data-srcset="/img/landing/layers/s1_scene_night-1280.webp 1280w, /img/landing/layers/s1_scene_night-2560.webp 2560w" sizes="120vw"><div id="skyglow"></div><div id="skymask"><div id="sun"></div><div id="moon"></div></div><button id="sunbtn" type="button" aria-label="해를 끌어 시간 바꾸기"></button><img class="wordmark" alt="WHALE 민물고래" src="/img/landing/whale-logo-navy.webp"></div>
+    <div class="lw l-mid"><img data-tod="0" alt="뗏목을 탄 민물고래와 포로" src="/img/landing/layers/s1_mid-2560.webp" srcset="/img/landing/layers/s1_mid-1280.webp 1280w, /img/landing/layers/s1_mid-2560.webp 2560w" sizes="120vw"><img class="tod" alt="" data-tod="1" data-src="/img/landing/layers/s1_mid_noon-2560.webp" data-srcset="/img/landing/layers/s1_mid_noon-1280.webp 1280w, /img/landing/layers/s1_mid_noon-2560.webp 2560w" sizes="120vw"><img class="tod" alt="" data-tod="2" data-src="/img/landing/layers/s1_mid_sunset-2560.webp" data-srcset="/img/landing/layers/s1_mid_sunset-1280.webp 1280w, /img/landing/layers/s1_mid_sunset-2560.webp 2560w" sizes="120vw"><img class="tod" alt="" data-tod="3" data-src="/img/landing/layers/s1_mid_night-2560.webp" data-srcset="/img/landing/layers/s1_mid_night-1280.webp 1280w, /img/landing/layers/s1_mid_night-2560.webp 2560w" sizes="120vw"></div>
     <div class="lw l-near"><img alt="" src="/img/landing/layers/s1_near-2560.webp" srcset="/img/landing/layers/s1_near-1280.webp 1280w, /img/landing/layers/s1_near-2560.webp 2560w" sizes="120vw"></div>
     <div id="coverline"><b>리프트바운드 한국 소식통</b>소식부터 도감, 대결까지 민물고래</div>
+    <div id="todchip"><i></i><span></span></div>
     <div id="coverbtns">
       <a class="btn b-main" href="https://www.youtube.com/@riftbound-whale" target="_blank" rel="noopener">유튜브 구독</a>
       <a class="btn b-sub" href="/collection">카드 도감</a>
@@ -522,6 +544,7 @@ function layout(){
     coverline.style.whiteSpace = ""; coverline.style.width = ""; coverline.style.textAlign = "";
     coverbtns.style.bottom = ""; coverbtns.style.left = ""; coverbtns.style.top = ""; coverbtns.style.justifyContent = "";
   }
+  if (TOD) TOD.layout(R);
   render();
 }
 
@@ -585,9 +608,135 @@ function render(){
       coverbtns.style.transform = (PORTRAIT ? "" : "translate(-50%,0) ") + "translate3d(0," + (-out * .8 * H) + "px,0)";
       coverbtns.style.opacity = o1;
       coverbtns.style.pointerEvents = o1 > .5 ? "auto" : "none";
+      if (TOD) TOD.frame(o1);
     }
   });
 }
+
+// ---- time of day on the cover: drag the sun (or the moon). Four relit plates, blended by where the sun is ----
+var LK = 0;
+var TOD = (function(){
+  var s1 = scenes[0], btn = document.getElementById("sunbtn");
+  if (!btn) return null;
+  var sun = document.getElementById("sun"), moon = document.getElementById("moon"), glowEl = document.getElementById("skyglow"),
+      chip = document.getElementById("todchip"), chipT = chip.querySelector("span");
+  var plates = [].slice.call(s1.scene.querySelectorAll("img[data-tod]")), mids = [].slice.call(s1.mid.querySelectorAll("img[data-tod]"));
+  var nearImg = s1.near.querySelector("img");
+  var ready = [true, false, false, false], allReady = false;
+  // tau: 0 dawn, 60 noon, 120 sunset, 240 night, 360 dawn again.  theta: where the sun is on its ellipse (deg, 90 = top)
+  var TA = [0, 60, 120, 240, 360], TH = [145, 90, 38, -90, -215];
+  var GL = [[255,208,170,.62], [255,248,214,.55], [255,150,72,.72], [150,186,255,.42]];       // glow colour per plate
+  var NF = [[1,1,0,0], [1.08,1.12,0,0], [.9,1.18,.28,-8], [.36,.75,0,18]];                     // near layer: brightness, saturate, sepia, hue
+  var tau = 0, shown = -1, O = {cx:.5, cy:.6, rx:.3, ry:.4}, drag = null, touched = false, intro = null, lastO = -1;
+
+  function lerpSeg(x, X, Y){ for (var k = 0; k < X.length - 1; k++){ var a = X[k], b = X[k+1]; if ((x - a) * (x - b) <= 0) return Y[k] + (Y[k+1] - Y[k]) * (x - a) / (b - a); } return Y[0]; }
+  function thetaOf(t){ return lerpSeg(t, TA, TH); }
+  function tauOf(th){ th = ((th - 145) % 360 + 360) % 360; if (th > 0) th -= 360; return lerpSeg(th + 145, TH, TA); }   // theta into (-215, 145]
+  function clockOf(t){ return t <= 60 ? 6 + t / 10 : t <= 120 ? 12 + (t - 60) / 10 : t <= 240 ? 18 + (t - 120) / 20 : (t - 240) / 20; }
+  function tauOfClock(h){ return h >= 6 && h < 12 ? (h - 6) * 10 : h >= 12 && h < 18 ? 60 + (h - 12) * 10 : h >= 18 ? 120 + (h - 18) * 20 : 240 + h * 20; }
+  function pos(th){ var r = th * Math.PI / 180; return [O.cx + O.rx * Math.cos(r), O.cy - O.ry * Math.sin(r), Math.sin(r)]; }
+  function stack(list, a, b, w){
+    var lo = Math.min(a, b), hi = Math.max(a, b), wh = hi === b ? w : 1 - w;
+    if (!ready[hi]) wh = 0;
+    if (!ready[lo]) { lo = 0; if (hi === 0) wh = 0; }
+    list.forEach(function(im, k){ im.style.opacity = k === hi && hi !== lo ? wh : k === lo ? (wh >= .999 && hi !== lo ? 0 : 1) : 0; });
+  }
+  function label(){
+    var h = clockOf(tau), m = Math.round((h % 1) * 6) * 10, H = Math.floor(h); if (m === 60){ m = 0; H += 1; } H %= 24;
+    var pm = H >= 12, h12 = H % 12 || 12, mm = (m < 10 ? "0" : "") + m;
+    var t = LK === 1 ? h12 + ":" + mm + (pm ? " PM" : " AM") : LK === 2 ? (pm ? "下午 " : "上午 ") + h12 + ":" + mm : (pm ? "오후 " : "오전 ") + h12 + ":" + mm;
+    if (!touched) t += " · " + ["해를 끌어 보세요", "Drag the sun", "拖动太阳试试"][LK];
+    chipT.textContent = t;
+    btn.setAttribute("aria-label", ["해를 끌어 시간 바꾸기", "Drag the sun to change the time of day", "拖动太阳改变时间"][LK]);
+    btn.setAttribute("aria-valuetext", t);
+  }
+  function paint(){
+    var k = 0; while (k < 3 && tau >= TA[k + 1]) k++;
+    var u = (tau - TA[k]) / (TA[k + 1] - TA[k]), w = clamp((u - .16) / .68, 0, 1); w = w * w * (3 - 2 * w);
+    var k2 = (k + 1) % 4;
+    stack(plates, k, k2, w); stack(mids, k, k2, w);
+    var th = thetaOf(tau), ps = pos(th), pm = pos(th + 180), up = ps[2] >= 0;
+    sun.style.left = (ps[0] * 100) + "%"; sun.style.top = (ps[1] * 100) + "%"; sun.style.opacity = clamp((ps[2] + .22) / .25, 0, 1);
+    moon.style.left = (pm[0] * 100) + "%"; moon.style.top = (pm[1] * 100) + "%"; moon.style.opacity = clamp((pm[2] + .22) / .25, 0, 1);
+    var body = drag ? drag.body : up ? 0 : 1, pb = body ? pm : ps;
+    btn.style.left = (pb[0] * 100) + "%"; btn.style.top = (pb[1] * 100) + "%";
+    var c = [0, 1, 2, 3].map(function(n){ return GL[k][n] + (GL[k2][n] - GL[k][n]) * w; }), pg = up ? ps : pm;
+    var rgb = Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]), al = c[3] * clamp((up ? ps[2] : pm[2]) / .3, 0, 1);
+    glowEl.style.background = "radial-gradient(circle at " + (pg[0] * 100).toFixed(2) + "% " + (pg[1] * 100).toFixed(2) + "%, rgba(" + rgb + "," + al.toFixed(3) + ") 0, rgba(" + rgb + "," + (al * .38).toFixed(3) + ") 9%, rgba(" + rgb + ",0) 36%)";
+    var f = [0, 1, 2, 3].map(function(n){ return NF[k][n] + (NF[k2][n] - NF[k][n]) * w; });
+    if (nearImg) nearImg.style.filter = (k === 0 && w === 0) ? "" : "brightness(" + f[0].toFixed(3) + ") saturate(" + f[1].toFixed(3) + ") sepia(" + f[2].toFixed(3) + ") hue-rotate(" + f[3].toFixed(1) + "deg)";
+    var wn = k === 2 ? w : k === 3 ? 1 - w : 0; wn = clamp((wn - .2) / .26, 0, 1); wn = wn * wn * (3 - 2 * wn); var dark = wn > .5;
+    wordmark.style.filter = wn > .01 ? "invert(" + wn.toFixed(3) + ") drop-shadow(0 .2vw 1.2vw rgba(4,10,30," + (.45 * wn).toFixed(3) + "))" : "";       // navy -> cream on the night sky
+    coverline.style.color = dark ? "var(--cream)" : "";
+    chip.classList.toggle("night", !up);
+    label();
+  }
+  function load(){
+    var left = 3;
+    [1, 2, 3].forEach(function(k){
+      var two = [plates[k], mids[k]], n = 2;
+      two.forEach(function(im){
+        if (im.dataset.srcset) im.srcset = im.dataset.srcset;
+        im.src = im.dataset.src;
+        var done = function(){ if (--n === 0){ ready[k] = true; shown = -1; if (--left === 0){ allReady = true; start(); } } };
+        (im.decode ? im.decode() : Promise.resolve()).then(done, done);
+      });
+    });
+  }
+  function start(){          // glide from dawn to the visitor's own clock, the short way round
+    if (touched) return;
+    var d = new Date(), to = tauOfClock(d.getHours() + d.getMinutes() / 60), by = to > 180 ? to - 360 : to;
+    if (Math.abs(by) < 4) return;
+    if (REDUCED){ tau = to; shown = -1; return; }
+    intro = {t0: performance.now(), by: by, dur: 1500 + Math.abs(by) * 9};
+  }
+  function fromPointer(e){
+    var r = s1.scene.getBoundingClientRect();
+    var x = ((e.clientX - r.left) / r.width - O.cx) / O.rx, y = (O.cy - (e.clientY - r.top) / r.height) / O.ry;
+    return Math.atan2(y, x) * 180 / Math.PI;
+  }
+  btn.addEventListener("pointerdown", function(e){
+    e.preventDefault(); intro = null;
+    var up = pos(thetaOf(tau))[2] >= 0;
+    drag = {body: up ? 0 : 1}; touched = true;
+    try { btn.setPointerCapture(e.pointerId); } catch(_){}
+    btn.classList.add("drag"); btn.classList.remove("hint");
+  });
+  btn.addEventListener("pointermove", function(e){
+    if (!drag) return;
+    tau = tauOf(fromPointer(e) + (drag.body ? 180 : 0)); if (tau >= 360) tau = 0;
+  });
+  function end(){ if (!drag) return; drag = null; btn.classList.remove("drag"); shown = -1; }
+  btn.addEventListener("pointerup", end); btn.addEventListener("pointercancel", end); btn.addEventListener("lostpointercapture", end);
+  btn.addEventListener("keydown", function(e){
+    var d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 10 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -10 : 0;
+    if (!d) return;
+    e.preventDefault(); intro = null; touched = true; btn.classList.remove("hint");
+    tau = ((tau + d) % 360 + 360) % 360;
+  });
+  btn.classList.add("hint");
+  if (document.readyState === "complete") setTimeout(load, 400); else addEventListener("load", function(){ setTimeout(load, 400); });
+  return {
+    layout: function(R){
+      // the ellipse is laid out on the screen, then stored in plate coordinates so it rides the parallax with the picture
+      var c = PORTRAIT ? {x:.5 * VW, y:.565 * VH, rx:.36 * VW, ry:.14 * VH} : {x:.5 * VW, y:.60 * VH, rx:.41 * VW, ry:.46 * VH};
+      O = {cx:(c.x - R.left) / R.width, cy:(c.y - R.top) / R.height, rx:c.rx / R.width, ry:c.ry / R.height};
+      shown = -1;
+    },
+    frame: function(o1){
+      if (intro){
+        var a = clamp((performance.now() - intro.t0) / intro.dur, 0, 1);
+        tau = ((intro.by * cubicIO(a)) % 360 + 360) % 360;
+        if (a >= 1) intro = null;
+      }
+      if (tau !== shown){ shown = tau; paint(); }
+      if (o1 !== lastO){ lastO = o1; chip.style.opacity = o1; btn.style.pointerEvents = o1 > .6 ? "auto" : "none"; }
+    },
+    lang: function(){ label(); },
+    set: function(t){ intro = null; touched = true; btn.classList.remove("hint"); tau = t; shown = -1; }
+  };
+})();
+window.__heroTod = TOD;
 
 // ---- languages: the page's own KO / EN / 中文 switch calls window.__heroLang ----
 var T = [
@@ -618,6 +767,7 @@ var zhFont = false;
 window.__heroLang = function(l){
   var k = ["ko", "en", "zh"].indexOf(l); if (k < 0) k = 0;
   T.forEach(function(r){ var el = stage.querySelector(r[0]); if (el) el.innerHTML = r[k + 1]; });
+  LK = k; if (TOD) TOD.lang();
   if (k === 2 && !zhFont){            // a heavy Chinese face only when Chinese is chosen
     zhFont = true;
     var lk = document.createElement("link"); lk.rel = "stylesheet";
