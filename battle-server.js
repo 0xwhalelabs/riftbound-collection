@@ -77,7 +77,10 @@ function shutdown() {
   if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
   try { if (persist) flush(); } catch (e) {}
   shuttingDown = true;
-  process.exit(0);
+  // 접속한 사람들에게 "서버 업데이트 중" 알림 → 브라우저가 대기 화면을 띄우고 새 서버가 뜨면 다시 붙는다
+  for (const r of rooms.values()) for (const sub of r.subs) { try { sub.res.write('event: maint\ndata: {}\n\n'); sub.res.end(); } catch (e) {} }
+  for (const e of ENVS) for (const q of queues[e].splice(0)) { clearTimeout(q.timer); try { if (!q.res.writableEnded) json(q.res, 503, { error: 'maint' }); } catch (x) {} }
+  setTimeout(() => process.exit(0), 400);
 }
 process.once('SIGTERM', shutdown);
 process.once('SIGINT', shutdown);
@@ -321,6 +324,7 @@ function queueStats() { return { kr: queues.kr.length, global: queues.global.len
 
 async function handle(req, res, urlPath) {
   if (!urlPath.startsWith('/api/battle/')) return false;
+  if (shuttingDown) { json(res, 503, { error: 'maint' }); return true; }   // 끄는 중에 온 요청은 새 서버로 다시 보내게
   const u = new URL(req.url, 'http://x');
   const route = urlPath.slice('/api/battle/'.length);
 
@@ -342,6 +346,7 @@ async function handle(req, res, urlPath) {
     broadcast(room);
     req.on('close', () => {
       room.subs.delete(sub);
+      if (shuttingDown) return;
       if (seat >= 0 && room.seats[seat]) { room.seats[seat].conn = Math.max(0, room.seats[seat].conn - 1); if (!room.seats[seat].conn) log(room, seat, 'leave'); }
       else { const n = (room.spect.get(pid) || 1) - 1; if (n > 0) room.spect.set(pid, n); else room.spect.delete(pid); }
       if (rooms.has(room.code)) broadcast(room);
