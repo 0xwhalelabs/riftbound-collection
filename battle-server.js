@@ -1,8 +1,11 @@
 // 민물고래 대결 서버: 사람끼리 1v1 (빠른 대전 / 방 코드 / 관전 / 혼자 연습)
 // 외부 패키지 없이 Node 기본 http만 사용. 실시간은 SSE(서버 → 브라우저) + POST(브라우저 → 서버).
-// 방은 메모리에만 있고(서버 재시작 시 사라짐), 상대 손패·덱 순서는 서버 밖으로 나가지 않는다.
+// 방은 메모리에서 돌리고, Railway 볼륨(/data/battle)에 방마다 파일로 저장해 서버를 다시 배포해도 대결이 이어진다.
+// 상대 손패·덱 순서는 서버 밖으로 나가지 않는다.
 'use strict';
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
 
 const MAX_ROOMS = 400;
 const ROOM_IDLE_MS = 3 * 60 * 60 * 1000;      // 3시간 동안 아무 일 없으면 정리
@@ -17,6 +20,67 @@ const rooms = new Map();            // code -> room
 const queues = { kr: [], global: [] };   // [{pid, name, deck, res, timer, at}]
 const matched = new Map();          // pid -> code (롱폴 사이에 잡힌 매치)
 let seq = 0;
+
+// ---------------- 저장 (재배포에도 대결 유지) ----------------
+const DATA_DIR = process.env.BATTLE_DATA_DIR || (process.env.RAILWAY_VOLUME_MOUNT_PATH ? path.join(process.env.RAILWAY_VOLUME_MOUNT_PATH, 'battle') : null);
+let persist = false, shuttingDown = false;
+if (DATA_DIR) {
+  try { fs.mkdirSync(DATA_DIR, { recursive: true }); fs.accessSync(DATA_DIR, fs.constants.W_OK); persist = true; }
+  catch (e) { console.warn('[battle] 저장 폴더를 쓸 수 없어 메모리로만 동작:', e.message); }
+}
+const dirty = new Set();
+let flushTimer = null;
+const roomFile = code => path.join(DATA_DIR, code + '.json');
+function save(room) {
+  if (!persist || shuttingDown) return;
+  dirty.add(room.code);
+  if (!flushTimer) flushTimer = setTimeout(flush, 300);
+}
+function dropFile(code) { if (persist && !shuttingDown) { dirty.add(code); if (!flushTimer) flushTimer = setTimeout(flush, 300); } }
+function snapshot(room) {
+  const { subs, spect, ...rest } = room;
+  return Object.assign(rest, { seats: room.seats.map(P => P && Object.assign({}, P, { conn: 0 })) });
+}
+// 방마다 작은 JSON 파일 (임시 파일에 쓰고 이름 바꾸기 → 쓰다가 꺼져도 파일이 깨지지 않음)
+function flush() {
+  flushTimer = null;
+  const codes = [...dirty]; dirty.clear();
+  for (const code of codes) {
+    const file = roomFile(code), room = rooms.get(code);
+    try {
+      if (!room) { fs.rmSync(file, { force: true }); continue; }
+      fs.writeFileSync(file + '.tmp', JSON.stringify(snapshot(room)));
+      fs.renameSync(file + '.tmp', file);
+    } catch (e) { console.warn('[battle] 저장 실패', code, e.message); }
+  }
+}
+function loadAll() {
+  if (!persist) return;
+  const now = Date.now(); let n = 0;
+  for (const f of fs.readdirSync(DATA_DIR)) {
+    const file = path.join(DATA_DIR, f);
+    if (!/^[A-Z0-9]{6}\.json$/.test(f)) { if (f.endsWith('.tmp')) fs.rmSync(file, { force: true }); continue; }
+    try {
+      const r = JSON.parse(fs.readFileSync(file, 'utf8'));
+      if (!r || !r.code || now - (r.touched || 0) > ROOM_IDLE_MS) { fs.rmSync(file, { force: true }); continue; }
+      r.subs = new Set(); r.spect = new Map(); r.restored = now;
+      r.seats = (r.seats || [null, null]).map(P => P ? Object.assign(P, { conn: 0 }) : null);
+      for (const l of r.log || []) if (l.i > seq) seq = l.i;
+      rooms.set(r.code, r); n++;
+    } catch (e) { try { fs.rmSync(file, { force: true }); } catch (x) {} }
+  }
+  if (n) console.log('[battle] 저장된 대결 ' + n + '개를 이어 받았어요');
+}
+// 배포 때 Railway가 보내는 종료 신호: 남은 변경을 바로 저장하고 끝낸다
+function shutdown() {
+  if (shuttingDown) return;
+  if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
+  try { if (persist) flush(); } catch (e) {}
+  shuttingDown = true;
+  process.exit(0);
+}
+process.once('SIGTERM', shutdown);
+process.once('SIGINT', shutdown);
 
 function rnd(n) { return crypto.randomInt(n); }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -208,6 +272,7 @@ function send(res, ev, data) { try { res.write('event: ' + ev + '\ndata: ' + JSO
 function broadcast(room) {
   room.touched = Date.now();
   for (const sub of room.subs) send(sub.res, 'state', view(room, sub.seat));
+  save(room);
 }
 function seatOf(room, pid) { return room.seats.findIndex(P => P && P.pid === pid); }
 
@@ -217,13 +282,15 @@ function createRoom(opts) {
   const code = newCode(); if (!code) return null;
   const room = { code, env: opts.env, solo: !!opts.solo, quick: !!opts.quick, seats: [null, null], subs: new Set(), spect: new Map(), log: [], cid: 0, fields: [], phase: 'waiting', created: Date.now(), touched: Date.now() };
   rooms.set(code, room);
+  save(room);
   return room;
 }
 function sweep(force) {
   const now = Date.now();
   for (const [code, r] of rooms) {
     const empty = r.subs.size === 0;
-    if (now - r.touched > ROOM_IDLE_MS || (empty && now - r.touched > (force ? 60 * 1000 : EMPTY_ROOM_MS))) rooms.delete(code);
+    const last = Math.max(r.touched, r.restored || 0);   // 재배포로 다시 올라온 방은 사람들이 돌아올 시간을 준다
+    if (now - r.touched > ROOM_IDLE_MS || (empty && now - last > (force ? 60 * 1000 : EMPTY_ROOM_MS))) { rooms.delete(code); dropFile(code); }
   }
 }
 setInterval(() => sweep(false), 60 * 1000).unref();
@@ -258,6 +325,7 @@ async function handle(req, res, urlPath) {
   const route = urlPath.slice('/api/battle/'.length);
 
   if (req.method === 'GET' && route === 'stats') { json(res, 200, queueStats()); return true; }
+  if (req.method === 'GET' && route === 'room') { json(res, 200, { exists: rooms.has(String(u.searchParams.get('code') || '').toUpperCase()) }); return true; }
 
   if (req.method === 'GET' && route === 'stream') {
     const code = String(u.searchParams.get('room') || '').toUpperCase();
@@ -296,6 +364,7 @@ async function handle(req, res, urlPath) {
     room.seats[0] = newPlayer(pid, cleanName(body.name), deck);
     log(room, 0, 'host');
     setupGame(room);
+    save(room);
     json(res, 200, { code: room.code });
     return true;
   }
@@ -330,6 +399,7 @@ async function handle(req, res, urlPath) {
       room.seats[1] = newPlayer(pid, cleanName(body.name), deck);
       log(room, -1, 'matched');
       setupGame(room);
+      save(room);
       if (!other.res.writableEnded) json(other.res, 200, { code: room.code }); else matched.set(other.pid, room.code);
       json(res, 200, { code: room.code });
       return true;
@@ -367,4 +437,6 @@ async function handle(req, res, urlPath) {
   return true;
 }
 
-module.exports = { handle, _rooms: rooms, _act: act, _view: view };
+loadAll();
+
+module.exports = { handle, _rooms: rooms, _act: act, _view: view, _flush: flush };

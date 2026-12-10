@@ -248,6 +248,8 @@ body.in-game .lobby, body.in-game footer { display: none; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .toast.bad { border-color: rgba(248,81,73,.55); }
 .mside { display: none; }
+.reconn { position: fixed; left: 50%; top: calc(var(--top-h) + 12px); z-index: 850; transform: translate(-50%, -8px); opacity: 0; pointer-events: none; display: flex; align-items: center; gap: 10px; padding: 9px 15px; border-radius: 12px; background: #1b2232; border: 1px solid rgba(240,192,64,.45); box-shadow: var(--shadow-2); font-size: 13px; font-weight: 650; transition: opacity .25s, transform .35s var(--spring); }
+.reconn.show { opacity: 1; transform: translate(-50%, 0); }
 footer.foot { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--text-3); font-size: 12px; line-height: 1.7; }
 
 @media (max-width: 1180px) { :root { --cw: 62px; } .game { grid-template-columns: minmax(0, 1fr) 280px; } .who { min-width: 120px; } }
@@ -367,6 +369,7 @@ footer.foot { border-top: 1px solid var(--line); padding: 22px 0 40px; color: va
 <div class="zmodal" id="zmodal"><div class="zbox" id="zbox"></div></div>
 <div id="peekBig"><img alt=""></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="reconn" id="reconn" role="status"><span class="spin"></span><span id="reconnTxt"></span></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -393,7 +396,7 @@ const STR = {
     hFriend: '친구와 대결', sFriend: '방을 만들고 코드를 친구에게 보내세요. 코드로 들어가면 참가, 자리가 차 있으면 관전이 돼요.', host: '방 만들기', join: '참가', watch: '관전',
     hSolo: '혼자 연습', sSolo: '상대 없이 게임판을 혼자 써 보며 덱을 돌려 봐요.', solo: '혼자 시작',
     how: '<b>이렇게 플레이해요.</b> 카드를 끌어 옮기거나 눌러서 메뉴를 열어요. 우클릭(길게 누르기)은 지치게/세우기. 효과·전투 판정은 자동으로 하지 않으니 채팅으로 확인하며 진행하세요. 방은 서버에 잠깐만 머물러요(3시간 동안 움직임이 없으면 정리).',
-    resume: '진행 중인 대결이 있어요 · 방 {c}', resumeBtn: '돌아가기', resumeDrop: '나가기',
+    reconn: '연결이 잠깐 끊겼어요 · 다시 연결하는 중', resume: '진행 중인 대결이 있어요 · 방 {c}', resumeBtn: '돌아가기', resumeDrop: '나가기',
     issueLegend: '전설', issueChamp: '선택 챔피언', issueMain: '본 덱 {n}/40', issueRunes: '룬 {n}/12', issueBf: '전장 {n}/3', issueBan: '금지 카드: {l}', issueSet: '이 환경에서 못 쓰는 카드: {l}',
     needDeck: '먼저 덱을 고르세요', needLegal: '빠른 대전은 대회 규정을 지킨 덱만 가능해요', needBasic: '전설과 본 덱 카드가 있는 덱이 필요해요', noRoom: '방을 찾을 수 없어요', full: '서버에 방이 너무 많아요. 잠시 뒤 다시 해 주세요', netErr: '연결이 불안정해요. 다시 시도해 주세요', codeBad: '6자리 방 코드를 넣어 주세요',
     waitTitle: '상대를 기다리는 중', waitSub: '이 코드를 친구에게 보내세요. 링크로 바로 들어올 수도 있어요.', copyLink: '초대 링크 복사', copied: '복사했어요',
@@ -424,7 +427,7 @@ const STR = {
     hFriend: 'Play a friend', sFriend: 'Host a room and send the code. Joining a full room lets you spectate.', host: 'Host room', join: 'Join', watch: 'Watch',
     hSolo: 'Solo practice', sSolo: 'Use the board on your own to goldfish your deck.', solo: 'Start solo',
     how: '<b>How it works.</b> Drag cards to move them or tap one for its menu. Right-click (long-press) exhausts/readies. Effects and combat are not automated, so talk it through in chat. Rooms live briefly on the server (cleared after 3 hours idle).',
-    resume: 'You have a game in progress · room {c}', resumeBtn: 'Return', resumeDrop: 'Leave',
+    reconn: 'Connection dropped · reconnecting', resume: 'You have a game in progress · room {c}', resumeBtn: 'Return', resumeDrop: 'Leave',
     issueLegend: 'Legend', issueChamp: 'Chosen Champion', issueMain: 'Main {n}/40', issueRunes: 'Runes {n}/12', issueBf: 'Battlefields {n}/3', issueBan: 'Banned: {l}', issueSet: 'Not legal here: {l}',
     needDeck: 'Choose a deck first', needLegal: 'Quick match needs a tournament-legal deck', needBasic: 'You need a deck with a Legend and main deck cards', noRoom: 'Room not found', full: 'Too many rooms right now. Try again soon', netErr: 'Connection problem. Please try again', codeBad: 'Enter a 6-character room code',
     waitTitle: 'Waiting for an opponent', waitSub: 'Send this code to a friend, or share the invite link.', copyLink: 'Copy invite link', copied: 'Copied',
@@ -455,7 +458,7 @@ const STR = {
     hFriend: '与好友对战', sFriend: '创建房间并把代码发给好友。房间已满时进入即为观战。', host: '创建房间', join: '加入', watch: '观战',
     hSolo: '单人练习', sSolo: '独自使用牌桌试运转卡组。', solo: '开始练习',
     how: '<b>玩法。</b>拖动卡牌移动，或点击打开菜单。右键（长按）横置/重置。效果与战斗不会自动结算，请在聊天中确认。房间只在服务器短暂保留（闲置 3 小时清理）。',
-    resume: '有进行中的对战 · 房间 {c}', resumeBtn: '返回', resumeDrop: '离开',
+    reconn: '连接中断 · 正在重新连接', resume: '有进行中的对战 · 房间 {c}', resumeBtn: '返回', resumeDrop: '离开',
     issueLegend: '传奇', issueChamp: '指定英雄', issueMain: '主卡组 {n}/40', issueRunes: '符文 {n}/12', issueBf: '战场 {n}/3', issueBan: '禁卡：{l}', issueSet: '本环境不可用：{l}',
     needDeck: '请先选择卡组', needLegal: '快速对战需要符合比赛规则的卡组', needBasic: '需要含传奇和主卡组卡牌的卡组', noRoom: '找不到房间', full: '房间太多，请稍后再试', netErr: '连接不稳定，请重试', codeBad: '请输入 6 位房间代码',
     waitTitle: '等待对手', waitSub: '把代码发给好友，或分享邀请链接。', copyLink: '复制邀请链接', copied: '已复制',
@@ -648,6 +651,7 @@ function renderLobbyStatic() {
   for (const [id, k] of [['navCollection', 'navCollection'], ['navDeck', 'navDeck'], ['navBattle', 'navBattle'], ['navFortune', 'navFortune'], ['lbTitle', 'lbTitle'], ['lbSub', 'lbSub'], ['hDeck', 'hDeck'], ['envKr', 'envKr'], ['envGlobal', 'envGlobal'], ['toDeck', 'toDeck'], ['hName', 'hName'], ['hQuick', 'hQuick'], ['sQuick', 'sQuick'], ['quickBtn', 'quick'], ['cancelQ', 'cancel'], ['hFriend', 'hFriend'], ['sFriend', 'sFriend'], ['hostBtn', 'host'], ['joinBtn', 'join'], ['hSolo', 'hSolo'], ['sSolo', 'sSolo'], ['soloBtn', 'solo'], ['resumeBtn', 'resumeBtn'], ['resumeDrop', 'resumeDrop'], ['footTxt', 'foot']]) $(id).textContent = t(k);
   $('watchBtn').title = t('watch'); $('watchBtn').setAttribute('aria-label', t('watch'));
   $('howTxt').innerHTML = t('how');
+  $('reconnTxt').textContent = t('reconn');
   $('nameIn').placeholder = t('namePh');
   $('langSel').value = UI === 'ko' ? 'kr' : UI === 'zh' ? 'cn' : 'en';
   document.title = (UI === 'en' ? 'RBWHALE Battle' : UI === 'zh' ? '民物鲸 对战' : '민물고래 대결') + ' · Riftbound';
@@ -735,21 +739,56 @@ function connect() {
   if (ES) ES.close();
   ES = new EventSource('/api/battle/stream?room=' + encodeURIComponent(ROOM) + '&pid=' + encodeURIComponent(pid()));
   ES.addEventListener('state', ev => { try { onState(JSON.parse(ev.data)); } catch (e) { console.warn(e); } });
-  // 서버가 방을 모르면(재시작 등) 연결이 닫힌다 → 로비로
+  ES.onopen = () => setReconn(false);
+  // 끊기면: 브라우저가 스스로 다시 붙거나(0), 서버 배포 중이라 거절되면(2) 방이 살아날 때까지 기다렸다 다시 붙는다
   // (페이지를 떠나거나 새로고침할 때 닫히는 건 무시)
-  ES.onerror = () => { if (ES && ES.readyState === 2 && !UNLOADING) { toast(t('noRoom'), true); exitRoom(); } };
+  ES.onerror = () => {
+    if (!ES || UNLOADING) return;
+    if (ES.readyState === 2) recover(); else setReconn(true);
+  };
+}
+// 서버가 다시 배포되는 동안(보통 몇 초~1분) 대결을 놓지 않고 기다린다.
+// 방은 서버 저장소에서 되살아나므로, 서버가 "그 방은 정말 없다"고 할 때만 로비로 돌아간다.
+let RECOVERING = null;
+function setReconn(on) { const el = $('reconn'); if (el) el.classList.toggle('show', !!on && !!ROOM); }
+function recover() {
+  if (RECOVERING) return RECOVERING;
+  RECOVERING = (async () => {
+    if (ES) { ES.close(); ES = null; }
+    setReconn(true);
+    const t0 = Date.now(); let gone = 0;
+    try {
+      while (ROOM && Date.now() - t0 < 4 * 60 * 1000) {
+        let st = null;
+        try { const r = await fetch('/api/battle/room?code=' + encodeURIComponent(ROOM), { cache: 'no-store' }); if (r.ok) st = await r.json(); } catch (e) {}
+        if (st && st.exists) { connect(); return true; }
+        if (st && st.exists === false) { if (++gone >= 3) break; } else gone = 0;
+        await new Promise(r => setTimeout(r, Math.min(1000 + (Date.now() - t0) / 20, 4000)));
+      }
+      if (ROOM) { toast(t('noRoom'), true); exitRoom(); }
+      return false;
+    } finally { RECOVERING = null; if (ES) setReconn(ES.readyState !== 1); else setReconn(false); }
+  })();
+  return RECOVERING;
 }
 function exitRoom() {
   if (ES) { ES.close(); ES = null; }
-  ROOM = null; G = null; localStorage.removeItem(ROOM_KEY);
+  ROOM = null; G = null; localStorage.removeItem(ROOM_KEY); setReconn(false);
   document.body.classList.remove('in-game', 'side-open');
   history.replaceState(null, '', '/battle');
   $('board').innerHTML = ''; $('side').innerHTML = '';
   checkResume(); refreshStats();
 }
-async function send(a) {
+async function send(a, retried) {
   if (!ROOM) return;
-  try { await api('act', { code: ROOM, a }); } catch (e) { if (e.code === 'room') { toast(t('noRoom'), true); exitRoom(); } else toast(t('netErr'), true); }
+  try { await api('act', { code: ROOM, a }); }
+  catch (e) {
+    if (e.code === 'seat') return;
+    if (e.code === 'slow') { toast(t('netErr'), true); return; }
+    // 서버 배포 중이거나 연결이 끊겼으면 다시 붙은 뒤 한 번 더 보낸다
+    if (!retried && await recover()) return send(a, true);
+    if (ROOM) toast(t('netErr'), true);
+  }
 }
 const ME = () => G && G.me >= 0 ? G.me : 0;
 const isPlayer = () => G && G.me >= 0;
