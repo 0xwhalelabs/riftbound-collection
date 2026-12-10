@@ -318,7 +318,7 @@ html.native-cursor #whale-pointer{opacity:0}
 #sunbtn:hover,#sunbtn:focus-visible,#sunbtn.hint{border-color:rgba(255,255,255,.85)}
 #sunbtn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 #sunbtn.drag{cursor:grabbing;border-color:rgba(255,255,255,.95)}
-#sunbtn.hint{animation:sunhint 2.2s cubic-bezier(.45,0,.2,1) infinite}
+#sunbtn.hint{animation:sunhint 2.2s cubic-bezier(.45,0,.2,1) 4}
 @keyframes sunhint{0%,100%{transform:translate(-50%,-50%) scale(1) rotate(0deg)}50%{transform:translate(-50%,-50%) scale(1.13) rotate(40deg)}}
 #stage .lw>img:not(.wordmark){z-index:-10}
 #stage [data-id=s5] .tone-dark h2 em{color:var(--navy);background:var(--green);padding:0 .14em;border-radius:.14em}
@@ -338,15 +338,29 @@ html.native-cursor #whale-pointer{opacity:0}
 #wx button:hover{color:#fff}
 #wx button.on{background:var(--green);color:var(--navy)}
 #todbtn:focus-visible,#wx button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-@media (max-aspect-ratio:115/100){#skyctl{right:auto;left:14px;bottom:58px;flex-direction:column;align-items:flex-start;gap:6px;font-size:12px}}
+/* 쌓는 배치(휴대폰·폴드·작은 태블릿): 아래쪽에 한 줄로 */
+#stage.stack #skyctl{right:14px;bottom:17px;gap:6px;font-size:12px}
+#stage.stack #todbtn,#stage.stack #wx,#stage.stack #skiplinks{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,28,61,.9)}
+#stage.stack #todbtn{padding:.5em .8em .5em .6em}
+#stage.stack #todbtn span{display:inline-block;min-width:4.9em;text-align:left}
+#stage.stack #wx button{padding:.36em .62em}
+#stage.tight #skiplinks{display:none}
+#skiplinks .n{display:none} #stage.narrow #skiplinks .w{display:none} #stage.narrow #skiplinks .n{display:inline}
+@media (hover:none){#stage .grain{display:none}}
+@media (hover:none),(max-width:899px){.cmd-hint{display:none!important}}
 @media (prefers-reduced-motion:reduce){#sunbtn.hint{animation:none}}
 html[lang^=zh] #stage .copy h2,html[lang^=zh] #stage .ptag,html[lang^=zh] #coverline{font-family:"Paperlogy","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}
-@media (max-aspect-ratio:115/100){
-  #stage .copy{max-width:86vw;left:7vw!important;right:auto!important;top:max(84px,11vh)!important;text-align:left}
-  #stage .side-top{text-align:left} #stage .side-top .btns{justify-content:flex-start} #stage .side-top p{margin-left:0}
-  #stage .side-top h2{white-space:normal}
-  #stage .copy h2{font-size:clamp(28px,8.4vw,46px)} #stage .copy p{font-size:15.5px}
-  #coverbtns .opt{display:none}
+#stage.stack .copy{max-width:86vw;left:7vw!important;right:auto!important;top:max(84px,11vh)!important;text-align:left}
+#stage.stack:not(.narrow) .copy{max-width:min(50vw,430px)}
+#stage.stack .side-top{text-align:left} #stage.stack .side-top .btns{justify-content:flex-start} #stage.stack .side-top p{margin-left:0}
+#stage.stack .side-top h2{white-space:normal}
+#stage.stack .copy h2{font-size:clamp(28px,min(8.4vw,6.4vh),46px)} #stage.stack .copy p{font-size:15.5px}
+#stage.stack .copy::before{content:"";position:absolute;z-index:-1;inset:-14px -26px -18px;border-radius:40px;filter:blur(20px);pointer-events:none}
+#stage.stack .tone-dark::before{background:rgba(255,246,228,.5)} #stage.stack .tone-light::before{background:rgba(6,16,36,.46)}
+#stage.stack .tone-dark p{text-shadow:0 0 .5em rgba(255,248,234,.9)} #stage.stack .tone-light p{text-shadow:0 0 .5em rgba(7,16,31,.85)}
+#stage.stack #coverbtns .opt{display:none}
+#stage.stack #coverline{font-size:clamp(15px,4.2vw,21px);line-height:1.5}
+#stage.narrow #coverline b{display:table;margin:0 0 .4em}
 }
 @media (prefers-reduced-motion:reduce){#stage .btn{transition:none}}
 </style>
@@ -396,9 +410,9 @@ html[lang^=zh] #stage .copy h2,html[lang^=zh] #stage .ptag,html[lang^=zh] #cover
 <div id="stage">
   <!-- 1 표지: 새벽 강 -->
   <section class="scene" data-id="s1" data-tone="dark">
-    <div class="lw l-scene"><img alt="" data-tod="0" src="/img/landing/layers/s1_scene-2560.webp" srcset="/img/landing/layers/s1_scene-1280.webp 1280w, /img/landing/layers/s1_scene-2560.webp 2560w" sizes="120vw"><canvas id="ripples"></canvas><div id="skyglow"></div><div id="skymask"><div id="sun"></div><div id="moon"></div></div><button id="sunbtn" type="button" aria-label="해를 끌어 시간 바꾸기"></button><img class="wordmark" alt="WHALE 민물고래" src="/img/landing/whale-logo-navy.webp"></div>
-    <div class="lw l-mid"><img data-tod="0" alt="뗏목을 탄 민물고래와 포로" src="/img/landing/layers/s1_mid-2560.webp" srcset="/img/landing/layers/s1_mid-1280.webp 1280w, /img/landing/layers/s1_mid-2560.webp 2560w" sizes="120vw"></div>
-    <div class="lw l-near"><img alt="" src="/img/landing/layers/s1_near-2560.webp" srcset="/img/landing/layers/s1_near-1280.webp 1280w, /img/landing/layers/s1_near-2560.webp 2560w" sizes="120vw"></div>
+    <div class="lw l-scene"><img alt="" data-tod="0" src="/img/landing/layers/s1_scene-2560.webp" srcset="/img/landing/layers/s1_scene-1280.webp 1280w, /img/landing/layers/s1_scene-2560.webp 2560w" sizes="(max-width: 899px) 90vw, 120vw"><canvas id="ripples"></canvas><div id="skyglow"></div><div id="skymask"><div id="sun"></div><div id="moon"></div></div><button id="sunbtn" type="button" aria-label="해를 끌어 시간 바꾸기"></button><img class="wordmark" alt="WHALE 민물고래" src="/img/landing/whale-logo-navy.webp"></div>
+    <div class="lw l-mid"><img data-tod="0" alt="뗏목을 탄 민물고래와 포로" src="/img/landing/layers/s1_mid-2560.webp" srcset="/img/landing/layers/s1_mid-1280.webp 1280w, /img/landing/layers/s1_mid-2560.webp 2560w" sizes="(max-width: 899px) 90vw, 120vw"></div>
+    <div class="lw l-near"><img alt="" src="/img/landing/layers/s1_near-2560.webp" srcset="/img/landing/layers/s1_near-1280.webp 1280w, /img/landing/layers/s1_near-2560.webp 2560w" sizes="(max-width: 899px) 90vw, 120vw"></div>
     <div id="coverline"><b>리프트바운드 한국 소식통</b>소식부터 도감, 대결까지 민물고래</div>
     <div id="raftgrab" aria-hidden="true"></div>
     <div id="coverbtns">
@@ -411,9 +425,9 @@ html[lang^=zh] #stage .copy h2,html[lang^=zh] #stage .ptag,html[lang^=zh] #cover
 
   <!-- 2 소식: 강가 마을 -->
   <section class="scene" data-id="s2" data-tone="dark">
-    <div class="lw l-scene"><img alt="" data-src="/img/landing/layers/s2_scene-2560.webp" data-srcset="/img/landing/layers/s2_scene-1280.webp 1280w, /img/landing/layers/s2_scene-2560.webp 2560w" sizes="120vw"></div>
-    <div class="lw l-mid"><img alt="부두에서 티모와 카드 게임을 하는 민물고래" data-src="/img/landing/layers/s2_mid-2560.webp" data-srcset="/img/landing/layers/s2_mid-1280.webp 1280w, /img/landing/layers/s2_mid-2560.webp 2560w" sizes="120vw"></div>
-    <div class="lw l-near"><img alt="" data-src="/img/landing/layers/s2_near-2560.webp" data-srcset="/img/landing/layers/s2_near-1280.webp 1280w, /img/landing/layers/s2_near-2560.webp 2560w" sizes="120vw"></div>
+    <div class="lw l-scene"><img alt="" data-src="/img/landing/layers/s2_scene-2560.webp" data-srcset="/img/landing/layers/s2_scene-1280.webp 1280w, /img/landing/layers/s2_scene-2560.webp 2560w" sizes="(max-width: 899px) 90vw, 120vw"></div>
+    <div class="lw l-mid"><img alt="부두에서 티모와 카드 게임을 하는 민물고래" data-src="/img/landing/layers/s2_mid-2560.webp" data-srcset="/img/landing/layers/s2_mid-1280.webp 1280w, /img/landing/layers/s2_mid-2560.webp 2560w" sizes="(max-width: 899px) 90vw, 120vw"></div>
+    <div class="lw l-near"><img alt="" data-src="/img/landing/layers/s2_near-2560.webp" data-srcset="/img/landing/layers/s2_near-1280.webp 1280w, /img/landing/layers/s2_near-2560.webp 2560w" sizes="(max-width: 899px) 90vw, 120vw"></div>
     <div class="copy side-left tone-dark">
       <span class="ptag">소식</span>
       <h2>소식은 제일 먼저,<br><em>제일 쉽게</em></h2>
@@ -424,7 +438,7 @@ html[lang^=zh] #stage .copy h2,html[lang^=zh] #stage .ptag,html[lang^=zh] #cover
 
   <!-- 3 도감: 호수 속 -->
   <section class="scene" data-id="s3" data-tone="light">
-    <div class="lw l-scene"><img alt="" data-src="/img/landing/layers/s3_scene-2560.webp" data-srcset="/img/landing/layers/s3_scene-1280.webp 1280w, /img/landing/layers/s3_scene-2560.webp 2560w" sizes="120vw"><div class="rays"></div></div>
+    <div class="lw l-scene"><img alt="" data-src="/img/landing/layers/s3_scene-2560.webp" data-srcset="/img/landing/layers/s3_scene-1280.webp 1280w, /img/landing/layers/s3_scene-2560.webp 2560w" sizes="(max-width: 899px) 90vw, 120vw"><div class="rays"></div></div>
     <div class="lw l-cards">
       <div class="fcard" style="left:49%;top:78%" data-r="-9" data-s="1.0"><img alt="아리 카드" data-src="/img/landing/cards/ahri.webp"></div>
       <div class="fcard" style="left:66%;top:75%" data-r="6" data-s="1.35"><img alt="티모 카드" data-src="/img/landing/cards/teemo.webp"></div>
@@ -432,8 +446,8 @@ html[lang^=zh] #stage .copy h2,html[lang^=zh] #stage .ptag,html[lang^=zh] #cover
       <div class="fcard" style="left:84%;top:7%" data-r="-15" data-s="1.6"><img alt="징크스 카드" data-src="/img/landing/cards/jinx.webp"></div>
       <div class="fcard" style="left:45%;top:8%" data-r="10" data-s="1.15"><img alt="피즈 카드" data-src="/img/landing/cards/fizz.webp"></div>
     </div>
-    <div class="lw l-mid"><img alt="피즈와 함께 헤엄치는 민물고래" data-src="/img/landing/layers/s3_mid-2560.webp" data-srcset="/img/landing/layers/s3_mid-1280.webp 1280w, /img/landing/layers/s3_mid-2560.webp 2560w" sizes="120vw"></div>
-    <div class="lw l-near"><img alt="" data-src="/img/landing/layers/s3_near-2560.webp" data-srcset="/img/landing/layers/s3_near-1280.webp 1280w, /img/landing/layers/s3_near-2560.webp 2560w" sizes="120vw"></div>
+    <div class="lw l-mid"><img alt="피즈와 함께 헤엄치는 민물고래" data-src="/img/landing/layers/s3_mid-2560.webp" data-srcset="/img/landing/layers/s3_mid-1280.webp 1280w, /img/landing/layers/s3_mid-2560.webp 2560w" sizes="(max-width: 899px) 90vw, 120vw"></div>
+    <div class="lw l-near"><img alt="" data-src="/img/landing/layers/s3_near-2560.webp" data-srcset="/img/landing/layers/s3_near-1280.webp 1280w, /img/landing/layers/s3_near-2560.webp 2560w" sizes="(max-width: 899px) 90vw, 120vw"></div>
     <div class="copy side-right tone-light">
       <span class="ptag">카드 도감</span>
       <h2>모은 카드,<br><em>한눈에</em> 건져 올려요</h2>
@@ -444,9 +458,9 @@ html[lang^=zh] #stage .copy h2,html[lang^=zh] #stage .ptag,html[lang^=zh] #cover
 
   <!-- 4 대결: 노을 절벽 -->
   <section class="scene" data-id="s4" data-tone="dark">
-    <div class="lw l-scene"><img alt="" data-src="/img/landing/layers/s4_scene-2560.webp" data-srcset="/img/landing/layers/s4_scene-1280.webp 1280w, /img/landing/layers/s4_scene-2560.webp 2560w" sizes="120vw"></div>
-    <div class="lw l-mid"><img alt="아리와 카드 대결을 하는 민물고래, 지켜보는 야스오" data-src="/img/landing/layers/s4_mid-2560.webp" data-srcset="/img/landing/layers/s4_mid-1280.webp 1280w, /img/landing/layers/s4_mid-2560.webp 2560w" sizes="120vw"></div>
-    <div class="lw l-near"><img alt="" data-src="/img/landing/layers/s4_near-2560.webp" data-srcset="/img/landing/layers/s4_near-1280.webp 1280w, /img/landing/layers/s4_near-2560.webp 2560w" sizes="120vw"></div>
+    <div class="lw l-scene"><img alt="" data-src="/img/landing/layers/s4_scene-2560.webp" data-srcset="/img/landing/layers/s4_scene-1280.webp 1280w, /img/landing/layers/s4_scene-2560.webp 2560w" sizes="(max-width: 899px) 90vw, 120vw"></div>
+    <div class="lw l-mid"><img alt="아리와 카드 대결을 하는 민물고래, 지켜보는 야스오" data-src="/img/landing/layers/s4_mid-2560.webp" data-srcset="/img/landing/layers/s4_mid-1280.webp 1280w, /img/landing/layers/s4_mid-2560.webp 2560w" sizes="(max-width: 899px) 90vw, 120vw"></div>
+    <div class="lw l-near"><img alt="" data-src="/img/landing/layers/s4_near-2560.webp" data-srcset="/img/landing/layers/s4_near-1280.webp 1280w, /img/landing/layers/s4_near-2560.webp 2560w" sizes="(max-width: 899px) 90vw, 120vw"></div>
     <div class="copy side-left tone-dark">
       <span class="ptag">덱 · 대결</span>
       <h2>덱을 짜고,<br><em>바로 한 판</em></h2>
@@ -457,9 +471,9 @@ html[lang^=zh] #stage .copy h2,html[lang^=zh] #stage .ptag,html[lang^=zh] #cover
 
   <!-- 5 마무리: 별밤 호수 -->
   <section class="scene" data-id="s5" data-tone="light">
-    <div class="lw l-scene"><img alt="" data-src="/img/landing/layers/s5_scene-2560.webp" data-srcset="/img/landing/layers/s5_scene-1280.webp 1280w, /img/landing/layers/s5_scene-2560.webp 2560w" sizes="120vw"></div>
-    <div class="lw l-mid"><div class="glow"></div><img alt="모닥불에 둘러앉은 민물고래와 티모, 아리, 징크스, 포로" data-src="/img/landing/layers/s5_mid-2560.webp" data-srcset="/img/landing/layers/s5_mid-1280.webp 1280w, /img/landing/layers/s5_mid-2560.webp 2560w" sizes="120vw"></div>
-    <div class="lw l-near"><img alt="" data-src="/img/landing/layers/s5_near-2560.webp" data-srcset="/img/landing/layers/s5_near-1280.webp 1280w, /img/landing/layers/s5_near-2560.webp 2560w" sizes="120vw"></div>
+    <div class="lw l-scene"><img alt="" data-src="/img/landing/layers/s5_scene-2560.webp" data-srcset="/img/landing/layers/s5_scene-1280.webp 1280w, /img/landing/layers/s5_scene-2560.webp 2560w" sizes="(max-width: 899px) 90vw, 120vw"></div>
+    <div class="lw l-mid"><div class="glow"></div><img alt="모닥불에 둘러앉은 민물고래와 티모, 아리, 징크스, 포로" data-src="/img/landing/layers/s5_mid-2560.webp" data-srcset="/img/landing/layers/s5_mid-1280.webp 1280w, /img/landing/layers/s5_mid-2560.webp 2560w" sizes="(max-width: 899px) 90vw, 120vw"></div>
+    <div class="lw l-near"><img alt="" data-src="/img/landing/layers/s5_near-2560.webp" data-srcset="/img/landing/layers/s5_near-1280.webp 1280w, /img/landing/layers/s5_near-2560.webp 2560w" sizes="(max-width: 899px) 90vw, 120vw"></div>
     <div class="copy side-top tone-light">
       <span class="ptag">같이 놀아요</span>
       <h2>오늘도 <em>민물고래</em>랑 한 판 어때요</h2>
@@ -468,7 +482,7 @@ html[lang^=zh] #stage .copy h2,html[lang^=zh] #stage .ptag,html[lang^=zh] #cover
     </div>
   </section>
   <canvas id="wxfx" aria-hidden="true"></canvas>
-  <a id="skiplinks" href="#links">링크 모음 ↓</a>
+  <a id="skiplinks" href="#links"><span class="w">링크 모음</span><span class="n">링크</span> ↓</a>
   <div id="skyctl">
     <div id="wx" role="group" aria-label="날씨"><button type="button" data-w="0" class="on">맑음</button><button type="button" data-w="1">비</button><button type="button" data-w="2">눈</button></div>
     <button id="todbtn" type="button"><i></i><span></span></button>
@@ -492,7 +506,7 @@ var CFG = {
   s2:{fx:.80, pfx:.30, bb:[.292,.204,1,1],    midScale:.70, org:"100% 100%", pk:1.02, py:1.0},
   s3:{fx:.20, pfx:.72, bb:[.063,.102,.672,.936], midScale:.70, org:"8% 55%", pk:1.02, py:.88},
   s4:{fx:.85, pfx:.22, bb:[.242,.054,1,1],    midScale:.72, org:"100% 100%", pk:1.02, py:1.0},
-  s5:{fx:.50, pfx:.50, bb:[0,.224,1,1],       midScale:.78, org:"50% 100%", pk:1.45, py:1.0}
+  s5:{fx:.50, pfx:.50, bb:[0,.224,1,1],       midScale:.78, org:"50% 100%", pk:1.22, py:1.0}
 };
 var T0 = .70, OV = 1.10, N = 5, WM_TOP = .12, WM_W = .46, WM_AR = 3.45;
 // every scene exists in four lights (dawn, noon, sunset, night); B = the light its first drawing was made in
@@ -523,8 +537,15 @@ var sun = document.getElementById("sun"), moon = document.getElementById("moon")
     sunbtn = document.getElementById("sunbtn"), todbtn = document.getElementById("todbtn"), todT = todbtn.querySelector("span"),
     wxBtns = [].slice.call(document.querySelectorAll("#wx button")), raftgrab = document.getElementById("raftgrab"),
     rpC = document.getElementById("ripples"), fxC = document.getElementById("wxfx");
-var VW = 1, VH = 1, PORTRAIT = false, px = 0, py = 0, tpx = 0, tpy = 0, lastI = -1, lastNow = 0, LK = 0;
+var VW = 1, VH = 1, LH = 1, SH = 1, PORTRAIT = false, NARROW = false, px = 0, py = 0, tpx = 0, tpy = 0, lastI = -1, lastNow = 0, LK = 0;
 var R = {left:0, top:0, width:1, height:1};       // the cover plate on the screen
+// phones: the browser bar comes and goes. Sizes come from the largest (lvh) and smallest (svh) viewport, which never change,
+// so nothing rescales while scrolling; only bottom-anchored things follow the bar.
+var probeL = document.createElement("div"), probeS = document.createElement("div"), sizeK = "";
+probeL.style.cssText = "position:absolute;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none";
+probeS.style.cssText = "position:absolute;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none";
+hero.appendChild(probeL); hero.appendChild(probeS);
+function sizeKey(){ return stage.clientWidth + "|" + probeL.offsetHeight + "|" + probeS.offsetHeight; }
 
 function clamp(v,a,b){return v<a?a:v>b?b:v}
 function sineIO(t){return .5-.5*Math.cos(Math.PI*t)}
@@ -537,10 +558,12 @@ var seed = 20261210; function rnd(){ seed = (seed * 1664525 + 1013904223) >>> 0;
 
 // scenes 2-5 load only when the reader gets near them
 function ensure(k){
-  var s = scenes[k]; if (!s || s.loaded) return; s.loaded = true;
+  var s = scenes[k]; if (!s || (s.loaded && (PORTRAIT || s.nearIn))) return;
+  s.loaded = true; if (!PORTRAIT) s.nearIn = true;
   [].forEach.call(s.el.querySelectorAll("img[data-src]"), function(im){
+    if (PORTRAIT && im.parentNode === s.near) return;        // the front layer is not shown on stacked layouts
     if (im.dataset.srcset) im.srcset = im.dataset.srcset;
-    im.src = im.dataset.src;
+    im.src = im.dataset.src; im.removeAttribute("data-src");
   });
 }
 // one more light (or weather) of a scene: plate + characters, shown only once both are decoded
@@ -550,7 +573,7 @@ function need(s, k){
   [["scene", s.scene, s.pl], ["mid", s.mid, s.ml]].forEach(function(a){
     var im = new Image(), u = LP + s.id + "_" + a[0] + "_" + SLOT[k];
     im.alt = ""; im.className = "tod"; im.style.zIndex = k - 10; im.style.opacity = 0;
-    im.sizes = "120vw"; im.srcset = u + "-1280.webp 1280w, " + u + "-2560.webp 2560w"; im.src = u + "-2560.webp";
+    im.sizes = "(max-width: 899px) 90vw, 120vw"; im.srcset = u + "-1280.webp 1280w, " + u + "-2560.webp 2560w"; im.src = u + "-2560.webp";
     a[2][k] = im; a[1].appendChild(im);
     (im.decode ? im.decode() : Promise.resolve()).then(done, function(){});
   });
@@ -573,7 +596,7 @@ function label(){
   var h = clockOf(tau), m = Math.round((h % 1) * 6) * 10, H = Math.floor(h); if (m === 60){ m = 0; H += 1; } H %= 24;
   var pm = H >= 12, h12 = H % 12 || 12, mm = (m < 10 ? "0" : "") + m;
   var t = LK === 1 ? h12 + ":" + mm + (pm ? " PM" : " AM") : LK === 2 ? (pm ? "下午 " : "上午 ") + h12 + ":" + mm : (pm ? "오후 " : "오전 ") + h12 + ":" + mm;
-  todT.textContent = t + (!touched && onCover ? " · " + ["해를 끌어 보세요", "Drag the sun", "拖动太阳试试"][LK] : "");
+  todT.textContent = t + (!touched && onCover && !PORTRAIT && VW >= 1200 ? " · " + ["해를 끌어 보세요", "Drag the sun", "拖动太阳试试"][LK] : "");
   todbtn.setAttribute("aria-label", ["시간 바꾸기, 지금 ", "Change the time of day, now ", "切换时间，现在 "][LK] + t);
   todbtn.classList.toggle("night", orbit(thetaOf(tau))[2] < 0);
   sunbtn.setAttribute("aria-label", ["해를 끌어 시간 바꾸기", "Drag the sun to change the time of day", "拖动太阳改变时间"][LK]);
@@ -700,13 +723,19 @@ function ring(x, y, size, str, life){ if (rings.length > 90) rings.shift(); ring
 function onWater(x, y){ return y > .575 && y < 1 && Math.abs(x - .5) < .1 + (y - .575) * 1.15; }
 function plateXY(e){ var r = S1.scene.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
 raftgrab.addEventListener("pointerdown", function(e){
-  raft.drag = {x0:e.clientX, r0:raft.to};
-  try { raftgrab.setPointerCapture(e.pointerId); } catch(_){}
-  raftgrab.classList.add("drag");
+  raft.drag = {x0:e.clientX, y0:e.clientY, r0:raft.to, on:e.pointerType !== "touch", id:e.pointerId};
+  if (raft.drag.on) raftGo();
 });
+function raftGo(){ try { raftgrab.setPointerCapture(raft.drag.id); } catch(_){} raftgrab.classList.add("drag"); }
 raftgrab.addEventListener("pointermove", function(e){
-  if (!raft.drag) return;
-  raft.to = clamp(raft.drag.r0 + e.clientX - raft.drag.x0, -raft.max, raft.max);
+  var d = raft.drag; if (!d) return;
+  var dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+  if (!d.on){                                  // a finger: wait until it clearly goes sideways, so scrolling past never nudges the raft
+    if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)){ raft.drag = null; return; }
+    if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    d.on = true; d.x0 = e.clientX; dx = 0; raftGo();
+  }
+  raft.to = clamp(d.r0 + dx, -raft.max, raft.max);
   if (REDUCED){ raft.x = raft.to; render(); }
 });
 function raftEnd(){ raft.drag = null; raftgrab.classList.remove("drag"); }
@@ -717,6 +746,7 @@ S1.el.addEventListener("pointerdown", function(e){
   var p = plateXY(e); if (onWater(p[0], p[1])){ ring(p[0], p[1], .075, .95, 2.6); ring(p[0], p[1], .04, .7, 1.7); }
 });
 function raftTick(dt, time){
+  raft.cy = ((raft.wb >= 0 ? VH - raft.wb : raft.wy) - R.top) / R.height;
   if (REDUCED){ raft.x = raft.to; return 0; }
   raft.v += ((raft.to - raft.x) * 38 - raft.v * 8.5) * dt; raft.x += raft.v * dt;
   var sp = Math.abs(raft.v), dir = raft.v > 0 ? 1 : -1, cx = raft.cx + raft.x / R.width;
@@ -790,59 +820,88 @@ function drawWeather(time, alpha){
 }
 
 // ================= layout + per-frame =================
+function textRect(el){ return {l:el.offsetLeft, t:el.offsetTop, r:el.offsetLeft + el.offsetWidth, b:el.offsetTop + el.offsetHeight}; }
 function layout(){
-  VW = stage.clientWidth; VH = stage.clientHeight; PORTRAIT = VW / VH < 1.15;
+  VW = stage.clientWidth; VH = stage.clientHeight; sizeK = sizeKey();
+  LH = Math.max(probeL.offsetHeight || 0, VH); SH = Math.min(probeS.offsetHeight || VH, VH);
+  // stacked = words on top, characters below (phones, folded and unfolded foldables, small tablets); otherwise words beside the picture
+  PORTRAIT = VW / LH < 1.5 || (VW < 900 && LH >= 480); NARROW = PORTRAIT && VW < 560;
+  stage.classList.toggle("stack", PORTRAIT); stage.classList.toggle("narrow", NARROW);
   scenes.forEach(function(s, k){
-    var c = s.cfg;
-    var bw = Math.max(VW, VH * 16/9) * OV, bh = bw * 9/16;
-    var fx = PORTRAIT ? c.pfx : c.fx;
-    var cx = (VW - bw) * fx, cy = (VH - bh) * .5;
-    if (k === 0) R = {left:cx, top:cy, width:bw, height:bh};
-    box(s.scene, cx, cy, bw, bh);
-    if (s.cards) box(s.cards, cx, cy, bw, bh);
-    if (!PORTRAIT){
-      box(s.mid, cx, cy, bw, bh); box(s.near, cx, cy, bw, bh);
-      s.mid.style.transformOrigin = c.org; s.near.style.display = "";
-      s.base = c.midScale; s.mb = null;
-    } else {
-      // characters get their own box: fit the bbox to the viewport width, sit on the bottom edge
-      var b = c.bb, bbW = b[2]-b[0], bbH = b[3]-b[1];
-      var w = Math.min(VW * c.pk / bbW, VH * .50 / (bbH * 9/16));
-      var h = w * 9/16;
-      s.mb = {l:VW/2 - (b[0] + bbW/2) * w, t:VH * c.py - b[3] * h, w:w, h:h};
-      box(s.mid, s.mb.l, s.mb.t, w, h);
-      s.mid.style.transformOrigin = ((b[0]+bbW/2)*100)+"% "+(b[3]*100)+"%";
-      s.near.style.display = "none"; s.base = 1;
-      if (s.cards){ var cw = VW * 2.3; box(s.cards, VW*.5 - cw*.62, VH*.36, cw, cw*9/16); }
-    }
+    var c = s.cfg, bw = Math.max(VW, LH * 16/9) * OV, bh = bw * 9/16;
+    s.pr = {left:(VW - bw) * (PORTRAIT ? c.pfx : c.fx), top:(LH - bh) * .5, width:bw, height:bh};
+    if (k === 0) R = s.pr;
+    box(s.scene, s.pr.left, s.pr.top, bw, bh);
+    if (s.cards) box(s.cards, s.pr.left, s.pr.top, bw, bh);
   });
+  var cover = null;
   if (PORTRAIT){
-    var wt = Math.max(VH * .12, 78), ww = VW * .86, wh = ww / WM_AR;
-    wordmark.style.left = ((VW*.07 - R.left) / R.width * 100) + "%";
+    var wl = VW * .07, ww = Math.min(VW * .86, 460), wh = ww / WM_AR, wt = Math.max(LH * .115, 80);
+    wordmark.style.left = ((wl - R.left) / R.width * 100) + "%";
     wordmark.style.top = ((wt - R.top) / R.height * 100) + "%";
     wordmark.style.width = (ww / R.width * 100) + "%";
-    coverline.style.top = (wt + wh + 14) + "px";
+    coverline.style.top = (wt + wh + 16) + "px";
     coverline.style.whiteSpace = "normal"; coverline.style.width = "86vw"; coverline.style.textAlign = "left";
     coverbtns.style.bottom = "auto"; coverbtns.style.left = "7vw"; coverbtns.style.justifyContent = "flex-start";
-    coverbtns.style.top = (wt + wh + 14 + coverline.offsetHeight + 16) + "px";
+    var bt = wt + wh + 16 + coverline.offsetHeight + 16;
+    coverbtns.style.top = bt + "px";
+    var rg = document.createRange(); rg.selectNodeContents(coverline);
+    cover = {l:wl, t:wt, r:wl + Math.max(ww, coverbtns.offsetWidth, rg.getBoundingClientRect().width), b:bt + coverbtns.offsetHeight};
   } else {
     wordmark.style.left = ""; wordmark.style.top = ""; wordmark.style.width = "";
-    coverline.style.top = (R.top + R.height * (WM_TOP + WM_W * 16/9 / WM_AR) + VH*.012) + "px";
+    coverline.style.top = (R.top + R.height * (WM_TOP + WM_W * 16/9 / WM_AR) + LH*.012) + "px";
     coverline.style.whiteSpace = ""; coverline.style.width = ""; coverline.style.textAlign = "";
     coverbtns.style.bottom = ""; coverbtns.style.left = ""; coverbtns.style.top = ""; coverbtns.style.justifyContent = "";
   }
+  scenes.forEach(function(s, k){
+    var c = s.cfg, P = s.pr;
+    if (!PORTRAIT){
+      box(s.mid, P.left, P.top, P.width, P.height); box(s.near, P.left, P.top, P.width, P.height);
+      s.mid.style.bottom = ""; s.mid.style.transformOrigin = c.org; s.near.style.display = "";
+      s.base = c.midScale; s.mb = null; return;
+    }
+    // the characters get their own box, fitted into what the words leave free: under them, or beside them when that is roomier
+    var b = c.bb, bbW = b[2] - b[0], bbH = b[3] - b[1], rc = k ? textRect(s.copy) : cover, floor = SH * c.py;
+    var w = Math.min(VW * c.pk / bbW, Math.max(floor - rc.b - 12, SH * .22) / (bbH * 9/16));
+    var l = VW / 2 - (b[0] + bbW / 2) * w, beside = false;
+    if (!NARROW){
+      var wB = Math.min((VW - rc.r - 18) * (b[2] > .99 ? 1.08 : 1) / bbW, (floor - 78) / (bbH * 9/16));
+      if (wB > w * 1.08){ w = wB; l = rc.r + 18 - b[0] * w; beside = true; }
+    }
+    var h = w * 9/16;
+    s.mb = {l:l, w:w, h:h, beside:beside};
+    s.mid.style.left = l + "px"; s.mid.style.width = w + "px"; s.mid.style.height = h + "px"; s.mid.style.top = "auto";
+    s.mid.style.bottom = "calc(" + ((1 - c.py) * 100).toFixed(2) + "% - " + ((1 - b[3]) * h).toFixed(1) + "px)";      // rides the bottom edge as the browser bar moves
+    s.mid.style.transformOrigin = ((b[0] + bbW / 2) * 100) + "% " + (b[3] * 100) + "%";
+    s.near.style.display = "none"; s.base = 1;
+    if (s.cards){ var cw = Math.min(VW * 2.3, 1150), ch = cw * 9/16; box(s.cards, VW * .5 - cw * .62, Math.max(LH * .36, rc.b + 10 - .07 * ch), cw, ch); }
+  });
   // the sun's ellipse is laid out on the screen, then kept in plate coordinates so it rides the parallax with the picture
-  var e = PORTRAIT ? {x:.5 * VW, y:.565 * VH, rx:.36 * VW, ry:.14 * VH} : {x:.5 * VW, y:.60 * VH, rx:.41 * VW, ry:.46 * VH};
+  var e;
+  if (PORTRAIT){
+    var m = S1.mb, sb = S1.cfg.bb, bh2 = (sb[3] - sb[1]) * m.h, ccx = m.l + (sb[0] + sb[2]) / 2 * m.w;
+    var topY = m.beside ? 132 : cover.b + 54, hy = Math.max(topY + 46, SH - bh2 * .62);       // top of the arc clears the buttons; it sets behind the whale's shoulders
+    e = {x:ccx, y:hy, rx:Math.max(60, Math.min(VW * .36, (VW - 46 - ccx) / .79, (ccx - 46) / .82)), ry:hy - topY};
+  } else e = {x:.5 * VW, y:.60 * LH, rx:.41 * VW, ry:.46 * LH};
   O = {cx:(e.x - R.left) / R.width, cy:(e.y - R.top) / R.height, rx:e.rx / R.width, ry:e.ry / R.height};
-  // the raft: where its waterline is on the plate, and the handle over the whale
-  var sc = S1.cfg.midScale, m = S1.mb || {l:R.left + R.width * (.5 - .5 * sc), t:R.top + R.height * (1 - sc), w:R.width * sc, h:R.height * sc};
-  raft.cx = (m.l + .5 * m.w - R.left) / R.width; raft.cy = (m.t + .86 * m.h - R.top) / R.height; raft.hw = .27 * m.w / R.width;
-  raft.max = PORTRAIT ? VW * .11 : VW * .22; raft.to = clamp(raft.to, -raft.max, raft.max);
-  box(raftgrab, m.l + .22 * m.w, m.t + .2 * m.h, .6 * m.w, Math.max(40, VH - (m.t + .2 * m.h)));
+  // the raft: its waterline on the plate, and the handle over the whale
+  var mb = S1.mb;
+  if (mb){
+    raft.cx = (mb.l + .5 * mb.w - R.left) / R.width; raft.hw = .27 * mb.w / R.width; raft.wb = .14 * mb.h; raft.max = NARROW ? VW * .11 : VW * .14;
+    raftgrab.style.left = (mb.l + .22 * mb.w) + "px"; raftgrab.style.width = (.6 * mb.w) + "px"; raftgrab.style.height = (.8 * mb.h) + "px";
+    raftgrab.style.top = "auto"; raftgrab.style.bottom = "0";
+  } else {
+    var sc = S1.cfg.midScale, mw = R.width * sc, mh = R.height * sc, ml = R.left + R.width * (.5 - .5 * sc), mt = R.top + R.height * (1 - sc);
+    raft.cx = (ml + .5 * mw - R.left) / R.width; raft.hw = .27 * mw / R.width; raft.wb = -1; raft.wy = mt + .86 * mh; raft.max = VW * .22;
+    box(raftgrab, ml + .22 * mw, mt + .2 * mh, .6 * mw, Math.max(40, LH - (mt + .2 * mh))); raftgrab.style.bottom = "";
+  }
+  raft.to = clamp(raft.to, -raft.max, raft.max);
   var rw = Math.min(1100, Math.round(R.width * .6)); rpC.width = rw; rpC.height = Math.round(rw * R.height * .5 / R.width);
-  var dpr = Math.min(window.devicePixelRatio || 1, 1.5); fxC.width = Math.round(VW * dpr); fxC.height = Math.round(VH * dpr); fxClean = false;
-  skyKey = ""; scenes.forEach(function(s){ s.key = ""; });
-  render();
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5); fxC.width = Math.round(VW * dpr); fxC.height = Math.round(LH * dpr); fxClean = false;
+  skyKey = ""; scenes.forEach(function(s, k){ s.key = ""; if (!PORTRAIT && s.loaded) ensure(k); });
+  render();  // the bottom row on very narrow screens: when the weather pill would touch the links pill, the links pill steps aside
+  stage.classList.remove("tight");
+  if (NARROW && wxBtns[0].parentNode.getBoundingClientRect().left < document.getElementById("skiplinks").getBoundingClientRect().right + 8) stage.classList.add("tight");
 }
 
 function progress(){
@@ -853,6 +912,7 @@ function progress(){
 
 function render(){
   var now = performance.now(), dt = clamp((now - lastNow) / 1000, 0, .05); lastNow = now;
+  VH = stage.clientHeight || VH;
   var p = progress(), time = REDUCED ? 0 : now / 1000;
   var f = p * (N - (1 - T0));                  // the last scene ends on its hold
   var i = Math.min(N - 1, Math.floor(f)), u = f - i;
@@ -861,7 +921,7 @@ function render(){
   if (i !== lastI){ ensure(i); ensure(i + 1); ensure(i + 2); lastI = i; }
   px += (tpx - px) * .08; py += (tpy - py) * .08;
   var mpx = (PORTRAIT || REDUCED) ? 0 : px, mpy = (PORTRAIT || REDUCED) ? 0 : py;
-  var H = VH;
+  var H = LH;
   var cov = i === 0 && t < .5; if (cov !== onCover){ onCover = cov; skyKey = ""; }
   skyTick(dt);
   var tilt = raftTick(dt, time);
@@ -942,7 +1002,7 @@ var T = [
  ["[data-id=s5] p", "유튜브와 인스타그램에서 매일 리프트바운드 이야기를 나눠요.", "We talk Riftbound every day on YouTube and Instagram.", "每天在 YouTube 和 Instagram 聊符文战场。"],
  ["[data-id=s5] .btn:nth-of-type(1)", "유튜브 구독", "Subscribe on YouTube", "订阅 YouTube"],
  ["[data-id=s5] .btn:nth-of-type(2)", "인스타그램 팔로우", "Follow on Instagram", "关注 Instagram"],
- ["#skiplinks", "링크 모음 ↓", "All links ↓", "链接合集 ↓"],
+ ["#skiplinks", "<span class=\"w\">링크 모음</span><span class=\"n\">링크</span> ↓", "<span class=\"w\">All links</span><span class=\"n\">Links</span> ↓", "<span class=\"w\">链接合集</span><span class=\"n\">链接</span> ↓"],
  ["#wx button:nth-child(1)", "맑음", "Clear", "晴"],
  ["#wx button:nth-child(2)", "비", "Rain", "雨"],
  ["#wx button:nth-child(3)", "눈", "Snow", "雪"]
@@ -968,7 +1028,7 @@ window.__heroSky = {                 // test hooks
   state: function(){ return {tau:tau, rain:rain, snow:snow, raft:raft.x, rings:rings.length, ready:scenes.map(function(s){ return s.ready.map(function(v){ return v ? 1 : 0; }).join(""); })}; }
 };
 
-addEventListener("resize", layout);
+addEventListener("resize", function(){ if (sizeKey() !== sizeK) layout(); else if (REDUCED) render(); });      // the browser bar sliding away is not a new layout
 addEventListener("scroll", function(){ if (REDUCED) render(); }, {passive:true});
 if (matchMedia("(pointer: fine)").matches) addEventListener("pointermove", function(e){
   tpx = e.clientX / innerWidth - .5; tpy = e.clientY / innerHeight - .5;
