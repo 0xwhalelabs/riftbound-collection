@@ -253,6 +253,8 @@ button:disabled { cursor: default; opacity: .45; }
 .prac { position: fixed; inset: 0; z-index: 450; display: none; flex-direction: column; background: radial-gradient(1200px 600px at 50% 120%, rgba(240,192,64,.08), transparent 60%), #070a11; }
 .prac.show { display: flex; animation: fade .25s; }
 .pr-top { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.pr-back { height: 36px; padding: 0 12px 0 8px; gap: 4px; font-weight: 750; }
+.pr-back svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .pr-top h2 { font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
 .pr-top .dn { color: var(--text-3); font-size: 13px; }
 .pr-top .sp { margin-left: auto; display: flex; gap: 8px; align-items: center; }
@@ -391,7 +393,7 @@ footer.foot { border-top: 1px solid var(--line); padding: 22px 0 40px; color: va
         <div class="seg sub" id="poolTabs">
           <button data-pool="legend" id="tabLegend">전설</button>
           <button data-pool="champion" id="tabChamp">챔피언</button>
-          <button data-pool="main" id="tabMain">본 덱 카드</button>
+          <button data-pool="main" id="tabMain">주 덱 카드</button>
           <button data-pool="battlefield" id="tabBf">전장</button>
         </div>
         <div class="pool-search"><svg class="ico sm"><use href="#i-search"/></svg><input id="poolSearch" type="search" autocomplete="off" enterkeyhint="search"></div>
@@ -426,6 +428,7 @@ window.LANG = UI === 'ko' ? 'ko' : 'en';   // 로그인 창 언어
 document.documentElement.lang = UI === 'zh' ? 'zh-CN' : UI;
 </script>
 <script src="/auth-widget.js"></script>
+<script src="/back-nav.js"></script>
 <script>
 'use strict';
 // ================= 문구 =================
@@ -433,17 +436,17 @@ const STR = {
   ko: {
     brand: '덱 빌더', navCollection: '카드 도감', navDeck: '덱 빌더', navBattle: '대결', battle: '이 덱으로 대결', navFortune: '오늘의 카드 운세', navT1: 'T1 한국판 시리얼',
     envKr: '한국 환경', envGlobal: '글로벌 환경', myDecks: '내 덱', newDeck: '새 덱', share: '링크 복사', text: '텍스트', import: '가져오기', practice: '드로우 연습',
-    tabLegend: '전설', tabChamp: '챔피언', tabMain: '본 덱 카드', tabBf: '전장', search: '카드 이름 검색',
+    tabLegend: '전설', tabChamp: '챔피언', tabMain: '주 덱 카드', tabBf: '전장', search: '카드 이름 검색',
     all: '전체', unit: '유닛', spell: '주문', gear: '장비', signature: '시그니처', champion: '챔피언',
-    ownedOnly: '보유 카드만', target: '넣을 곳', toMain: '본 덱', toSide: '사이드보드',
+    ownedOnly: '보유 카드만', target: '넣을 곳', toMain: '주 덱', toSide: '사이드보드',
     hLegend: '전설을 고르세요', sLegend: '전설의 두 도메인이 덱에 넣을 수 있는 카드를 정해요.',
-    hChamp: '선택 챔피언을 고르세요', sChamp: '전설과 같은 챔피언의 챔피언 유닛만 고를 수 있어요. 게임 시작 때 챔피언 구역에 놓여요.',
-    hMain: '본 덱 카드', sMain: '클릭해서 넣고, 우클릭이나 − 로 빼요.', hBf: '전장 3장', sBf: '서로 다른 전장 3장을 고르세요. 게임마다 1장을 써요.',
+    hChamp: '선발 챔피언을 고르세요', sChamp: '전설과 같은 챔피언의 챔피언 유닛만 고를 수 있어요. 게임 시작 때 챔피언 구역에 놓여요.',
+    hMain: '주 덱 카드', sMain: '클릭해서 넣고, 우클릭이나 − 로 빼요.', hBf: '전장 3장', sBf: '서로 다른 전장 3장을 고르세요. 게임마다 1장을 써요.',
     nCards: '{n}종', legendFirst: '먼저 전설을 고르세요', champFirst: '먼저 챔피언을 고르세요',
-    legend: '전설', chosenChamp: '선택 챔피언', pickLegend: '전설 고르기', pickChamp: '챔피언 고르기',
-    mainDeck: '본 덱', runes: '룬', battlefields: '전장', sideboard: '사이드보드', sigs: '시그니처',
+    legend: '전설', chosenChamp: '선발 챔피언', pickLegend: '전설 고르기', pickChamp: '챔피언 고르기',
+    mainDeck: '주 덱', runes: '룬', battlefields: '전장', sideboard: '사이드보드', sigs: '시그니처',
     units: '유닛', spells: '주문', gears: '장비', curve: '에너지 곡선', rules: '덱 규칙 확인',
-    ckLegend: '전설 1장', ckChamp: '선택 챔피언 (전설과 같은 챔피언)', ckMain: '본 덱 {n}장 이상 (챔피언 포함)', ckExact: '대회: 본 덱 정확히 {n}장',
+    ckLegend: '전설 1장', ckChamp: '선발 챔피언 (전설과 같은 챔피언)', ckMain: '주 덱 {n}장 이상 (챔피언 포함)', ckExact: '대회: 주 덱 정확히 {n}장',
     ckCopies: '같은 이름 {n}장까지 (고유 1장)', ckSig: '시그니처 합계 {n}장까지', ckDomain: '전설 도메인 안의 카드만', ckRunes: '룬 {n}장', ckBf: '서로 다른 전장 {n}장',
     ckBan: '금지 카드 없음', ckLegal: '이 환경에서 쓸 수 있는 세트', ckSide: '사이드보드 {n}장까지', ckSoon: '{d}부터 쓸 수 있는 카드 포함',
     vOk: '대회 규정을 모두 지켰어요', vBad: '고칠 곳 {n}개', over: '초과',
@@ -452,21 +455,21 @@ const STR = {
     ban: '금지', banSoon: '{d}부터 금지', soon: '{d} 출시', off: '도메인 밖', sideTag: '사이드',
     tMax: '같은 이름은 {n}장까지예요', tUnique: '고유 카드는 1장만 넣을 수 있어요', tSig: '시그니처는 합계 {n}장까지예요', tIdentity: '전설 도메인 밖의 카드예요', tBan: '이 환경에서 금지된 카드예요',
     tBfMax: '전장은 {n}장까지예요', tBfDup: '같은 전장은 1장만', tLink: '공유 링크를 복사했어요', tCopied: '복사했어요', tImported: '덱을 불러왔어요 ({n}장)', tMiss: '못 찾은 줄: {l}',
-    tShared: '공유받은 덱을 내 덱에 추가했어요', tSideMax: '사이드보드는 {n}장까지예요', tRuneMax: '룬은 {n}장까지예요', tChampRow: '선택 챔피언 1장은 챔피언 구역에 고정돼요', tLegendSet: '전설을 골랐어요. 이제 챔피언을 고르세요', tChampSet: '챔피언을 골랐어요. 이제 본 덱 카드를 넣으세요', tDeleted: '덱을 지웠어요',
+    tShared: '공유받은 덱을 내 덱에 추가했어요', tSideMax: '사이드보드는 {n}장까지예요', tRuneMax: '룬은 {n}장까지예요', tChampRow: '선발 챔피언 1장은 챔피언 구역에 고정돼요', tLegendSet: '전설을 골랐어요. 이제 챔피언을 고르세요', tChampSet: '챔피언을 골랐어요. 이제 주 덱 카드를 넣으세요', tDeleted: '덱을 지웠어요',
     legendChange: '전설을 바꾸면 도메인 밖의 카드와 챔피언이 규칙 위반으로 표시돼요. 바꿀까요?', delConfirm: '“{n}” 덱을 지울까요? 되돌릴 수 없어요.',
     defaultName: '새 덱', deckOf: '{n} 덱', noDecks: '저장된 덱이 없어요', dup: '복제', del: '삭제', copySuffix: ' (사본)',
     syncLocal: '이 기기에 저장됨', syncSaving: '저장 중…', syncSaved: '계정에 저장됨', syncErr: '계정 저장 실패 · 이 기기에는 저장됨',
     mCards: '카드', mDeck: '덱 {n}', noResults: '조건에 맞는 카드가 없어요',
     rulesBtn: '규칙·금지 목록', checked: '공식 사이트 매일 자동 확인 · 마지막 {d}', setsNow: '사용 세트', banCount: '금지 카드 {a} · 전장 {b}', banNone: '금지 카드 없음', schedNote: '{d}부터 금지 {n}장 적용 예정',
-    rulesTitle: '규칙 · 금지 목록', deckRules: '덱 구성 규칙', rMain: '본 덱 (챔피언 포함)', rMainV: '{a}장 이상 · 대회는 정확히 {b}장', rCopies: '같은 이름', rCopiesV: '{n}장까지 (고유 키워드는 1장)', rSig: '시그니처 카드', rSigV: '합계 {n}장까지 · 전설과 같은 챔피언', rRunes: '룬 덱', rRunesV: '{n}장 · 전설의 도메인', rBf: '전장', rBfV: '서로 다른 {n}장', rSide: '사이드보드', rSideV: '{n}장까지 (대회)',
-    rHand: '첫 손패', rHandV: '{n}장 · 멀리건 {m}장까지', rTurn: '매 턴', rTurnV: '룬 {c}장 채널 · {d}장 뽑기 · 후공 첫 턴 룬 +1', rWin: '승리', rWinV: '{n}점',
+    rulesTitle: '규칙 · 금지 목록', deckRules: '덱 구성 규칙', rMain: '주 덱 (챔피언 포함)', rMainV: '{a}장 이상 · 대회는 정확히 {b}장', rCopies: '같은 이름', rCopiesV: '{n}장까지 (고유 키워드는 1장)', rSig: '시그니처 카드', rSigV: '합계 {n}장까지 · 전설과 같은 챔피언', rRunes: '룬 덱', rRunesV: '{n}장 · 전설의 도메인', rBf: '전장', rBfV: '서로 다른 {n}장', rSide: '사이드보드', rSideV: '{n}장까지 (대회)',
+    rHand: '첫 손', rHandV: '{n}장 · 멀리건 {m}장까지', rTurn: '매 턴', rTurnV: '룬 {c}장 전개 · {d}장 뽑기 · 후공 첫 턴 룬 +1', rWin: '승리', rWinV: '{n}점',
     banCards: '금지 카드', banBfs: '금지 전장', none: '없음', recent: '최근 변경', added: '금지', removed: '해제', setAdded: '세트 추가', src: '출처', coreDoc: '핵심 규칙 PDF ({d})', tourDoc: '대회 규정 PDF',
     textTitle: '덱 텍스트', textHelp: '다른 사이트나 친구에게 그대로 붙여넣을 수 있어요.', copy: '복사', importTitle: '덱 가져오기', importHelp: '“3 카드 이름” 형식의 덱 목록을 붙여넣으세요. 영문·한글·중문 이름과 카드 번호(OGN-066)를 모두 알아봐요.', importDo: '새 덱으로 불러오기', close: '닫기',
-    pracTitle: '드로우 연습', first: '선공', second: '후공', restart: '다시 섞기', mullHint: '바꿀 카드를 {n}장까지 고르세요', mullDo: '{n}장 바꾸기', keep: '그대로 시작', nextTurn: '다음 턴', drawOne: '1장 더 뽑기',
-    turnN: '{n}턴', mulligan: '멀리건', deckLeft: '덱 <b>{n}</b>장', handN: '손패 <b>{n}</b>장', runesN: '룬 <b>{n}</b>', runesCh: '채널한 룬', champZone: '챔피언 구역', legendZone: '전설', bfZone: '이번 게임 전장 (무작위)', played: '사용한 카드',
-    probTitle: '카드별 뽑힐 확률', probOpen: '첫 손패', probT3: '3턴까지', needChamp: '드로우 연습에는 선택 챔피언과 본 덱 카드가 필요해요',
-    pracNote: '공식 규칙대로: 첫 손패 4장 → 멀리건(최대 2장, 바꾼 카드는 덱 맨 아래) → 매 턴 룬 2장 채널 · 1장 뽑기 · 후공은 첫 턴에 룬 1장 더. 손패를 누르면 사용한 카드로 옮겨요.',
-    probNote: '3턴까지 = 첫 손패 4장 + 3번 뽑기, 멀리건 없이 계산',
+    pracTitle: '드로우 연습', backDeck: '덱으로', first: '선공', second: '후공', restart: '다시 섞기', mullHint: '바꿀 카드를 {n}장까지 고르세요', mullDo: '{n}장 바꾸기', keep: '그대로 시작', nextTurn: '다음 턴', drawOne: '1장 더 뽑기',
+    turnN: '{n}턴', mulligan: '멀리건', deckLeft: '덱 <b>{n}</b>장', handN: '손 <b>{n}</b>장', runesN: '룬 <b>{n}</b>', runesCh: '전개한 룬', champZone: '챔피언 구역', legendZone: '전설', bfZone: '이번 게임 전장 (무작위)', played: '사용한 카드',
+    probTitle: '카드별 뽑힐 확률', probOpen: '첫 손', probT3: '3턴까지', needChamp: '드로우 연습에는 선발 챔피언과 주 덱 카드가 필요해요',
+    pracNote: '공식 규칙대로: 첫 손 4장 → 멀리건(최대 2장, 바꾼 카드는 덱 맨 아래) → 매 턴 룬 2장 전개 · 1장 뽑기 · 후공은 첫 턴에 룬 1장 더. 손의 카드를 누르면 사용한 카드로 옮겨요.',
+    probNote: '3턴까지 = 첫 손 4장 + 3번 뽑기, 멀리건 없이 계산',
     foot: '민물고래 덱 빌더는 Riot Games의 “Legal Jibber Jabber” 정책에 따라 만든 비공식 팬 프로젝트입니다. 카드 이름과 이미지는 Riot Games 저작물입니다. 금지 목록과 규칙은 공식 사이트에서 매일 확인합니다.'
   },
   en: {
@@ -501,7 +504,7 @@ const STR = {
     rHand: 'Opening hand', rHandV: '{n} · mulligan up to {m}', rTurn: 'Each turn', rTurnV: 'channel {c} runes · draw {d} · second player +1 rune turn 1', rWin: 'Victory', rWinV: '{n} points',
     banCards: 'Banned cards', banBfs: 'Banned battlefields', none: 'None', recent: 'Recent changes', added: 'banned', removed: 'unbanned', setAdded: 'set added', src: 'Source', coreDoc: 'Core Rules PDF ({d})', tourDoc: 'Tournament Rules PDF',
     textTitle: 'Deck text', textHelp: 'Paste it anywhere — other sites or friends.', copy: 'Copy', importTitle: 'Import a deck', importHelp: 'Paste a list like “3 Card Name”. English, Korean and Chinese names and card numbers (OGN-066) all work.', importDo: 'Import as new deck', close: 'Close',
-    pracTitle: 'Draw practice', first: 'On the play', second: 'On the draw', restart: 'Reshuffle', mullHint: 'Pick up to {n} cards to mulligan', mullDo: 'Mulligan {n}', keep: 'Keep', nextTurn: 'Next turn', drawOne: 'Draw 1',
+    pracTitle: 'Draw practice', backDeck: 'Deck', first: 'On the play', second: 'On the draw', restart: 'Reshuffle', mullHint: 'Pick up to {n} cards to mulligan', mullDo: 'Mulligan {n}', keep: 'Keep', nextTurn: 'Next turn', drawOne: 'Draw 1',
     turnN: 'Turn {n}', mulligan: 'Mulligan', deckLeft: 'Deck <b>{n}</b>', handN: 'Hand <b>{n}</b>', runesN: 'Runes <b>{n}</b>', runesCh: 'Channeled runes', champZone: 'Champion Zone', legendZone: 'Legend', bfZone: 'Battlefield this game (random)', played: 'Played',
     probTitle: 'Draw odds per card', probOpen: 'Opening', probT3: 'By turn 3', needChamp: 'Draw practice needs a Chosen Champion and main deck cards',
     pracNote: 'Official flow: draw 4 → mulligan up to 2 (they go to the bottom) → each turn channel 2 runes and draw 1; the second player channels 1 extra rune on turn 1. Tap a card in hand to play it.',
@@ -539,7 +542,7 @@ const STR = {
     rHand: '起手', rHandV: '{n} 张 · 最多调度 {m} 张', rTurn: '每回合', rTurnV: '引导 {c} 张符文 · 抽 {d} 张 · 后手首回合多 1 符文', rWin: '胜利', rWinV: '{n} 分',
     banCards: '禁用卡牌', banBfs: '禁用战场', none: '无', recent: '最近变更', added: '禁用', removed: '解禁', setAdded: '新增系列', src: '来源', coreDoc: '核心规则 PDF（{d}）', tourDoc: '比赛规则 PDF',
     textTitle: '卡组文本', textHelp: '可直接粘贴到其他网站或发给朋友。', copy: '复制', importTitle: '导入卡组', importHelp: '粘贴“3 卡名”格式的列表。支持英文、韩文、中文卡名和卡号（OGN-066）。', importDo: '导入为新卡组', close: '关闭',
-    pracTitle: '抽牌练习', first: '先手', second: '后手', restart: '重新洗牌', mullHint: '最多选择 {n} 张调度', mullDo: '调度 {n} 张', keep: '保留', nextTurn: '下一回合', drawOne: '再抽 1 张',
+    pracTitle: '抽牌练习', backDeck: '卡组', first: '先手', second: '后手', restart: '重新洗牌', mullHint: '最多选择 {n} 张调度', mullDo: '调度 {n} 张', keep: '保留', nextTurn: '下一回合', drawOne: '再抽 1 张',
     turnN: '第 {n} 回合', mulligan: '调度', deckLeft: '卡组 <b>{n}</b>', handN: '手牌 <b>{n}</b>', runesN: '符文 <b>{n}</b>', runesCh: '已引导符文', champZone: '英雄区', legendZone: '传奇', bfZone: '本局战场（随机）', played: '已使用',
     probTitle: '每张卡的抽到概率', probOpen: '起手', probT3: '第 3 回合前', needChamp: '抽牌练习需要指定英雄和主卡组卡牌',
     pracNote: '按官方规则：起手 4 张 → 调度最多 2 张（放到卡组底）→ 每回合引导 2 张符文、抽 1 张；后手首回合多引导 1 张符文。点击手牌即可使用。',
@@ -1210,8 +1213,13 @@ function bindEvents() {
   }, { passive: true });
   ['touchend', 'touchmove', 'touchcancel'].forEach(n => grid.addEventListener(n, () => clearTimeout(lpTimer), { passive: true }));
 }
-function showPane(p) {
+function showPane(p, fromBack) {
+  const was = document.body.classList.contains('show-deck');
   document.body.classList.toggle('show-deck', p === 'deck');
+  if (window.RBBack && !fromBack && matchMedia('(max-width: 900px)').matches) {
+    if (p === 'deck' && !was) RBBack.open('pane', () => showPane('pool', true));
+    else if (p !== 'deck' && was) RBBack.closed('pane');
+  }
   document.querySelectorAll('#mtabs button').forEach(b => b.classList.toggle('active', b.dataset.m === p));
   if (matchMedia('(max-width: 900px)').matches) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1272,7 +1280,7 @@ function readShared() {
 let textLang = 'en';
 function deckText(d, lang) {
   const nm = e => lang === 'ko' ? (e.ko || e.en) : lang === 'zh' ? (e.zh || e.en) : e.en;
-  const H = lang === 'ko' ? ['전설', '챔피언', '본 덱', '전장', '룬', '사이드보드'] : ['Legend', 'Champion', 'MainDeck', 'Battlefields', 'Runes', 'Sideboard'];
+  const H = lang === 'ko' ? ['전설', '챔피언', '주 덱', '전장', '룬', '사이드보드'] : ['Legend', 'Champion', 'MainDeck', 'Battlefields', 'Runes', 'Sideboard'];
   const L = E[d.legend], C = E[d.champ];
   const lines = ['# ' + deckDisplayName(d) + ' — rbwhale.com/deck'];
   const tgN = e => { const T = TAG_NAME[e.g[0]]; return !T ? '' : lang === 'ko' ? (T.ko || T.en) : lang === 'zh' ? (T.zh || T.en) : T.en; };
@@ -1427,7 +1435,7 @@ function hyper(N, k, n) { if (k <= 0) return 0; if (n >= N) return 1; let p = 1;
 function renderPractice() {
   const L = E[cur.legend], C = E[cur.champ], B = E[P.bf];
   const img = (e, w) => '<img src="' + esc(thumb(cardImg(e.rep), w || 300)) + '" alt="' + esc(nameOf(e)) + '">';
-  let h = '<div class="pr-top"><h2>' + esc(t('pracTitle')) + '</h2><span class="dn">' + esc(deckDisplayName(cur)) + '</span><div class="sp">' +
+  let h = '<div class="pr-top"><button class="icon-btn pr-back" data-p="close"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>' + esc(t('backDeck')) + '</button><h2>' + esc(t('pracTitle')) + '</h2><span class="dn">' + esc(deckDisplayName(cur)) + '</span><div class="sp">' +
     '<div class="seg sub"><button data-first="1" class="' + (P.first ? 'active' : '') + '">' + esc(t('first')) + '</button><button data-first="0" class="' + (!P.first ? 'active' : '') + '">' + esc(t('second')) + '</button></div>' +
     '<button class="icon-btn" data-p="restart"><svg class="ico"><use href="#i-shuffle"/></svg>' + esc(t('restart')) + '</button><button class="icon-btn" data-p="close" aria-label="' + esc(t('close')) + '"><svg class="ico"><use href="#i-x"/></svg></button></div></div>';
   h += '<div class="pr-body"><div class="pr-side">' +
@@ -1481,6 +1489,12 @@ async function getJSON(urls) {
 }
 (async function init() {
   renderStatic();
+  // 뒤로가기(버튼·휴대폰 제스처)는 열린 창부터 닫는다: 드로우 연습 → 덱 / 텍스트·규칙 창 / 내 덱 목록
+  if (window.RBBack) {
+    RBBack.watch($('prac'), closePractice, { label: t('backDeck') });
+    RBBack.watch($('textModal')); RBBack.watch($('rulesModal'));
+    RBBack.watch($('decksPop'), closeDecksPop);
+  }
   const RAW = 'https://raw.githubusercontent.com/0xwhalelabs/riftbound-collection/master/data/';
   const [cardsDoc, infoDoc, rules, prices] = await Promise.all([
     getJSON(['data/cards.json']), getJSON([RAW + 'deckinfo.json', 'data/deckinfo.json']), getJSON([RAW + 'rules.json', 'data/rules.json']), getJSON([RAW + 'prices.json', 'data/prices.json'])

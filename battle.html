@@ -26,7 +26,8 @@
   --blue: #5a9cf8; --me: #f0c040; --opp: #7aa7ff;
   --shadow-2: 0 8px 18px rgba(0,0,0,.45), 0 22px 48px rgba(0,0,0,.35);
   --top-h: 60px; --ease: cubic-bezier(.16,1,.3,1); --spring: cubic-bezier(.34,1.56,.64,1);
-  --cw: 74px;   /* 보드 카드 폭 */
+  --cw: 74px; --cw-b: 74px;   /* 보드 카드 폭 */
+  --rw: calc(var(--cw) * .62);   /* 룬 카드 폭 */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; scrollbar-color: #283247 transparent; }
@@ -144,32 +145,15 @@ body.in-game .lobby, body.in-game footer { display: none; }
 .pile img { width: 100%; height: 100%; object-fit: cover; border-radius: 7px; opacity: .8; }
 .back { border-radius: 7px; background: radial-gradient(circle at 50% 42%, rgba(240,192,64,.22), transparent 48%), linear-gradient(160deg, #1d2c4d, #0d1526 60%, #18243f); box-shadow: inset 0 0 0 2px rgba(240,192,64,.45), inset 0 0 0 5px #0b1220, inset 0 0 0 6px rgba(240,192,64,.22); display: grid; place-items: center; }
 .back::after { content: ''; width: 42%; aspect-ratio: 1; border-radius: 50%; background: url(/profile.png) center/cover; opacity: .9; box-shadow: 0 0 0 2px rgba(240,192,64,.5); }
-.cd { position: relative; width: var(--cw); aspect-ratio: 744/1039; border-radius: 6px; flex: none; cursor: grab; transition: transform .3s var(--spring), box-shadow .2s; touch-action: none; user-select: none; -webkit-user-select: none; }
-.cd img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; display: block; pointer-events: none; box-shadow: 0 4px 10px rgba(0,0,0,.45); }
-.cd.ex { transform: rotate(90deg); margin: 0 calc(var(--cw) * .2); }
-.cd.ex img { filter: brightness(.78); }
-.cd.fd .back { position: absolute; inset: 0; }
-.cd.mine-fd::before { content: ''; position: absolute; inset: 0; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--blue); z-index: 2; pointer-events: none; }
-.cd:hover { box-shadow: 0 0 0 2px rgba(240,192,64,.6); border-radius: 6px; }
-.cd.sel { box-shadow: 0 0 0 3px var(--gold), 0 0 18px rgba(240,192,64,.5); }
-.cd.opp-card { cursor: pointer; }
-.cd .dmg, .cd .buff { position: absolute; bottom: -5px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; font-size: 12px; font-weight: 850; display: grid; place-items: center; z-index: 3; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
-.cd .dmg { left: -4px; background: var(--red); color: #fff; }
-.cd .buff { right: -4px; background: var(--green); color: #04150a; }
-.cd.flash { animation: cflash .7s var(--ease); }
-@keyframes cflash { 0% { box-shadow: 0 0 0 4px var(--gold), 0 0 30px rgba(240,192,64,.8); } 100% { box-shadow: 0 0 0 0 transparent; } }
 .lzone { display: flex; gap: 6px; }
-.runes { display: flex; flex-wrap: wrap; gap: 4px; max-width: 168px; align-content: center; }
-.rn { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #151d2c; border: 1px solid var(--line-strong); cursor: pointer; transition: transform .25s var(--spring), opacity .2s; position: relative; }
-.rn img { width: 20px; height: 20px; pointer-events: none; }
-.rn.ex { opacity: .38; transform: rotate(90deg) scale(.9); }
-.rn:hover { border-color: rgba(240,192,64,.7); }
 .fields { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 8px 12px; }
-.field { position: relative; display: grid; grid-template-rows: 1fr auto 1fr; gap: 6px; min-height: 0; border-radius: 14px; background: rgba(255,255,255,.015); border: 1px solid var(--line); padding: 6px; }
+.fields.one { grid-template-columns: 1fr; }
+.field { container-type: size; position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; min-height: 0; border-radius: 14px; background: rgba(255,255,255,.015); border: 1px solid var(--line); padding: 6px; }
 .field .zone { justify-content: center; flex-wrap: wrap; align-content: center; min-height: 0; overflow: auto; border-radius: 10px; }
 .field .zone.opp-side { align-content: flex-end; }
 .field .zone.me-side { align-content: flex-start; }
-.bfcard { justify-self: center; position: relative; width: min(230px, 92%); aspect-ratio: 1039/744; border-radius: 9px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.5); cursor: zoom-in; }
+.field .zone .cd { --cw: min(calc(var(--cw-b, 74px) * .82), calc(27cqh / 1.3965)); }
+.bfcard { justify-self: center; position: relative; width: min(210px, 88%, calc(40cqh * 1.3965)); aspect-ratio: 1039/744; border-radius: 9px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.5); cursor: zoom-in; }
 .bfcard img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .bfcard.rot img { position: absolute; left: 50%; top: 50%; width: 71.61%; height: 139.65%; transform: translate(-50%, -50%) rotate(90deg); }
 .bfcard .ctl { position: absolute; left: 6px; top: 6px; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: rgba(8,11,18,.8); }
@@ -266,9 +250,166 @@ body.in-game .lobby, body.in-game footer { display: none; }
 .maint-wait { display: block; margin-top: 12px; font-size: 12px; color: var(--text-3); }
 footer.foot { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--text-3); font-size: 12px; line-height: 1.7; }
 
-@media (max-width: 1180px) { :root { --cw: 62px; } .game { grid-template-columns: minmax(0, 1fr) 280px; } .who { min-width: 120px; } }
+/* ---------- 카드 (탈진하면 가로로 눕는다) ---------- */
+.cd { position: relative; width: var(--cw); height: calc(var(--cw) * 1.3965); flex: none; border-radius: 6px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.cd .cf { position: absolute; left: 50%; top: 50%; width: var(--cw); height: calc(var(--cw) * 1.3965); transform: translate(-50%, -50%); border-radius: 6px; }
+.cd .cf img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; display: block; pointer-events: none; box-shadow: 0 4px 10px rgba(0,0,0,.45); }
+.cd .cf .back { position: absolute; inset: 0; }
+.cd.ex { width: calc(var(--cw) * 1.3965); height: var(--cw); }
+.cd.ex .cf { transform: translate(-50%, -50%) rotate(90deg); }
+.cd.ex .cf img { filter: brightness(.7) saturate(.8); }
+.cd:hover .cf { box-shadow: 0 0 0 2px rgba(240,192,64,.65); }
+.cd.sel .cf { box-shadow: 0 0 0 3px var(--gold), 0 0 18px rgba(240,192,64,.5); }
+.cd.opp-card { cursor: pointer; }
+.cd.mine-fd .cf::after { content: ''; position: absolute; inset: 0; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--blue); pointer-events: none; }
+.cd.stun .cf::before { content: ''; position: absolute; inset: 0; border-radius: 6px; background: repeating-linear-gradient(135deg, rgba(122,167,255,.28) 0 6px, transparent 6px 12px); z-index: 2; pointer-events: none; }
+.cd .mt, .cd .dmg, .cd .buff, .cd .gr, .cd .stn { position: absolute; z-index: 3; display: grid; place-items: center; font-weight: 850; box-shadow: 0 2px 6px rgba(0,0,0,.55); pointer-events: none; }
+.cd .mt { left: 50%; bottom: -7px; transform: translateX(-50%); min-width: 24px; height: 19px; padding: 0 5px; border-radius: 10px; background: #0c1220; border: 1px solid rgba(255,255,255,.28); font-size: 11.5px; color: #fff; }
+.cd .mt.up { color: #7ee28a; border-color: rgba(126,226,138,.6); } .cd .mt.down { color: #ff9c96; border-color: rgba(255,156,150,.6); }
+.cd .dmg { left: -5px; top: -5px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: var(--red); color: #fff; font-size: 11.5px; }
+.cd .buff { right: -5px; top: -5px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: var(--green); color: #04150a; font-size: 11px; }
+.cd .gr { right: -5px; bottom: 10px; min-width: 20px; height: 18px; padding: 0 4px; border-radius: 6px; background: var(--gold); color: var(--gold-ink); font-size: 10.5px; }
+.cd .stn { left: 50%; top: 4px; transform: translateX(-50%); height: 17px; padding: 0 6px; border-radius: 6px; background: var(--blue); color: #fff; font-size: 10px; white-space: nowrap; }
+.cd.tgt { cursor: crosshair; }
+.cd.tgt .cf { box-shadow: 0 0 0 3px #7ee2ff, 0 0 20px rgba(126,226,255,.55); animation: tgtPulse 1.1s ease-in-out infinite; }
+@keyframes tgtPulse { 50% { box-shadow: 0 0 0 3px #7ee2ff, 0 0 4px rgba(126,226,255,.2); } }
+.cd.gtok .cf { background: linear-gradient(160deg, #2a3550, #121a2b); box-shadow: inset 0 0 0 2px rgba(240,192,64,.5); display: grid; place-items: center; text-align: center; padding: 4px; }
+.cd.gtok .cf b { font-size: 10px; line-height: 1.15; color: var(--text); }
+/* 룬: 작은 카드로, 많으면 겹쳐 놓는다 */
+.runes { display: flex; align-items: center; flex-wrap: nowrap; min-height: calc(var(--cw) * 0.9); }
+.runes .cd { --cw: var(--rw); margin-left: calc(var(--rw) * -.3); cursor: pointer; }
+.runes .cd:first-child { margin-left: 0; }
+.runes .cd.ex { margin-left: calc(var(--rw) * -.12); }
+.runes .cd:hover { z-index: 5; }
+/* 전장 상태 */
+.field.sd { border-color: rgba(240,192,64,.8); box-shadow: inset 0 0 40px rgba(240,192,64,.12), 0 0 0 1px rgba(240,192,64,.35); animation: sdGlow 1.8s ease-in-out infinite; }
+.field.cmb { border-color: rgba(255,107,91,.85); box-shadow: inset 0 0 44px rgba(255,90,70,.16), 0 0 0 1px rgba(255,107,91,.4); }
+@keyframes sdGlow { 50% { box-shadow: inset 0 0 18px rgba(240,192,64,.06), 0 0 0 1px rgba(240,192,64,.15); } }
+.field.cont .bfcard { box-shadow: 0 0 0 2px rgba(240,192,64,.55), 0 6px 18px rgba(0,0,0,.5); }
+.bfcard .ctl.none { color: var(--text-3); }
+.bfcard .mtot { position: absolute; right: 6px; bottom: 6px; display: flex; gap: 4px; font-size: 11px; font-weight: 850; }
+.bfcard .mtot span { padding: 2px 7px; border-radius: 6px; background: rgba(8,11,18,.85); }
+.bfcard .mtot .me { color: var(--gold); } .bfcard .mtot .opp { color: var(--opp); }
+.bfcard .scd { position: absolute; right: 6px; top: 6px; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: rgba(63,185,80,.9); color: #04150a; }
+.field .fbadge { position: absolute; left: 50%; top: -11px; transform: translateX(-50%); z-index: 4; font-size: 11.5px; font-weight: 850; padding: 3px 10px; border-radius: 8px; background: var(--gold); color: var(--gold-ink); white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+.field.cmb .fbadge { background: #ff6b5b; color: #1a0402; }
+/* 진행 막대 */
+.hud { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-top: 1px solid var(--line); background: rgba(8,11,18,.55); min-height: 50px; }
+.phases { display: flex; gap: 2px; flex: none; }
+.phases span { font-size: 11px; font-weight: 750; padding: 3px 7px; border-radius: 6px; color: var(--text-3); background: rgba(255,255,255,.035); transition: background .25s, color .25s; white-space: nowrap; }
+.phases span.on { background: var(--gold); color: var(--gold-ink); }
+.phases span.lit { background: rgba(240,192,64,.38); color: var(--text); }
+.phases.opp span.on { background: var(--opp); color: #08101f; }
+.hud .stat { flex: 1; min-width: 0; font-size: 12.5px; color: var(--text-2); line-height: 1.35; }
+.hud .stat b { color: var(--text); }
+.pool { display: flex; gap: 4px; flex: none; }
+.pool .pc { display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 7px; border-radius: 7px; background: rgba(240,192,64,.12); border: 1px solid rgba(240,192,64,.45); font-size: 12px; font-weight: 800; }
+.pool .pc img { width: 14px; height: 14px; }
+.hud .prim { height: 38px; padding: 0 16px; flex: none; }
+.hud .prim kbd { font: inherit; font-size: 10.5px; font-weight: 800; padding: 1px 5px; border-radius: 4px; background: rgba(0,0,0,.18); margin-left: 4px; }
+.hud .sec { flex: none; }
+/* 체인 */
+.chain { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); z-index: 24; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 10px 12px; border-radius: 14px; background: rgba(10,14,24,.92); border: 1px solid rgba(240,192,64,.55); box-shadow: var(--shadow-2); animation: popIn .25s var(--ease); max-width: 160px; }
+.chain .ch-t { font-size: 11px; font-weight: 850; color: var(--gold); letter-spacing: .04em; }
+.chain .ch-cards { display: flex; flex-direction: column-reverse; align-items: center; }
+.chain .ch-cards .cd { --cw: 58px; margin-top: -48px; cursor: zoom-in; }
+.chain .ch-cards .cd:first-child { margin-top: 0; }
+.chain .ch-cards .cd.top { --cw: 96px; }
+.chain .ch-cards .cd.top .cf { box-shadow: 0 0 0 2px var(--gold), 0 0 24px rgba(240,192,64,.45); }
+.chain .ch-w { font-size: 11.5px; color: var(--text-2); text-align: center; line-height: 1.35; }
+/* 전투 판정 */
+.cbox { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 26; width: min(560px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; padding: 16px; border-radius: 18px; background: rgba(13,18,30,.97); border: 1px solid rgba(255,107,91,.6); box-shadow: var(--shadow-2); animation: popIn .25s var(--ease); }
+.cbox h3 { font-size: 16px; font-weight: 850; display: flex; align-items: center; gap: 8px; }
+.cbox h3 small { font-size: 12px; color: var(--text-3); font-weight: 600; }
+.cbox .sides { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: start; margin: 12px 0; }
+.cbox .vs { align-self: center; font-size: 13px; font-weight: 900; color: #ff6b5b; }
+.cbox .sd-h { font-size: 12px; font-weight: 800; color: var(--text-3); margin-bottom: 6px; display: flex; justify-content: space-between; }
+.cbox .sd-h b { font-size: 18px; color: var(--text); }
+.cbox .cu { display: flex; align-items: center; gap: 8px; padding: 5px; border-radius: 10px; background: rgba(255,255,255,.03); margin-bottom: 5px; }
+.cbox .cu .cd { --cw: 40px; cursor: zoom-in; }
+.cbox .cu .nm { flex: 1; min-width: 0; font-size: 12px; line-height: 1.3; }
+.cbox .cu .nm small { display: block; color: var(--text-3); font-size: 11px; }
+.cbox .cu .hit { display: flex; align-items: center; gap: 3px; }
+.cbox .cu .hit b { min-width: 22px; text-align: center; font-size: 14px; color: #ff9c96; }
+.cbox .cu .hit button { width: 24px; height: 24px; border-radius: 7px; background: rgba(255,255,255,.06); font-weight: 800; }
+.cbox .cu.dies { background: rgba(248,81,73,.12); box-shadow: inset 0 0 0 1px rgba(248,81,73,.4); }
+.cbox .note { font-size: 11.5px; color: var(--text-3); margin-bottom: 12px; }
+/* 효과 도우미 */
+#fxDock { position: fixed; right: 336px; bottom: 176px; z-index: 300; width: 300px; max-height: 52vh; overflow: auto; padding: 12px; border-radius: 16px; background: rgba(15,21,33,.97); border: 1px solid rgba(126,226,255,.45); box-shadow: var(--shadow-2); display: none; }
+#fxDock.show { display: block; animation: popIn .25s var(--ease); }
+body.cb-open #fxDock { bottom: auto; top: calc(var(--top-h) + 12px); }
+#fxDock .fh { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+#fxDock .fh img { width: 44px; border-radius: 5px; cursor: zoom-in; }
+#fxDock .fh .tt { flex: 1; min-width: 0; }
+#fxDock .fh .tt small { display: block; font-size: 11px; color: #7ee2ff; font-weight: 750; }
+#fxDock .fh .tt b { font-size: 13.5px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ftext { font-size: 12px; line-height: 1.55; color: var(--text-2); white-space: pre-line; background: rgba(255,255,255,.03); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+.ftext img { width: 13px; height: 13px; vertical-align: -2px; }
+.ftext .gl { display: inline-block; padding: 0 4px; border-radius: 4px; background: rgba(255,255,255,.1); font-size: 11px; font-weight: 800; color: var(--text); }
+.kws { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.kws span { font-size: 11px; font-weight: 750; padding: 2px 7px; border-radius: 6px; background: rgba(126,226,255,.1); color: #bdefff; border: 1px solid rgba(126,226,255,.25); }
+.fxbtns { display: flex; flex-wrap: wrap; gap: 5px; }
+.fxbtns button { height: 30px; padding: 0 10px; border-radius: 8px; font-size: 12.5px; font-weight: 700; background: rgba(126,226,255,.12); border: 1px solid rgba(126,226,255,.35); color: #dff7ff; }
+.fxbtns button:hover { background: rgba(126,226,255,.22); }
+.fxbtns button.ghost2 { background: transparent; border-color: var(--line-strong); color: var(--text-2); }
+/* 카드 내기 메뉴 */
+#sheet { position: fixed; z-index: 640; width: 300px; max-height: calc(100vh - 20px); overflow: auto; padding: 12px; border-radius: 16px; background: #141b2a; border: 1px solid var(--line-strong); box-shadow: var(--shadow-2); display: none; }
+#sheet.show { display: block; animation: popIn .18s var(--ease); }
+#sheet .sh-top { display: flex; gap: 10px; margin-bottom: 8px; }
+#sheet .sh-top img { width: 76px; border-radius: 6px; cursor: zoom-in; flex: none; }
+#sheet .sh-top b { font-size: 14px; display: block; line-height: 1.3; }
+#sheet .sh-top small { display: block; color: var(--text-3); font-size: 11.5px; margin-top: 2px; }
+.cost { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 12px; font-weight: 800; }
+.cost .en { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #e9edf5; color: #111; font-size: 12px; }
+.cost img { width: 18px; height: 18px; }
+.afford { font-size: 11.5px; margin-top: 5px; font-weight: 650; }
+.afford.ok { color: #7ee28a; } .afford.no { color: #ff9c96; }
+.sh-acts { display: flex; flex-direction: column; gap: 5px; }
+.sh-acts button { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; padding: 9px 11px; border-radius: 10px; font-size: 13px; font-weight: 650; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.sh-acts button:hover { background: rgba(255,255,255,.08); border-color: var(--line-strong); }
+.sh-acts button.main { background: var(--gold); color: var(--gold-ink); border-color: transparent; font-weight: 800; }
+.sh-acts button.dim { opacity: .62; }
+.sh-acts button small { font-size: 11px; font-weight: 650; opacity: .8; }
+.sh-sec { font-size: 11px; font-weight: 800; color: var(--text-3); margin: 10px 2px 5px; letter-spacing: .03em; }
+/* 대상 고르기 / 확인 / 배너 / 떠오르는 숫자 */
+#tgtBar { position: fixed; left: 50%; top: calc(var(--top-h) + 10px); transform: translateX(-50%); z-index: 700; display: none; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; border-radius: 12px; background: #0e2a35; border: 1px solid rgba(126,226,255,.6); box-shadow: var(--shadow-2); font-size: 13px; font-weight: 700; color: #dff7ff; max-width: calc(100vw - 20px); }
+#tgtBar.show { display: flex; }
+#askBox { position: fixed; inset: 0; z-index: 880; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(3,5,11,.55); }
+#askBox.show { display: flex; }
+#askBox .ab { width: 100%; max-width: 380px; padding: 20px; border-radius: 16px; background: #151d2d; border: 1px solid rgba(240,192,64,.45); box-shadow: var(--shadow-2); animation: popIn .2s var(--ease); }
+#askBox h4 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+#askBox p { font-size: 13px; color: var(--text-2); margin-bottom: 14px; line-height: 1.55; }
+#banner { position: fixed; left: 0; right: 0; top: 42%; z-index: 690; pointer-events: none; display: flex; justify-content: center; }
+#banner .bn { padding: 10px 34px; font-size: 26px; font-weight: 900; letter-spacing: -.03em; color: var(--gold-ink); background: linear-gradient(90deg, transparent, var(--gold) 18%, #ffe08a 50%, var(--gold) 82%, transparent); clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
+#banner .bn.opp { background: linear-gradient(90deg, transparent, var(--opp) 18%, #c8dbff 50%, var(--opp) 82%, transparent); color: #08101f; }
+#banner .bn.red { background: linear-gradient(90deg, transparent, #ff6b5b 18%, #ffb3a8 50%, #ff6b5b 82%, transparent); color: #1a0402; }
+#banner .bn small { display: block; font-size: 13px; font-weight: 750; text-align: center; letter-spacing: 0; opacity: .8; }
+.flt { position: fixed; z-index: 720; pointer-events: none; font-size: 22px; font-weight: 900; color: #ff6b5b; text-shadow: 0 2px 6px #000, 0 0 12px rgba(255,90,70,.6); transform: translate(-50%, -50%); }
+.flt.good { color: #7ee28a; text-shadow: 0 2px 6px #000, 0 0 12px rgba(63,185,80,.6); }
+.gh { position: fixed; z-index: 710; pointer-events: none; }
+.gh .cd { cursor: default; }
+.pips i.burst { animation: pipBurst .9s var(--spring); }
+@keyframes pipBurst { 0% { transform: rotate(45deg) scale(2.2); box-shadow: 0 0 24px 8px rgba(240,192,64,.9); } 100% { transform: rotate(45deg) scale(1); } }
+.undo-ask { position: fixed; left: 50%; bottom: 190px; transform: translateX(-50%); z-index: 690; display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 16px; border-radius: 14px; background: #1b2232; border: 1px solid rgba(240,192,64,.5); box-shadow: var(--shadow-2); font-size: 13px; font-weight: 650; animation: popIn .2s var(--ease); max-width: calc(100vw - 20px); }
+.toolrow { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.sw { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-2); cursor: pointer; user-select: none; }
+.sw input { accent-color: var(--gold); width: 15px; height: 15px; }
+.phase-note { font-size: 11.5px; color: var(--text-3); line-height: 1.55; }
+/* 로비: 전장 고르기 */
+.bfpick { margin-top: 12px; padding: 12px; border-radius: 13px; background: rgba(240,192,64,.06); border: 1px solid rgba(240,192,64,.35); }
+.bfpick p { font-size: 12.5px; color: var(--text-2); margin-bottom: 10px; line-height: 1.55; }
+.bfpick p b { color: var(--gold); }
+.bfgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; max-height: 300px; overflow: auto; padding-right: 2px; }
+.bfopt { position: relative; border-radius: 9px; overflow: hidden; aspect-ratio: 1039/744; background: #1a2232; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.bfopt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bfopt.rot img { position: absolute; left: 50%; top: 50%; width: 71.61%; height: 139.65%; transform: translate(-50%, -50%) rotate(90deg); }
+.bfopt span { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 4px; font-size: 11px; font-weight: 700; background: linear-gradient(0deg, rgba(0,0,0,.85), transparent); text-align: left; }
+.bfopt.on { box-shadow: 0 0 0 3px var(--gold); }
+.bfopt.on::after { content: '✓'; position: absolute; right: 6px; top: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); font-weight: 900; display: grid; place-items: center; font-size: 13px; }
+
+@media (max-width: 1180px) { :root { --cw: 62px; --cw-b: 62px; } .game { grid-template-columns: minmax(0, 1fr) 280px; } .who { min-width: 120px; } }
 @media (max-width: 900px) {
-  :root { --cw: 48px; --top-h: 54px; }
+  :root { --cw: 48px; --cw-b: 48px; --top-h: 54px; }
   .wrap { padding: 0 14px; }
   .tb-nav { display: none; }
   .brand-name em { display: none; }
@@ -283,14 +424,43 @@ footer.foot { border-top: 1px solid var(--line); padding: 22px 0 40px; color: va
   .who { flex-direction: row; align-items: center; min-width: 0; gap: 10px; flex-wrap: wrap; }
   .who .dn { display: none; }
   .zones { gap: 6px; overflow-x: auto; }
-  .runes { max-width: 120px; }
-  .rn { width: 24px; height: 24px; } .rn img { width: 15px; height: 15px; }
   .fields { padding: 6px 8px; gap: 6px; }
   .hand { min-height: 108px; padding: 8px; }
   .hand .cd { --cw: 66px; }
   .mull-hand .cd { --cw: 86px; }
   .pile .lbl { display: none; }
   .zl { font-size: 9px; }
+  /* 이름·점수 줄 오른쪽에 덱 더미, 아래 줄에 전설·기지·룬 */
+  .pl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; padding: 5px 8px; }
+  .pl > .who { grid-column: 1; grid-row: 1; flex-wrap: wrap; gap: 2px 8px; }
+  .pl > .zones:last-child { grid-column: 2; grid-row: 1; align-self: center; }
+  .pl > .zones:nth-child(2) { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; scrollbar-width: none; }
+  .pl > .zones:last-child .zl { display: none; }
+  .piles { gap: 5px; }
+  .pile { width: 30px; }
+  .pile .cnt { min-width: 20px; height: 17px; font-size: 10.5px; bottom: -5px; padding: 0 4px; }
+  .opp-hand .back:not(:first-child) { display: none; }
+  .pips i { width: 10px; height: 10px; }
+  .who .nm { font-size: 13px; }
+  .hud { flex-wrap: wrap; gap: 6px 8px; padding: 6px 8px; }
+  .hud .phases { flex: 1 1 100%; overflow-x: auto; scrollbar-width: none; }
+  .hud .phases span { font-size: 10.5px; padding: 3px 6px; }
+  .hud .stat { flex: 1 1 140px; font-size: 12px; }
+  .hud .prim { height: 36px; padding: 0 12px; }
+  .hud .prim kbd { display: none; }
+  #fxDock { left: 8px; right: 8px; width: auto; top: calc(var(--top-h) + 6px); bottom: auto; max-height: 44vh; }
+  body.cb-open #fxDock { top: calc(var(--top-h) + 6px); bottom: auto; max-height: 24vh; }
+  body.targeting #fxDock { display: none; }
+  .chain { left: 6px; top: auto; bottom: 8px; transform: none; padding: 8px; max-width: 112px; }
+  .chain .ch-cards .cd.top { --cw: 64px; }
+  .cbox { padding: 12px; }
+  .cbox .sides { gap: 6px; }
+  .undo-ask { bottom: 12px; }
+  #banner .bn { font-size: 20px; padding: 8px 24px; }
+}
+@media (max-width: 600px) {
+  .cbox .sides { grid-template-columns: 1fr; }
+  .cbox .vs { justify-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
@@ -341,6 +511,7 @@ footer.foot { border-top: 1px solid var(--line); padding: 22px 0 40px; color: va
       </div>
       <div class="decks" id="deckList"></div>
       <div class="issues" id="deckIssues"></div>
+      <div class="bfpick" id="bfPick" hidden></div>
     </section>
     <section class="modes">
       <div class="panel">
@@ -382,6 +553,11 @@ footer.foot { border-top: 1px solid var(--line); padding: 22px 0 40px; color: va
 <div class="menu" id="menu" role="menu"></div>
 <div class="zmodal" id="zmodal"><div class="zbox" id="zbox"></div></div>
 <div id="peekBig"><img alt=""></div>
+<div id="fxDock" role="dialog" aria-live="polite"></div>
+<div id="sheet" role="dialog"></div>
+<div id="tgtBar" role="status"></div>
+<div id="askBox"></div>
+<div id="banner" aria-live="polite"></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="reconn" id="reconn" role="status"><span class="spin"></span><span id="reconnTxt"></span></div>
 <div class="maint" id="maint" role="alertdialog" aria-live="assertive" aria-labelledby="maintTitle"><div class="maint-card">
@@ -402,6 +578,7 @@ window.LANG = UI === 'ko' ? 'ko' : 'en';
 document.documentElement.lang = UI === 'zh' ? 'zh-CN' : UI;
 </script>
 <script src="/auth-widget.js"></script>
+<script src="/back-nav.js"></script>
 <script>
 'use strict';
 const STR = {
@@ -415,25 +592,25 @@ const STR = {
     hQuick: '빠른 대전', sQuick: '같은 환경에서 기다리는 사람과 바로 1:1 (BO1)로 붙어요. 대회 규정을 지킨 덱만 쓸 수 있어요.', quick: '상대 찾기', searching: '상대를 찾는 중… {s}초', cancel: '취소',
     hFriend: '친구와 대결', sFriend: '방을 만들고 코드를 친구에게 보내세요. 코드로 들어가면 참가, 자리가 차 있으면 관전이 돼요.', host: '방 만들기', join: '참가', watch: '관전',
     hSolo: '혼자 연습', sSolo: '상대 없이 게임판을 혼자 써 보며 덱을 돌려 봐요.', solo: '혼자 시작',
-    how: '<b>이렇게 플레이해요.</b> 카드를 끌어 옮기거나 눌러서 메뉴를 열어요. 우클릭(길게 누르기)은 지치게/세우기. 효과·전투 판정은 자동으로 하지 않으니 채팅으로 확인하며 진행하세요. 방은 서버에 잠깐만 머물러요(3시간 동안 움직임이 없으면 정리).',
+    how: '<b>이렇게 플레이해요.</b> 카드를 끌어 옮기거나 눌러서 메뉴를 열어요. 우클릭(길게 누르기)은 탈진/준비. 효과·전투 판정은 자동으로 하지 않으니 채팅으로 확인하며 진행하세요. 방은 서버에 잠깐만 머물러요(3시간 동안 움직임이 없으면 정리).',
     reconn: '연결이 잠깐 끊겼어요 · 다시 연결하는 중', maintTitle: '서버 업데이트 중입니다', maintSub: '1~3분 정도만 기다려 주세요. 대결은 지금 상태 그대로 이어져요.', maintWait: '기다린 시간 {m}', maintBack: '업데이트 끝! 대결을 이어 갈게요', maintLobby: '서버 업데이트 중이에요. 1~3분 뒤에 다시 시도해 주세요', maintQueue: '서버 업데이트 중… 끝나면 바로 이어서 찾을게요', resume: '진행 중인 대결이 있어요 · 방 {c}', resumeBtn: '돌아가기', resumeDrop: '나가기',
-    issueLegend: '전설', issueChamp: '선택 챔피언', issueMain: '본 덱 {n}/40', issueRunes: '룬 {n}/12', issueBf: '전장 {n}/3', issueBan: '금지 카드: {l}', issueSet: '이 환경에서 못 쓰는 카드: {l}',
-    needDeck: '먼저 덱을 고르세요', needLegal: '빠른 대전은 대회 규정을 지킨 덱만 가능해요', needBasic: '전설과 본 덱 카드가 있는 덱이 필요해요', noRoom: '방을 찾을 수 없어요', full: '서버에 방이 너무 많아요. 잠시 뒤 다시 해 주세요', netErr: '연결이 불안정해요. 다시 시도해 주세요', codeBad: '6자리 방 코드를 넣어 주세요',
+    issueLegend: '전설', issueChamp: '선발 챔피언', issueMain: '주 덱 {n}/40', issueRunes: '룬 {n}/12', issueBf: '전장 {n}/3', issueBan: '금지 카드: {l}', issueSet: '이 환경에서 못 쓰는 카드: {l}',
+    needDeck: '먼저 덱을 고르세요', needLegal: '빠른 대전은 대회 규정을 지킨 덱만 가능해요', needBasic: '전설과 주 덱 카드가 있는 덱이 필요해요', noRoom: '방을 찾을 수 없어요', full: '서버에 방이 너무 많아요. 잠시 뒤 다시 해 주세요', netErr: '연결이 불안정해요. 다시 시도해 주세요', codeBad: '6자리 방 코드를 넣어 주세요',
     waitTitle: '상대를 기다리는 중', waitSub: '이 코드를 친구에게 보내세요. 링크로 바로 들어올 수도 있어요.', copyLink: '초대 링크 복사', copied: '복사했어요',
-    mullTitle: '멀리건', mullSub: '바꿀 카드를 최대 {n}장 고르세요. 바꾼 카드는 덱 맨 아래로 가요.', mullDo: '{n}장 바꾸기', keep: '그대로 시작', mullWait: '상대가 손패를 정하는 중이에요', firstIs: '선공: {n}',
+    mullTitle: '멀리건', mullSub: '바꿀 카드를 최대 {n}장 고르세요. 바꾼 카드는 덱 맨 아래로 가요.', mullDo: '{n}장 바꾸기', keep: '그대로 시작', mullWait: '상대가 손를 정하는 중이에요', firstIs: '선공: {n}',
     youWin: '승리!', youLose: '패배', winIs: '{n} 승리', rematch: '재대결', rematchWait: '상대의 재대결 수락을 기다리는 중', backLobby: '로비로', rematchAsk: '{n}님이 재대결을 원해요',
-    turnMine: '내 턴', turnTag: '턴', turnOpp: '{n}의 턴', turnN: '{n}턴', startTurn: '턴 시작', startHint: '세우기 → 룬 {c}장 채널 → 1장 뽑기. 점거한 전장 점수는 직접 +1 하세요.', endTurn: '턴 끝내기', endHint: '끝내면 모든 유닛 피해가 회복돼요.',
+    turnMine: '내 턴', turnTag: '턴', turnOpp: '{n}의 턴', turnN: '{n}턴', startTurn: '턴 시작', startHint: '준비 → 룬 {c}장 전개 → 1장 뽑기. 점거한 전장 점수는 직접 +1 하세요.', endTurn: '턴 끝내기', endHint: '끝내면 모든 유닛 피해가 회복돼요.',
     score: '점수', dice: '주사위', coin: '동전', concede: '항복', leave: '나가기', concedeQ: '항복할까요?', leaveQ: '대결에서 나갈까요? 진행 중이면 항복 처리돼요.', log: '기록', chatPh: '메시지 보내기', spect: '관전 {n}명', spectating: '관전 중', solo: '혼자 연습', quickTag: '빠른 대전', friendTag: '친구 대결',
-    deck: '덱', runeDeck: '룬 덱', trash: '버림', banish: '추방', base: '기지', hand: '손패', runes: '룬', legend: '전설', champ: '챔피언', field: '전장', peekRow: '덱 위', opp: '상대',
-    mDraw: '1장 뽑기', mDraw2: '2장 뽑기', mShuffle: '덱 섞기', mPeek: '위 {n}장 보기', mPeekOff: '보기 닫기', mChannel: '룬 1장 채널', mView: '모두 보기',
-    mBase: '기지로', mField: '전장 {n}로', mFieldFd: '전장 {n}에 뒷면으로', mHand: '손으로', mTrash: '버림으로', mBanish: '추방', mTop: '덱 맨 위로', mBottom: '덱 맨 아래로', mRuneBottom: '룬 덱 아래로 (재활용)', mRunes: '룬 구역으로', mChampZ: '챔피언 구역으로',
-    mTap: '지치게', mReady: '세우기', mDmg: '피해', mBuff: '버프', mFlip: '뒤집기', mReveal: '상대에게 공개', mKill: '처치 (버림으로)', mBounce: '손으로 되돌리기', mOppBanish: '추방', mReadyAll: '모두 세우기', mZoom: '크게 보기',
+    deck: '덱', runeDeck: '룬 덱', trash: '폐기장', banish: '추방', base: '기지', hand: '손', runes: '룬', legend: '전설', champ: '챔피언', field: '전장', peekRow: '덱 위', opp: '상대',
+    mDraw: '1장 뽑기', mDraw2: '2장 뽑기', mShuffle: '덱 섞기', mPeek: '위 {n}장 보기', mPeekOff: '보기 닫기', mChannel: '룬 1장 전개', mView: '모두 보기',
+    mBase: '기지로', mField: '전장 {n}로', mFieldFd: '전장 {n}에 뒷면으로', mHand: '손으로', mTrash: '폐기장으로', mBanish: '추방', mTop: '덱 맨 위로', mBottom: '덱 맨 아래로', mRuneBottom: '룬 덱 아래로 (재활용)', mRunes: '룬 구역으로', mChampZ: '챔피언 구역으로',
+    mTap: '탈진', mReady: '준비', mDmg: '피해', mBuff: '버프', mFlip: '뒤집기', mReveal: '상대에게 공개', mKill: '처치 (폐기장으로)', mBounce: '손으로 되돌리기', mOppBanish: '추방', mReadyAll: '모두 준비', mZoom: '크게 보기',
     waiting: '대기', mulligan: '멀리건', over: '종료', bfOf: '{n}의 전장', you: '나',
     L_start: '게임 시작 · 선공 {f}', L_matched: '상대를 찾았어요', L_host: '{w}님이 방을 만들었어요', L_sit: '{w}님이 참가했어요', L_join: '{w} 접속', L_leave: '{w} 연결 끊김', L_mull: '{w} 멀리건 {n}장', L_play: '{w}의 1턴 시작',
-    L_draw: '{w} {n}장 뽑음', L_channel: '{w} 룬 {n}장 채널', L_shuffle: '{w} 덱 섞음', L_peek: '{w} 덱 위 {n}장 확인', L_score: '{w} 점수 {v}', L_win: '{w} 승리!', L_readyAll: '{w} 모두 세움', L_startTurn: '{w} 턴 시작 · 룬 {ch}장{x} · {dr}장 뽑음', L_extra: ' (후공 +1)',
-    L_endTurn: '{w} 턴 종료 → {nx}', L_exhaust: '{w} {k} 지침', L_ready: '{w} {k} 세움', L_dmg: '{w} {k} 피해 {v}', L_buff: '{w} {k} 버프 {v}', L_hide: '{w} 카드를 뒷면으로', L_unhide: '{w} {k} 공개', L_reveal: '{w} 손패 공개: {k}',
-    L_move: '{w} {k} {from} → {to}', L_chat: '{w}: {text}', L_dice: '{w} d{sides} → {v}', L_concede: '{w} 항복', L_rematch: '{w} 재대결 요청', L_empty: '{w} 덱이 비었어요 (번아웃: 버림 더미를 섞어 덱으로, 상대 +1점)', aCard: '카드',
-    Z_hand: '손', Z_main: '덱', Z_mainTop: '덱 위', Z_mainBottom: '덱 아래', Z_runeDeck: '룬 덱', Z_runeBottom: '룬 덱 아래', Z_runes: '룬', Z_base: '기지', Z_trash: '버림', Z_banish: '추방', Z_champ: '챔피언 구역', Z_field0: '전장 1', Z_field1: '전장 2',
+    L_draw: '{w} {n}장 뽑음', L_channel: '{w} 룬 {n}장 전개', L_shuffle: '{w} 덱 섞음', L_peek: '{w} 덱 위 {n}장 확인', L_score: '{w} 점수 {v}', L_win: '{w} 승리!', L_readyAll: '{w} 모두 준비', L_startTurn: '{w} 턴 시작 · 룬 {ch}장{x} · {dr}장 뽑음', L_extra: ' (후공 +1)',
+    L_endTurn: '{w} 턴 종료 → {nx}', L_exhaust: '{w} {k} 탈진', L_ready: '{w} {k} 준비', L_dmg: '{w} {k} 피해 {v}', L_buff: '{w} {k} 버프 {v}', L_hide: '{w} 카드를 뒷면으로', L_unhide: '{w} {k} 공개', L_reveal: '{w} 손 공개: {k}',
+    L_move: '{w} {k} {from} → {to}', L_chat: '{w}: {text}', L_dice: '{w} d{sides} → {v}', L_concede: '{w} 항복', L_rematch: '{w} 재대결 요청', L_empty: '{w} 덱이 비었어요 (소진: 폐기장를 섞어 덱으로, 상대 +1점)', aCard: '카드',
+    Z_hand: '손', Z_main: '덱', Z_mainTop: '덱 위', Z_mainBottom: '덱 아래', Z_runeDeck: '룬 덱', Z_runeBottom: '룬 덱 아래', Z_runes: '룬', Z_base: '기지', Z_trash: '폐기장', Z_banish: '추방', Z_champ: '챔피언 구역', Z_field0: '전장 1', Z_field1: '전장 2',
     foot: '민물고래 대결은 Riot Games의 “Legal Jibber Jabber” 정책에 따라 만든 비공식 팬 프로젝트입니다. 카드 이름과 이미지는 Riot Games 저작물입니다. 게임 규칙 판정은 자동으로 하지 않습니다.'
   },
   en: {
@@ -499,6 +676,118 @@ const STR = {
     foot: '民物鲸对战是依照 Riot Games “Legal Jibber Jabber” 政策制作的非官方粉丝项目。卡牌名称与图片归 Riot Games 所有。不自动判定游戏规则。'
   }
 };
+// ---- 대결 화면 문구 (공식 한국어 용어: 탈진·준비·전개·재활용·처치·소진·귀환·폐기장·주 덱·선발 챔피언·결전·정복·점거·우선권·집중) ----
+const STR_G = {
+  ko: {
+    lobbyKeep: '대결은 그대로 있어요. 위쪽 ‘돌아가기’를 누르면 이어서 할 수 있어요.', backLobby: '로비로',
+    lbSub: '덱 빌더에서 만든 덱으로 다른 사람과 1:1 실시간 대결해요. 룬 전개·카드 뽑기·비용 지불·탈진·결전·득점 같은 규칙 처리는 도우미가 알아서 하고, 판정은 언제든 손으로 바꿀 수 있어요.',
+    how: '<b>이렇게 플레이해요.</b> 손의 카드를 누르면 사용할 곳과 비용이 나오고, 끌어서 전장에 놓아도 돼요. 유닛을 전장으로 끌면 이동(탈진)해요. 체인·결전에서는 <b>넘기기</b>(스페이스 키)로 진행하고, 응답할 카드가 없으면 자동으로 넘겨요. 카드 효과는 효과 도우미 버튼으로 처리해요. 규칙 도우미는 진행을 돕는 보조 기능이라, 경고가 떠도 <b>그래도 진행</b>을 누르거나 수동 도구로 고칠 수 있어요.',
+    foot: '민물고래 대결은 Riot Games의 “Legal Jibber Jabber” 정책에 따라 만든 비공식 팬 프로젝트입니다. 카드 이름과 이미지는 Riot Games 저작물입니다. 규칙 도우미는 진행을 돕는 보조 기능이며, 모든 판정은 플레이어가 직접 확인하고 고칠 수 있습니다. 광고·순위·승률 기록이 없습니다.',
+    issueChamp: '선발 챔피언', issueMain: '주 덱 {n}/40', issueBf: '전장 {n}/3',
+    bfPickT: '이 덱엔 전장이 <b>{n}/3장</b>이에요. 대결에서는 덱의 전장 3장 중 1장이 무작위로 나와요. 아래에서 골라 덱에 넣어 주세요.', bfPickDone: '전장 3장이 모두 들어갔어요.', bfSaved: '덱에 전장을 넣었어요 (이 기기의 덱 빌더에도 반영돼요)', bfMax: '전장은 3장까지 넣을 수 있어요',
+    mullSub: '바꿀 카드를 최대 {n}장 고르세요. 새로 뽑은 뒤, 바꾼 카드는 주 덱 맨 아래로 재활용돼요.',
+    deck: '주 덱', runeDeck: '룬 덱', trash: '폐기장', banish: '추방지', base: '기지', hand: '손', runes: '룬', legend: '전설', champ: '챔피언 구역', field: '전장', peekRow: '주 덱 위',
+    turnTag: '턴', turnMine: '내 턴', turnOpp: '{n}의 턴', turnN: '{n}턴',
+    PH_awaken: '각성', PH_begin: '개시', PH_channel: '전개', PH_draw: '뽑기', PH_main: '주요', PH_end: '종료',
+    phaseNote: '턴이 시작되면 각성(내 것 모두 준비) → 개시(점거 득점) → 전개(룬 2장) → 뽑기(1장)가 자동으로 지나가고 주요 단계가 돼요. 턴을 끝내면 모든 유닛이 회복되고 룬 구성이 비워져요.',
+    S_main: '<b>주요 단계</b> · 카드를 사용하거나 유닛을 이동하세요', S_oppTurn: '<b>{n}</b>의 주요 단계', S_chainMe: '체인: <b>{k}</b> · 반응하거나 넘겨서 해결하세요', S_chainWait: '체인 · <b>{n}</b>의 응답을 기다리는 중', S_sdMe: '<b>결전</b> · 내 집중 · [행동]·[반응] 카드를 쓰거나 넘기세요', S_sdMeC: '<b>전투 결전</b> · 내 집중 · [행동]·[반응] 카드를 쓰거나 넘기세요', S_sdWait: '결전 · <b>{n}</b>의 집중', S_cb: '<b>전투 피해</b>를 확인하고 적용하세요', S_undoWait: '되돌리기 요청을 보냈어요',
+    endTurn: '턴 종료', pass: '넘기기', passResolve: '넘기기 (해결)', undo: '되돌리기', energy: '에너지', power: '힘', anyPow: '아무 힘',
+    chain: '체인', prioOf: '우선권: {n}', showdown: '결전', combat: '전투', focusOf: '집중: {n}', combatCheck: '전투 피해 확인',
+    ctlNone: '통제 없음', ctlMe: '내 통제', ctlOf: '{n} 통제', scored: '득점 ✓', stunned: '기절',
+    attackerN: '공격자 · {n}', defenderN: '방어자 · {n}', mightN: '위력 {n}', willDie: '처치됨', cbNote: '피해는 자동으로 배분했어요: [탱커] 먼저, [후방] 나중, 처치할 수 있는 유닛부터. 숫자를 눌러 고칠 수 있어요. 적용하면 처치 → 모든 유닛 회복 → 방어자가 남으면 공격자 귀환 → 통제·정복 순서로 처리돼요.', cbApply: '전투 피해 적용', cbManual: '수동으로 처리',
+    playBase: '기지에 사용', playField: '전장 {n}에 사용', playSpell: '사용하기 (체인에 올림)', playAcc: '가속해서 기지에 사용', accSub: '+에너지 1 · 힘 1 · 준비 상태로', playHidden: '공개하고 사용', free: '비용 없음', notCtl: '통제하지 않은 전장', hideAt: '전장 {n}에 숨기기', hideSub: '아무 힘 1', manual: '수동', mFree: '비용 없이 사용', canPay: '룬으로 낼 수 있어요', cantPay: '룬이 모자라요 · 에너지 {e}·힘 {p} 필요 (쓸 수 있는 에너지 {he}·힘 {hp})',
+    moveTo: '{z}(으)로 이동', moveAll: '준비된 유닛 {n}명 모두 {z}(으)로', equipTo: '유닛에 장착…', useAbility: '효과 도우미 열기', detach: '{k} 떼어 기지로', mTm: '이번 턴 위력', mStun: '기절', mUnstun: '기절 풀기', mKillFx: '처치', mBounceFx: '손으로 되돌리기', mBanishFx: '추방', mRecallFx: '기지로 귀환', mFlip: '뒤집기 (숨기기)',
+    runeE: '탈진 → 에너지 +1', runeP: '재활용 → 힘 +1', runeTap: '탈진·준비 바꾸기 (수동)',
+    mDraw: '1장 뽑기', mDraw2: '2장 뽑기', mShuffle: '주 덱 섞기', mPeek: '위 {n}장 보기', mPeekOff: '보기 닫기', mChannel: '룬 1장 전개', mChannelEx: '룬 1장 탈진 상태로 전개', mView: '모두 보기',
+    mBase: '기지로', mField: '전장 {n}로', mHand: '손으로', mTrash: '폐기장으로', mBanish: '추방', mTop: '주 덱 맨 위로', mBottom: '주 덱 맨 아래로 (재활용)', mRuneBottom: '룬 덱 아래로 (재활용)', mChampZ: '챔피언 구역으로',
+    mTap: '탈진', mReady: '준비', mDmg: '피해', mBuff: '버프', mReveal: '상대에게 공개', mZoom: '크게 보기', mSetCtl: '통제 바꾸기 (수동)', ctlToMe: '내 통제로', ctlToOpp: '상대 통제로', ctlClear: '통제 없음으로',
+    autoPass: '응답할 카드가 없으면 자동 넘기기', tools: '도구', xp: 'XP', token: '토큰 만들기', tokenUnit: '유닛 토큰 (위력 {n})',
+    tgtPick: '대상을 고르세요 · {l}', done: '끝', cancel: '취소',
+    softTitle: '규칙 도우미', softQ: '그래도 진행할까요?', forceGo: '그래도 진행',
+    undoAsk: '{n}님이 되돌리기를 요청했어요', undoOk: '허락', undoNo: '거절',
+    fxTitle: '효과 도우미', W_onPlay: '사용했을 때', W_resolve: '주문 해결', W_deathknell: '죽음의 종소리', W_conquer: '정복했을 때', W_hold: '점거했을 때', W_attack: '공격할 때', W_defend: '방어할 때', W_start: '턴 시작', W_end: '턴 끝', W_ability: '능력',
+    fxDmg: '피해 {n} 주기', fxDmgAll: '피해 {n} (여러 대상)', fxDraw: '{n}장 뽑기', fxChannel: '룬 {n}장 전개', fxKill: '처치', fxStun: '기절', fxBuff: '버프', fxMightP: '위력 +{n} (이번 턴)', fxMightM: '위력 −{n} (이번 턴)', fxReady: '준비', fxExhaust: '탈진', fxBounce: '손으로 되돌리기', fxRecall: '귀환', fxBanish: '추방', fxHeal: '회복', fxScore: '{n}점 얻기', fxPeek: '주 덱 위 {n}장 보기 (예측)', fxXp: 'XP +{n}', fxAddE: '에너지 +{n}', fxAddP: '힘 +1', fxToken: '{k} 토큰 {n}개', fxEquip: '유닛에 장착', fxLegion: '군단 조건 충족 (이번 턴 다른 카드 사용)', fxLegionNo: '군단 조건 아직 아님', fxClose: '닫기', fxNext: '다음 ({n})', fxHint: '버튼은 결과만 처리해요. 대상·조건은 카드 문구를 보고 정하세요.',
+    E_notTurn: '지금은 내 턴이 아니에요.', E_busy: '체인·결전·전투가 진행 중이에요.', E_needReaction: '체인이 있을 땐 [반응] 카드만 쓸 수 있어요.', E_needAction: '결전 중엔 [행동]·[반응] 카드만 쓸 수 있어요.', E_notYourBf: '내가 통제한 전장에만 사용할 수 있어요.', E_cost: '룬이 모자라요. 에너지 {e}·힘 {p}이 필요해요 (쓸 수 있는 에너지 {he}·힘 {hp}).', E_exhausted: '{k}은(는) 탈진 상태라 이동할 수 없어요.', E_stunned: '{k}은(는) 기절해서 이동할 수 없어요.', E_needGanking: '전장에서 전장으로 옮기려면 [개입]이 필요해요.', E_hiddenWait: '숨긴 카드는 다음 턴부터 쓸 수 있어요.', E_notHidden: '[숨겨짐]이 없는 카드예요.', E_alreadyHidden: '이 전장엔 이미 숨긴 카드가 있어요.', E_notPrio: '지금은 우선권이 없어요.', E_notFocus: '지금은 집중이 없어요.', E_nothing: '넘길 것이 없어요.', E_noUndo: '되돌릴 행동이 없어요.', E_undoOther: '상대의 마지막 행동은 되돌릴 수 없어요.', E_zone: '여기서는 사용할 수 없어요.', E_type: '이 카드는 사용할 수 없어요.', E_bug: '처리하지 못했어요. 다시 해 보세요.',
+    B_myTurn: '내 턴', B_oppTurn: '{n}의 턴', B_showdown: '결전!', B_combat: '전투!', B_conquer: '정복 +1', B_hold: '점거 +1', B_finalDraw: '마지막 1점 대신 1장 뽑기', B_burnout: '소진! 상대 +1점',
+    L_start: '게임 준비 · 선공 {f}', L_begin: '게임 시작', L_turn: '{w}의 {n}턴', L_startTurn: '{w} 각성 → 룬 {ch}장 전개{x} → {dr}장 뽑기', L_extra: ' (후공 +1)', L_hold: '{w} {k} 점거 +1 → {v}점', L_conquer: '{w} {k} 정복 +1 → {v}점', L_finalDraw: '{w} 마지막 1점은 이번 턴에 모든 전장을 득점해야 해요 → 대신 1장 뽑기', L_burnout: '{w} 주 덱 소진 → 폐기장을 섞어 주 덱으로, 상대 +1점', L_endTurn: '{w} 턴 종료 · 모든 유닛 회복',
+    L_play: '{w} {k} 사용{where}', W_base: ' → 기지', W_field: ' → 전장 {n}', W_chain: ' (체인)', W_acc: ' · 가속', W_hid: ' · 숨긴 카드 공개', L_pay: '{w} 비용 지불 · {parts}', P_ex: '룬 탈진 {n}', P_rc: '룬 재활용 {n}', P_pool: '룬 구성 {n}', L_runeE: '{w} 룬 탈진 → 에너지 +1', L_runeP: '{w} 룬 재활용 → 힘 +1', L_hide: '{w} 카드를 숨겼어요{f}', L_unhide: '{w} {k} 공개', L_go: '{w} {ks} 이동 → {to}', L_showdown: '{k}: 결전 시작 · {w} 집중', L_showdownC: '{k}: 전투 결전 시작 · 공격자 {w}', L_pass: '{w} 넘기기', L_passAuto: '{w} 넘기기 (응답할 카드 없음)', L_resolve: '{k} 해결', L_combatReady: '전투 피해 확인 · {k}', L_combat: '전투! 위력 {ma} 대 {md}', L_kill: '{k} 처치 → 폐기장', L_recall: '공격자 {n}명 기지로 귀환', L_ctl: '{w} {k} 통제', L_lose: '{w} 전장 {n} 통제를 잃었어요', L_combatManual: '{w} 전투를 수동으로 처리', L_hiddenLost: '숨긴 카드가 폐기장으로 (전장 통제 없음)', L_equip: '{w} {k} → {to} 장착', L_fx: '{w} {k}: {what}', L_token: '{w} {k} 토큰 {n}개', L_mv: '{w} {k} {from} → {to}', L_exhaust: '{w} {k} 탈진', L_ready: '{w} {k} 준비', L_dmg: '{w} {k} 피해 {v}', L_buff: '{w} {k} 버프 {v}', L_tm: '{w} {k} 이번 턴 위력 {v}', L_stun: '{w} {k} 기절', L_unstun: '{w} {k} 기절 풀림', L_draw: '{w} {n}장 뽑음', L_channel: '{w} 룬 {n}장 전개', L_shuffle: '{w} 주 덱 섞음', L_peek: '{w} 주 덱 위 {n}장 확인', L_score: '{w} 점수 {v} (수동)', L_xp: '{w} XP {v}', L_undoAsk: '{w} 되돌리기 요청', L_undone: '한 단계 되돌렸어요', L_undoNo: '{w} 되돌리기 거절', L_forced: '{w} 규칙 도우미 경고를 넘기고 진행', L_setCtl: '{w} 전장 {n} 통제를 손으로 바꿈', L_reveal: '{w} 손 공개: {k}', L_mull: '{w} 멀리건 {n}장', L_empty: '{w} 주 덱이 비었어요',
+    FX_dmg: '피해 {n}', FX_heal: '회복', FX_buff: '버프', FX_might: '이번 턴 위력 {n}', FX_stun: '기절', FX_ready: '준비', FX_exhaust: '탈진', FX_kill: '처치', FX_bounce: '손으로', FX_banish: '추방', FX_recall: '귀환',
+    Z_hand: '손', Z_main: '주 덱', Z_mainTop: '주 덱 위', Z_mainBottom: '주 덱 아래', Z_runeDeck: '룬 덱', Z_runeBottom: '룬 덱 아래', Z_runes: '룬', Z_base: '기지', Z_trash: '폐기장', Z_banish: '추방지', Z_champ: '챔피언 구역', Z_field0: '전장 1', Z_field1: '전장 2', Z_att: '장착'
+  },
+  en: {
+    lobbyKeep: 'Your game is still on. Press “Return” at the top to pick it up again.', backLobby: 'Lobby',
+    lbSub: 'Bring a deck from the Deck Builder and play 1v1 in real time. Rune channeling, draws, paying costs, exhausting, showdowns and scoring are handled by helpers, and you can override any call by hand.',
+    how: '<b>How it works.</b> Tap a card in hand to see where it can go and what it costs, or drag it onto a battlefield. Drag a unit to a battlefield to move it (it exhausts). Use <b>Pass</b> (Space) during chains and showdowns; if you have no responses it passes for you. Card effects are handled with the effect helper buttons. Helpers only assist: when one warns you, press <b>Do it anyway</b> or fix things with the manual tools.',
+    foot: 'RBWHALE Battle is an unofficial fan project under Riot Games\' “Legal Jibber Jabber” policy. Card names and images belong to Riot Games. Rules helpers only assist; players can check and change every call. No ads, rankings or win-rate tracking.',
+    issueChamp: 'Chosen Champion', issueMain: 'Main deck {n}/40', issueBf: 'Battlefields {n}/3',
+    bfPickT: 'This deck has <b>{n}/3 battlefields</b>. In a game, one of your 3 battlefields is picked at random. Choose them below to add them to the deck.', bfPickDone: 'All 3 battlefields are in.', bfSaved: 'Battlefields saved to the deck (also in this device\'s Deck Builder)', bfMax: 'A deck holds up to 3 battlefields',
+    mullSub: 'Pick up to {n} cards to replace. You draw first, then the replaced cards are recycled to the bottom of your main deck.',
+    deck: 'Main deck', runeDeck: 'Rune deck', trash: 'Trash', banish: 'Banishment', base: 'Base', hand: 'Hand', runes: 'Runes', legend: 'Legend', champ: 'Champion zone', field: 'Battlefield', peekRow: 'Top of main deck',
+    turnTag: 'TURN', turnMine: 'Your turn', turnOpp: '{n}\'s turn', turnN: 'Turn {n}',
+    PH_awaken: 'Awaken', PH_begin: 'Beginning', PH_channel: 'Channel', PH_draw: 'Draw', PH_main: 'Main', PH_end: 'End',
+    phaseNote: 'At the start of a turn, Awaken (ready your things) → Beginning (Hold scoring) → Channel (2 runes) → Draw (1) run by themselves, then it is your Main phase. Ending the turn heals all units and empties rune pools.',
+    S_main: '<b>Main phase</b> · play cards or move units', S_oppTurn: '<b>{n}</b>\'s Main phase', S_chainMe: 'Chain: <b>{k}</b> · react or pass to resolve', S_chainWait: 'Chain · waiting for <b>{n}</b>', S_sdMe: '<b>Showdown</b> · your Focus · play an [Action]/[Reaction] or pass', S_sdMeC: '<b>Combat showdown</b> · your Focus · play an [Action]/[Reaction] or pass', S_sdWait: 'Showdown · <b>{n}</b> has Focus', S_cb: 'Check and apply <b>combat damage</b>', S_undoWait: 'Undo requested',
+    endTurn: 'End turn', pass: 'Pass', passResolve: 'Pass (resolve)', undo: 'Undo', energy: 'Energy', power: 'Power', anyPow: 'Any power',
+    chain: 'Chain', prioOf: 'Priority: {n}', showdown: 'Showdown', combat: 'Combat', focusOf: 'Focus: {n}', combatCheck: 'Check combat damage',
+    ctlNone: 'Uncontrolled', ctlMe: 'You control', ctlOf: '{n} controls', scored: 'Scored ✓', stunned: 'Stunned',
+    attackerN: 'Attacker · {n}', defenderN: 'Defender · {n}', mightN: 'Might {n}', willDie: 'dies', cbNote: 'Damage was assigned for you: [Tank] first, [Backline] last, units that can be killed first. Tap the numbers to change it. Applying it kills units → heals all units → recalls attackers if defenders remain → control and Conquer.', cbApply: 'Apply combat damage', cbManual: 'Handle manually',
+    playBase: 'Play to base', playField: 'Play to battlefield {n}', playSpell: 'Play (goes on the chain)', playAcc: 'Accelerate to base', accSub: '+1 Energy · 1 Power · enters ready', playHidden: 'Reveal and play', free: 'free', notCtl: 'not controlled', hideAt: 'Hide at battlefield {n}', hideSub: 'any 1 Power', manual: 'Manual', mFree: 'Play without paying', canPay: 'Your runes can pay for this', cantPay: 'Not enough runes · needs {e} Energy, {p} Power (you have {he}, {hp})',
+    moveTo: 'Move to {z}', moveAll: 'Move all {n} ready units to {z}', equipTo: 'Equip to a unit…', useAbility: 'Open effect helper', detach: 'Detach {k} to base', mTm: 'Might this turn', mStun: 'Stun', mUnstun: 'Remove stun', mKillFx: 'Kill', mBounceFx: 'Return to hand', mBanishFx: 'Banish', mRecallFx: 'Recall to base', mFlip: 'Flip (hide)',
+    runeE: 'Exhaust → +1 Energy', runeP: 'Recycle → +1 Power', runeTap: 'Toggle exhausted (manual)',
+    mDraw: 'Draw 1', mDraw2: 'Draw 2', mShuffle: 'Shuffle', mPeek: 'Look at top {n}', mPeekOff: 'Stop looking', mChannel: 'Channel 1 rune', mChannelEx: 'Channel 1 rune exhausted', mView: 'View all',
+    mBase: 'To base', mField: 'To battlefield {n}', mHand: 'To hand', mTrash: 'To trash', mBanish: 'Banish', mTop: 'Main deck top', mBottom: 'Main deck bottom (recycle)', mRuneBottom: 'Recycle (rune deck bottom)', mChampZ: 'To Champion zone',
+    mTap: 'Exhaust', mReady: 'Ready', mDmg: 'Damage', mBuff: 'Buff', mReveal: 'Reveal to opponent', mZoom: 'Zoom', mSetCtl: 'Set control (manual)', ctlToMe: 'Me', ctlToOpp: 'Opponent', ctlClear: 'Nobody',
+    autoPass: 'Auto-pass when I have no responses', tools: 'Tools', xp: 'XP', token: 'Create token', tokenUnit: 'Unit token ({n} Might)',
+    tgtPick: 'Choose a target · {l}', done: 'Done', cancel: 'Cancel',
+    softTitle: 'Rules helper', softQ: 'Do it anyway?', forceGo: 'Do it anyway',
+    undoAsk: '{n} asks to undo', undoOk: 'Allow', undoNo: 'Decline',
+    fxTitle: 'Effect helper', W_onPlay: 'When played', W_resolve: 'Spell resolves', W_deathknell: 'Deathknell', W_conquer: 'On conquer', W_hold: 'On hold', W_attack: 'On attack', W_defend: 'On defend', W_start: 'Turn start', W_end: 'Turn end', W_ability: 'Ability',
+    fxDmg: 'Deal {n}', fxDmgAll: 'Deal {n} (several)', fxDraw: 'Draw {n}', fxChannel: 'Channel {n}', fxKill: 'Kill', fxStun: 'Stun', fxBuff: 'Buff', fxMightP: '+{n} Might this turn', fxMightM: '−{n} Might this turn', fxReady: 'Ready', fxExhaust: 'Exhaust', fxBounce: 'Return to hand', fxRecall: 'Recall', fxBanish: 'Banish', fxHeal: 'Heal', fxScore: 'Gain {n} point', fxPeek: 'Look at top {n} (Predict)', fxXp: '+{n} XP', fxAddE: '+{n} Energy', fxAddP: '+1 Power', fxToken: '{n}× {k} token', fxEquip: 'Equip to a unit', fxLegion: 'Legion is on (you played another card this turn)', fxLegionNo: 'Legion not on yet', fxClose: 'Close', fxNext: 'Next ({n})', fxHint: 'Buttons only apply results. Read the card to choose targets and check conditions.',
+    E_notTurn: 'It is not your turn.', E_busy: 'A chain, showdown or combat is in progress.', E_needReaction: 'Only [Reaction] cards can be played while a chain is open.', E_needAction: 'Only [Action]/[Reaction] cards can be played in a showdown.', E_notYourBf: 'You can only play there if you control that battlefield.', E_cost: 'Not enough runes. Needs {e} Energy and {p} Power (you have {he} and {hp}).', E_exhausted: '{k} is exhausted and cannot move.', E_stunned: '{k} is stunned and cannot move.', E_needGanking: 'Moving between battlefields needs [Ganking].', E_hiddenWait: 'Hidden cards can be played from your next turn.', E_notHidden: 'This card does not have [Hidden].', E_alreadyHidden: 'You already have a hidden card there.', E_notPrio: 'You do not have priority.', E_notFocus: 'You do not have Focus.', E_nothing: 'Nothing to pass.', E_noUndo: 'Nothing to undo.', E_undoOther: 'You cannot undo your opponent\'s action.', E_zone: 'That card cannot be played from here.', E_type: 'That card cannot be played.', E_bug: 'Something went wrong. Please try again.',
+    B_myTurn: 'Your turn', B_oppTurn: '{n}\'s turn', B_showdown: 'Showdown!', B_combat: 'Combat!', B_conquer: 'Conquer +1', B_hold: 'Hold +1', B_finalDraw: 'Draw instead of the final point', B_burnout: 'Burn Out! Opponent +1',
+    L_start: 'Game ready · {f} goes first', L_begin: 'Game start', L_turn: '{w} · turn {n}', L_startTurn: '{w} awakens → channels {ch} runes{x} → draws {dr}', L_extra: ' (second player +1)', L_hold: '{w} holds {k} +1 → {v}', L_conquer: '{w} conquers {k} +1 → {v}', L_finalDraw: '{w} must score every battlefield this turn for the final point → draws 1 instead', L_burnout: '{w} burns out → trash shuffled into the main deck, opponent +1', L_endTurn: '{w} ends the turn · all units heal',
+    L_play: '{w} plays {k}{where}', W_base: ' → base', W_field: ' → battlefield {n}', W_chain: ' (chain)', W_acc: ' · Accelerate', W_hid: ' · from hiding', L_pay: '{w} pays · {parts}', P_ex: '{n} rune(s) exhausted', P_rc: '{n} recycled', P_pool: 'pool {n}', L_runeE: '{w} exhausts a rune → +1 Energy', L_runeP: '{w} recycles a rune → +1 Power', L_hide: '{w} hides a card{f}', L_unhide: '{w} reveals {k}', L_go: '{w} moves {ks} → {to}', L_showdown: '{k}: showdown · {w} has Focus', L_showdownC: '{k}: combat · {w} attacks', L_pass: '{w} passes', L_passAuto: '{w} passes (no responses)', L_resolve: '{k} resolves', L_combatReady: 'Combat damage check · {k}', L_combat: 'Combat! Might {ma} vs {md}', L_kill: '{k} killed → trash', L_recall: '{n} attacker(s) recalled to base', L_ctl: '{w} controls {k}', L_lose: '{w} loses control of battlefield {n}', L_combatManual: '{w} handles combat manually', L_hiddenLost: 'A hidden card went to the trash (no control)', L_equip: '{w} equips {k} → {to}', L_fx: '{w} {k}: {what}', L_token: '{w} creates {n}× {k}', L_mv: '{w} {k} {from} → {to}', L_exhaust: '{w} exhausts {k}', L_ready: '{w} readies {k}', L_dmg: '{w}: {k} damage {v}', L_buff: '{w}: {k} buff {v}', L_tm: '{w}: {k} might this turn {v}', L_stun: '{w} stuns {k}', L_unstun: '{w}: {k} no longer stunned', L_draw: '{w} drew {n}', L_channel: '{w} channeled {n}', L_shuffle: '{w} shuffled', L_peek: '{w} looked at the top {n}', L_score: '{w} now has {v} points (manual)', L_xp: '{w} XP {v}', L_undoAsk: '{w} asked to undo', L_undone: 'One step undone', L_undoNo: '{w} declined the undo', L_forced: '{w} overrode a rules helper warning', L_setCtl: '{w} set control of battlefield {n} by hand', L_reveal: '{w} reveals from hand: {k}', L_mull: '{w} mulliganed {n}', L_empty: '{w}\'s main deck is empty',
+    FX_dmg: 'damage {n}', FX_heal: 'heal', FX_buff: 'buff', FX_might: 'might this turn {n}', FX_stun: 'stun', FX_ready: 'ready', FX_exhaust: 'exhaust', FX_kill: 'kill', FX_bounce: 'to hand', FX_banish: 'banish', FX_recall: 'recall',
+    Z_hand: 'hand', Z_main: 'main deck', Z_mainTop: 'main deck top', Z_mainBottom: 'main deck bottom', Z_runeDeck: 'rune deck', Z_runeBottom: 'rune deck bottom', Z_runes: 'runes', Z_base: 'base', Z_trash: 'trash', Z_banish: 'banishment', Z_champ: 'champion zone', Z_field0: 'battlefield 1', Z_field1: 'battlefield 2', Z_att: 'attached'
+  },
+  zh: {
+    lobbyKeep: '对战仍在进行。点击上方“返回”即可继续。', backLobby: '大厅',
+    lbSub: '用卡组构筑里的卡组与他人实时 1v1。符文引导、抽牌、支付费用、横置、对决和得分由助手处理，任何判定都可以手动修改。',
+    how: '<b>玩法。</b>点击手牌查看可打出的位置与费用，也可拖到战场。把单位拖到战场即移动（横置）。连锁与对决中按<b>让过</b>（空格）推进，没有可回应的卡会自动让过。卡牌效果用效果助手按钮处理。助手只是辅助：出现警告时可以按<b>仍然继续</b>或用手动工具修改。',
+    foot: '民物鲸对战是依照 Riot Games “Legal Jibber Jabber” 政策制作的非官方粉丝项目。卡牌名称与图片归 Riot Games 所有。规则助手只是辅助，所有判定都可由玩家确认和修改。没有广告、排名或胜率记录。',
+    issueChamp: '指定英雄', issueMain: '主卡组 {n}/40', issueBf: '战场 {n}/3',
+    bfPickT: '这个卡组有 <b>{n}/3 张战场</b>。对战时会从 3 张战场中随机选 1 张。请在下面选择加入卡组。', bfPickDone: '3 张战场都已加入。', bfSaved: '战场已存入卡组（本设备的卡组构筑也会同步）', bfMax: '最多 3 张战场',
+    mullSub: '最多选择 {n} 张替换。先抽新牌，再把替换的卡回收到主卡组底。',
+    deck: '主卡组', runeDeck: '符文卡组', trash: '废牌堆', banish: '放逐区', base: '基地', hand: '手牌', runes: '符文', legend: '传奇', champ: '英雄区', field: '战场', peekRow: '主卡组顶',
+    turnTag: '回合', turnMine: '我的回合', turnOpp: '{n} 的回合', turnN: '第 {n} 回合',
+    PH_awaken: '唤醒', PH_begin: '开始', PH_channel: '引导', PH_draw: '抽牌', PH_main: '主要', PH_end: '结束',
+    phaseNote: '回合开始时自动进行：唤醒（重置）→ 开始（据守得分）→ 引导（2 张符文）→ 抽牌（1 张），然后进入主要阶段。结束回合会治疗所有单位并清空符文池。',
+    S_main: '<b>主要阶段</b> · 打出卡牌或移动单位', S_oppTurn: '<b>{n}</b> 的主要阶段', S_chainMe: '连锁：<b>{k}</b> · 回应或让过以结算', S_chainWait: '连锁 · 等待 <b>{n}</b>', S_sdMe: '<b>对决</b> · 你有焦点 · 使用[行动]/[反应]或让过', S_sdMeC: '<b>战斗对决</b> · 你有焦点', S_sdWait: '对决 · <b>{n}</b> 有焦点', S_cb: '确认并结算<b>战斗伤害</b>', S_undoWait: '已请求撤销',
+    endTurn: '结束回合', pass: '让过', passResolve: '让过（结算）', undo: '撤销', energy: '能量', power: '符能', anyPow: '任意符能',
+    chain: '连锁', prioOf: '优先权：{n}', showdown: '对决', combat: '战斗', focusOf: '焦点：{n}', combatCheck: '确认战斗伤害',
+    ctlNone: '无人控制', ctlMe: '我控制', ctlOf: '{n} 控制', scored: '已得分 ✓', stunned: '眩晕',
+    attackerN: '攻击方 · {n}', defenderN: '防守方 · {n}', mightN: '战力 {n}', willDie: '被消灭', cbNote: '伤害已自动分配：[坦克]优先，[后排]最后，先分给能消灭的单位。点击数字可修改。', cbApply: '结算战斗伤害', cbManual: '手动处理',
+    playBase: '打到基地', playField: '打到战场 {n}', playSpell: '打出（进入连锁）', playAcc: '加速打到基地', accSub: '+1 能量 · 1 符能 · 以重置状态进场', playHidden: '翻开并打出', free: '免费', notCtl: '未控制的战场', hideAt: '隐藏到战场 {n}', hideSub: '任意 1 符能', manual: '手动', mFree: '不支付费用打出', canPay: '符文足够支付', cantPay: '符文不足 · 需要能量 {e}、符能 {p}（可用 {he}、{hp}）',
+    moveTo: '移动到{z}', moveAll: '把 {n} 个重置单位都移到{z}', equipTo: '装配到单位…', useAbility: '打开效果助手', detach: '把 {k} 卸到基地', mTm: '本回合战力', mStun: '眩晕', mUnstun: '解除眩晕', mKillFx: '消灭', mBounceFx: '弹回手牌', mBanishFx: '放逐', mRecallFx: '召回基地', mFlip: '翻面（隐藏）',
+    runeE: '横置 → 能量 +1', runeP: '回收 → 符能 +1', runeTap: '切换横置（手动）',
+    mDraw: '抽 1 张', mDraw2: '抽 2 张', mShuffle: '洗主卡组', mPeek: '查看顶部 {n} 张', mPeekOff: '停止查看', mChannel: '引导 1 张符文', mChannelEx: '横置引导 1 张符文', mView: '查看全部',
+    mBase: '到基地', mField: '到战场 {n}', mHand: '回手', mTrash: '进废牌堆', mBanish: '放逐', mTop: '主卡组顶', mBottom: '主卡组底（回收）', mRuneBottom: '回收（符文卡组底）', mChampZ: '到英雄区',
+    mTap: '横置', mReady: '重置', mDmg: '伤害', mBuff: '增益', mReveal: '向对手展示', mZoom: '放大', mSetCtl: '修改控制（手动）', ctlToMe: '我', ctlToOpp: '对手', ctlClear: '无人',
+    autoPass: '没有可回应的卡时自动让过', tools: '工具', xp: 'XP', token: '创建衍生物', tokenUnit: '单位衍生物（战力 {n}）',
+    tgtPick: '选择目标 · {l}', done: '完成', cancel: '取消',
+    softTitle: '规则助手', softQ: '仍然继续吗？', forceGo: '仍然继续',
+    undoAsk: '{n} 请求撤销', undoOk: '同意', undoNo: '拒绝',
+    fxTitle: '效果助手', W_onPlay: '打出时', W_resolve: '法术结算', W_deathknell: '丧钟', W_conquer: '征服时', W_hold: '据守时', W_attack: '攻击时', W_defend: '防守时', W_start: '回合开始', W_end: '回合结束', W_ability: '能力',
+    fxDmg: '造成 {n} 伤害', fxDmgAll: '造成 {n}（多个目标）', fxDraw: '抽 {n} 张', fxChannel: '引导 {n} 张', fxKill: '消灭', fxStun: '眩晕', fxBuff: '增益', fxMightP: '本回合战力 +{n}', fxMightM: '本回合战力 −{n}', fxReady: '重置', fxExhaust: '横置', fxBounce: '弹回手牌', fxRecall: '召回', fxBanish: '放逐', fxHeal: '治疗', fxScore: '获得 {n} 分', fxPeek: '查看顶部 {n} 张（预测）', fxXp: 'XP +{n}', fxAddE: '能量 +{n}', fxAddP: '符能 +1', fxToken: '{k} 衍生物 {n} 个', fxEquip: '装配到单位', fxLegion: '军团已满足', fxLegionNo: '军团尚未满足', fxClose: '关闭', fxNext: '下一个（{n}）', fxHint: '按钮只处理结果。目标和条件请看卡牌文字。',
+    E_notTurn: '现在不是你的回合。', E_busy: '连锁、对决或战斗进行中。', E_needReaction: '连锁中只能使用[反应]卡。', E_needAction: '对决中只能使用[行动]/[反应]卡。', E_notYourBf: '只能打到你控制的战场。', E_cost: '符文不足。需要能量 {e}、符能 {p}（可用 {he}、{hp}）。', E_exhausted: '{k} 已横置，不能移动。', E_stunned: '{k} 被眩晕，不能移动。', E_needGanking: '战场之间移动需要[游走]。', E_hiddenWait: '隐藏的卡下回合起才能使用。', E_notHidden: '这张卡没有[隐藏]。', E_alreadyHidden: '这个战场已有你隐藏的卡。', E_notPrio: '你没有优先权。', E_notFocus: '你没有焦点。', E_nothing: '没有可让过的。', E_noUndo: '没有可撤销的操作。', E_undoOther: '不能撤销对手的操作。', E_zone: '这里不能打出。', E_type: '这张卡不能打出。', E_bug: '处理失败，请重试。',
+    B_myTurn: '我的回合', B_oppTurn: '{n} 的回合', B_showdown: '对决！', B_combat: '战斗！', B_conquer: '征服 +1', B_hold: '据守 +1', B_finalDraw: '最后 1 分改为抽 1 张', B_burnout: '燃尽！对手 +1',
+    L_start: '准备开始 · 先手 {f}', L_begin: '对战开始', L_turn: '{w} · 第 {n} 回合', L_startTurn: '{w} 唤醒 → 引导 {ch} 张符文{x} → 抽 {dr} 张', L_extra: '（后手 +1）', L_hold: '{w} 据守 {k} +1 → {v}', L_conquer: '{w} 征服 {k} +1 → {v}', L_finalDraw: '{w} 本回合未在所有战场得分 → 改为抽 1 张', L_burnout: '{w} 燃尽 → 废牌堆洗回主卡组，对手 +1', L_endTurn: '{w} 结束回合 · 所有单位治疗',
+    L_play: '{w} 打出 {k}{where}', W_base: ' → 基地', W_field: ' → 战场 {n}', W_chain: '（连锁）', W_acc: ' · 加速', W_hid: ' · 翻开隐藏', L_pay: '{w} 支付 · {parts}', P_ex: '横置符文 {n}', P_rc: '回收符文 {n}', P_pool: '符文池 {n}', L_runeE: '{w} 横置符文 → 能量 +1', L_runeP: '{w} 回收符文 → 符能 +1', L_hide: '{w} 隐藏了一张卡{f}', L_unhide: '{w} 翻开 {k}', L_go: '{w} 移动 {ks} → {to}', L_showdown: '{k}：对决 · {w} 有焦点', L_showdownC: '{k}：战斗 · {w} 进攻', L_pass: '{w} 让过', L_passAuto: '{w} 让过（无可回应）', L_resolve: '{k} 结算', L_combatReady: '确认战斗伤害 · {k}', L_combat: '战斗！战力 {ma} 对 {md}', L_kill: '{k} 被消灭 → 废牌堆', L_recall: '{n} 个攻击者召回基地', L_ctl: '{w} 控制 {k}', L_lose: '{w} 失去战场 {n} 的控制', L_combatManual: '{w} 手动处理战斗', L_hiddenLost: '隐藏的卡进入废牌堆（失去控制）', L_equip: '{w} 把 {k} 装配到 {to}', L_fx: '{w} {k}：{what}', L_token: '{w} 创建 {k} ×{n}', L_mv: '{w} {k} {from} → {to}', L_exhaust: '{w} 横置 {k}', L_ready: '{w} 重置 {k}', L_dmg: '{w}：{k} 伤害 {v}', L_buff: '{w}：{k} 增益 {v}', L_tm: '{w}：{k} 本回合战力 {v}', L_stun: '{w} 眩晕 {k}', L_unstun: '{w}：{k} 解除眩晕', L_draw: '{w} 抽了 {n} 张', L_channel: '{w} 引导 {n} 张符文', L_shuffle: '{w} 洗牌', L_peek: '{w} 查看顶部 {n} 张', L_score: '{w} 分数 {v}（手动）', L_xp: '{w} XP {v}', L_undoAsk: '{w} 请求撤销', L_undone: '已撤销一步', L_undoNo: '{w} 拒绝撤销', L_forced: '{w} 忽略规则助手警告继续', L_setCtl: '{w} 手动修改战场 {n} 的控制', L_reveal: '{w} 展示手牌：{k}', L_mull: '{w} 调度 {n} 张', L_empty: '{w} 的主卡组空了',
+    FX_dmg: '伤害 {n}', FX_heal: '治疗', FX_buff: '增益', FX_might: '本回合战力 {n}', FX_stun: '眩晕', FX_ready: '重置', FX_exhaust: '横置', FX_kill: '消灭', FX_bounce: '回手', FX_banish: '放逐', FX_recall: '召回',
+    Z_hand: '手牌', Z_main: '主卡组', Z_mainTop: '主卡组顶', Z_mainBottom: '主卡组底', Z_runeDeck: '符文卡组', Z_runeBottom: '符文卡组底', Z_runes: '符文', Z_base: '基地', Z_trash: '废牌堆', Z_banish: '放逐区', Z_champ: '英雄区', Z_field0: '战场 1', Z_field1: '战场 2', Z_att: '装配'
+  }
+};
+for (const l in STR_G) Object.assign(STR[l], STR_G[l]);
 function t(k, v) { let s = (STR[UI] && STR[UI][k]) || STR.ko[k] || k; if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; }
 function L3(ko, en, zh) { return UI === 'en' ? en : UI === 'zh' ? (zh || en) : ko; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
@@ -689,6 +978,7 @@ function renderDeckList() {
   }).join('');
   const d = curDeck(); const iss = d && deckIssues(d, lobbyEnv);
   $('deckIssues').textContent = iss && iss.level !== 'ok' ? iss.bad.concat(iss.warn).join(' · ') : '';
+  renderBfPick();
 }
 async function refreshStats() {
   try {
@@ -748,17 +1038,90 @@ async function joinRoom(watch, codeArg) {
   catch (e) { toast(errMsg(e), true); }
 }
 
+// ---------- 로비: 덱에 전장 넣기 ----------
+// 대결은 덱의 전장 3장 중 1장이 무작위로 나온다. 덱에 전장이 모자라면 여기서 바로 골라 덱에 저장한다.
+function bfChoices(env) {
+  const ec = envCalc(env);
+  return ENTRIES.filter(e => e.type === 'battlefield' && ec.st[e.key] && ec.st[e.key].legal && !ec.st[e.key].banned)
+    .sort((a, b) => nameOf(a).localeCompare(nameOf(b), UI === 'ko' ? 'ko' : UI === 'zh' ? 'zh' : 'en'));
+}
+function saveDeckBf(d) {
+  try {
+    const o = JSON.parse(localStorage.getItem('rb_decks_v1') || 'null');
+    if (o && Array.isArray(o.decks)) {
+      const x = o.decks.find(z => z.id === d.id);
+      if (x) { x.bf = d.bf.slice(); if ('updated' in x) x.updated = Date.now(); localStorage.setItem('rb_decks_v1', JSON.stringify(o)); }
+    }
+  } catch (e) {}
+}
+function renderBfPick() {
+  const box = $('bfPick'); const d = curDeck();
+  if (!box) return;
+  if (!d) { box.hidden = true; return; }
+  d.bf = (d.bf || []).filter(k => E[k]);
+  const n = d.bf.length;
+  if (n >= 3 && !box.dataset.open) { box.hidden = true; return; }
+  box.hidden = false;
+  const list = bfChoices(lobbyEnv);
+  const on = new Set(d.bf);
+  box.innerHTML = '<p>' + (n >= 3 ? esc(t('bfPickDone')) : t('bfPickT', { n })) + '</p><div class="bfgrid">' + list.map(e => '<button class="bfopt' + (on.has(e.key) ? ' on' : '') + (BF_ROT[e.key] ? ' rot' : '') + '" data-bf="' + esc(e.key) + '" aria-pressed="' + on.has(e.key) + '" title="' + esc(nameOf(e)) + '"><img src="' + esc(thumb(cardImg(e.rep), 320)) + '" alt="" loading="lazy" data-k="' + esc(e.key) + '" onload="bfOptRot(this)"><span>' + esc(nameOf(e)) + '</span></button>').join('') + '</div>';
+  box.dataset.open = n < 3 ? '1' : box.dataset.open || '';
+}
+function bfOptRot(img) { if (img.naturalHeight > img.naturalWidth) { BF_ROT[img.dataset.k] = 1; img.parentNode.classList.add('rot'); } }
+function bindBfPick() {
+  $('bfPick').onclick = ev => {
+    const b = ev.target.closest('[data-bf]'); if (!b) return;
+    const d = curDeck(); if (!d) return;
+    const k = b.dataset.bf; d.bf = (d.bf || []).slice();
+    const i = d.bf.indexOf(k);
+    if (i >= 0) d.bf.splice(i, 1);
+    else if (d.bf.length >= 3) { toast(t('bfMax'), true); return; }
+    else d.bf.push(k);
+    saveDeckBf(d);
+    if (d.bf.length === 3) toast(t('bfSaved'));
+    renderDeckList();
+  };
+}
+
 // ================= 게임 =================
-let G = null, ES = null, ROOM = null;
+let G = null, PREV_G = null, ES = null, ROOM = null;
 let UNLOADING = false;
 addEventListener('pagehide', () => { UNLOADING = true; });
 addEventListener('beforeunload', () => { UNLOADING = true; });
 addEventListener('pageshow', () => { UNLOADING = false; });
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+try { history.scrollRestoration = 'manual'; } catch (e) {}
 function enterRoom(code) {
   ROOM = code; localStorage.setItem(ROOM_KEY, code);
   document.body.classList.add('in-game');
-  history.replaceState(null, '', '/battle#r=' + code);
+  // 대결 화면을 방문 기록 한 칸으로: 뒤로가기(버튼·휴대폰 제스처)를 누르면 사이트를 떠나지 않고 로비로
+  if (window.RBBack && !RBBack.has('game')) { history.replaceState(history.state, '', '/battle'); RBBack.open('game', gameBack, { url: '/battle#r=' + code, label: t('backLobby') }); }
+  else history.replaceState(history.state, '', '/battle#r=' + code);
   connect();
+}
+// 뒤로가기: 열려 있는 작은 창부터 닫고, 없으면 대결은 그대로 둔 채 로비로
+function gameBack() {
+  if (TGT) { endTarget(); return false; }
+  for (const id of ['askBox', 'zmodal', 'sheet', 'menu']) { const el = $(id); if (el && el.classList.contains('show')) { el.classList.remove('show'); if (id === 'sheet') SHEET = null; return false; } }
+  if (document.body.classList.contains('side-open')) { document.body.classList.remove('side-open'); return false; }
+  toLobby(true);
+}
+function closeGameView() {
+  if (ES) { ES.close(); ES = null; }
+  setMaint(false); ROOM = null; G = null; PREV_G = null; setReconn(false);
+  document.body.classList.remove('in-game', 'side-open', 'cb-open', 'targeting');
+  $('board').innerHTML = ''; $('side').innerHTML = '';
+  closeMenu(); closeSheet(); TGT = null; $('tgtBar').classList.remove('show'); $('askBox').classList.remove('show'); $('zmodal').classList.remove('show');
+  DOCKQ.length = 0; DOCK = null; renderDock(); hidePeek();
+}
+// 로비로 (항복하지 않음): 방은 그대로라 위쪽 '돌아가기'로 이어서 할 수 있다
+function toLobby(fromBack) {
+  if (!G || G.phase === 'over') { exitRoom(fromBack); return; }
+  closeGameView();
+  if (!fromBack && window.RBBack) RBBack.closed('game');
+  history.replaceState(history.state, '', '/battle');
+  checkResume(); refreshStats(); window.scrollTo(0, 0); requestAnimationFrame(() => window.scrollTo(0, 0));
+  toast(t('lobbyKeep'));
 }
 function connect() {
   if (ES) ES.close();
@@ -770,17 +1133,14 @@ function connect() {
   ES.addEventListener('maint', () => setMaint(true));
   ES.onopen = () => setReconn(false);
   // 끊기면: 브라우저가 스스로 다시 붙거나(0), 서버 배포 중이라 거절되면(2) 방이 살아날 때까지 기다렸다 다시 붙는다
-  // (페이지를 떠나거나 새로고침할 때 닫히는 건 무시)
   ES.onerror = () => {
     if (!ES || UNLOADING) return;
     if (ES.readyState === 2) recover(); else setReconn(true);
   };
 }
-// 서버가 다시 배포되는 동안(보통 몇 초~1분) 대결을 놓지 않고 기다린다.
-// 방은 서버 저장소에서 되살아나므로, 서버가 "그 방은 정말 없다"고 할 때만 로비로 돌아간다.
 let RECOVERING = null, MAINT = false, maintT0 = 0, maintTimer = null;
 function setReconn(on) { const el = $('reconn'); if (el) el.classList.toggle('show', !!on && !!ROOM && !MAINT); }
-// 서버 업데이트(재배포) 대기 화면: 서버가 꺼지며 알려 주거나, 서버가 응답 대신 5xx를 줄 때
+// 서버 업데이트(재배포) 대기 화면
 function setMaint(on) {
   on = !!on && !!ROOM;
   if (on === MAINT) return;
@@ -814,111 +1174,293 @@ function recover() {
   })();
   return RECOVERING;
 }
-function exitRoom() {
-  if (ES) { ES.close(); ES = null; }
-  setMaint(false); ROOM = null; G = null; localStorage.removeItem(ROOM_KEY); setReconn(false);
-  document.body.classList.remove('in-game', 'side-open');
-  history.replaceState(null, '', '/battle');
-  $('board').innerHTML = ''; $('side').innerHTML = '';
+function exitRoom(fromBack) {
+  closeGameView();
+  localStorage.removeItem(ROOM_KEY);
+  if (!fromBack && window.RBBack && RBBack.closed('game')) {} else history.replaceState(history.state, '', '/battle');
   checkResume(); refreshStats();
 }
+// 행동 보내기: 규칙 도우미가 막으면(soft) 이유를 보여 주고 '그래도 진행'을 고를 수 있게
 async function send(a, retried) {
-  if (!ROOM) return;
-  try { await api('act', { code: ROOM, a }); }
-  catch (e) {
-    if (e.code === 'seat') return;
-    if (e.code === 'slow') { toast(t('netErr'), true); return; }
+  if (!ROOM) return null;
+  try {
+    const j = await api('act', { code: ROOM, a });
+    if (j && j.ok === false) handleErr(a, j);
+    return j;
+  } catch (e) {
+    if (e.code === 'seat') return null;
+    if (e.code === 'slow') { toast(t('netErr'), true); return null; }
     if (e.code === 'maint') setMaint(true);
-    // 서버 배포 중이거나 연결이 끊겼으면 다시 붙은 뒤 한 번 더 보낸다
     if (!retried && await recover()) return send(a, true);
     if (ROOM) toast(t('netErr'), true);
+    return null;
   }
 }
+function errText(err, info) {
+  info = info || {};
+  const k = 'E_' + err;
+  const s = t(k, { e: info.needE != null ? info.needE : '?', p: info.needP != null ? info.needP : '?', he: info.haveE != null ? info.haveE : '?', hp: info.haveP != null ? info.haveP : '?', k: info.k ? cardName(info.k) : '' });
+  return s === k ? t('E_bug') : s;
+}
+function handleErr(a, j) {
+  const info = j.info || {};
+  const msg = errText(j.err, info);
+  if (info.soft) ask(t('softTitle'), msg + ' ' + t('softQ'), t('forceGo'), () => send(Object.assign({}, a, { force: true })));
+  else toast(msg, true);
+}
+function ask(title, text, okLabel, onOk, noLabel, onNo) {
+  const b = $('askBox');
+  b.innerHTML = '<div class="ab" role="alertdialog" aria-modal="true"><h4>' + esc(title) + '</h4><p>' + esc(text) + '</p><div class="row-f" style="justify-content:flex-end"><button class="icon-btn" data-a="no" style="height:40px">' + esc(noLabel || t('cancel')) + '</button><button class="btn-gold" data-a="ok">' + esc(okLabel) + '</button></div></div>';
+  b.classList.add('show');
+  setTimeout(() => { const ok = b.querySelector('[data-a="ok"]'); if (ok) ok.focus(); }, 30);
+  b.onclick = ev => {
+    const x = ev.target.closest('[data-a]');
+    if (!x && ev.target !== b) return;
+    b.classList.remove('show');
+    if (x && x.dataset.a === 'ok') { if (onOk) onOk(); } else if (onNo) onNo();
+  };
+}
+
 const ME = () => G && G.me >= 0 ? G.me : 0;
 const isPlayer = () => G && G.me >= 0;
-function seatName(s) { if (!G || s < 0 || !G.seats[s]) return ''; return G.seats[s].name; }
-function cardName(k) { const e = E[k]; return e ? nameOf(e) : t('aCard'); }
-function cimg(k, w) { const e = E[k]; return e ? thumb(cardImg(e.rep), w || 240) : ''; }
+const viewSeat = () => isPlayer() ? G.me : 0;
+function seatName(s) { if (!G || s == null || s < 0 || !G.seats[s]) return ''; return G.seats[s].name; }
+function cardName(k) { const e = E[k] || gtokEntry(k); return e ? nameOf(e) : t('aCard'); }
+function cimg(k, w) { const e = E[k]; return e && e.rep ? thumb(cardImg(e.rep), w || 240) : ''; }
 
-function publicIds(s) {
-  const ids = new Map();
-  (s.fields || []).forEach((F, i) => F.units.forEach(c => ids.set(c.id, 'field' + i + (c.ex ? 'x' : '') + c.dmg)));
-  (s.seats || []).forEach(P => P && ['base', 'champ'].forEach(z => (P[z] || []).forEach(c => ids.set(c.id, z + (c.ex ? 'x' : '') + c.dmg))));
-  return ids;
+// ---------- 카드 정보 (키워드·문구·토큰) ----------
+const KW = { accelerate: ['가속', 'Accelerate', '加速'], action: ['행동', 'Action', '行动'], reaction: ['반응', 'Reaction', '反应'], assault: ['맹공', 'Assault', '强攻'], shield: ['보호막', 'Shield', '护盾'], tank: ['탱커', 'Tank', '坦克'], backline: ['후방', 'Backline', '后排'], deathknell: ['죽음의 종소리', 'Deathknell', '丧钟'], deflect: ['굴절', 'Deflect', '偏转'], ganking: ['개입', 'Ganking', '游走'], hidden: ['숨겨짐', 'Hidden', '隐藏'], legion: ['군단', 'Legion', '军团'], temporary: ['일시적', 'Temporary', '临时'], vision: ['통찰', 'Vision', '视野'], equip: ['장착', 'Equip', '装配'], quickdraw: ['빨리 뽑기', 'Quick-Draw', '快拔'], repeat: ['반복', 'Repeat', '重复'], weaponmaster: ['무기의 대가', 'Weaponmaster', '武器大师'], ambush: ['매복', 'Ambush', '伏击'], hunt: ['사냥', 'Hunt', '狩猎'], level: ['레벨', 'Level', '等级'], unique: ['고유', 'Unique', '唯一'], empower: ['강화', 'Empower', '强化'], empowered: ['강화됨', 'Empowered', '已强化'], flow: ['흐름', 'Flow', '流转'], deploy: ['배치', 'Deploy', '部署'], disarm: ['무장 해제', 'Disarm', '缴械'], showoff: ['과시', 'Show Off', '炫耀'], predict: ['예측', 'Predict', '预测'] };
+const KW_NUM = ['assault', 'shield', 'deflect', 'hunt', 'level', 'disarm', 'showoff', 'predict'];
+function kwName(k) { const n = KW[k]; return n ? L3(n[0], n[1], n[2]) : k; }
+function kwChips(e) {
+  if (!e || !e.kw) return '';
+  return Object.keys(e.kw).filter(k => KW[k]).map(k => '<span>' + esc(kwName(k)) + (KW_NUM.includes(k) ? ' ' + e.kw[k] : '') + '</span>').join('');
 }
-let OVER_HIDDEN = false;
+// 그림 없는 토큰: gtok + u/g + 위력 + 이름
+const GTOK = {};
+function gtokEntry(k) {
+  const m = /^gtok([ug])(\d{1,2})([a-z]{2,16})$/.exec(k || ''); if (!m) return null;
+  if (!GTOK[k]) { const nm = m[3].replace(/^./, x => x.toUpperCase()); GTOK[k] = { key: k, type: m[1] === 'u' ? 'unit' : 'gear', m: +m[2], e: 0, p: 0, en: nm, ko: GTOK_KO[m[3]] || nm, zh: nm, dom: [], g: [], kw: {}, t: '', token: true, gtok: true }; }
+  return GTOK[k];
+}
+const GTOK_KO = { mech: '메카', bomb: '폭탄', sandsoldier: '모래 병사', shadowclone: '그림자 분신', token: '토큰' };
+const ent = k => E[k] || gtokEntry(k);
+let TOKENS = [];
+function buildTokens(cards, info, binfo) {
+  const seen = {};
+  for (const c of cards) {
+    const i = info[c.code]; if (!i || i.s !== 'token') continue;
+    const type = (c.typeIds || [])[0]; if (type !== 'unit' && type !== 'gear') continue;
+    const key = 'tok' + c.code.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const b = binfo[c.code] || {};
+    const base = String(c.nameEn || '').replace(/\s*\([^)]*\)\s*$/, '');
+    E[key] = { key, type, m: i.m || 0, e: 0, p: 0, en: base, ko: hasHangul(c.nameKr) ? String(c.nameKr).replace(/\s*\([^)]*\)\s*$/, '') : '', zh: c.nameCn || '', dom: [], g: [], kw: b.kw || {}, t: b.t || '', rep: c, token: true };
+    if (!seen[base]) { seen[base] = 1; TOKENS.push(key); }
+  }
+}
+function mergeBattleInfo(binfo) {
+  for (const code in binfo) {
+    const key = CODE2KEY[code]; const e = key && E[key]; if (!e) continue;
+    const b = binfo[code];
+    if (!e.kw || (!Object.keys(e.kw).length && b.kw)) e.kw = b.kw || {};
+    if (!e.t && b.t) e.t = b.t;
+    if (!e.eq && b.eq) e.eq = b.eq;
+  }
+  for (const k in E) { if (!E[k].kw) E[k].kw = {}; if (!E[k].t) E[k].t = ''; }
+}
+function mightOf(c) {
+  const e = ent(c.k); if (!e) return 0;
+  let m = (e.m || 0) + (c.buff || 0) + (c.tm || 0);
+  (c.gear || []).forEach(g => { const ge = ent(g.k); if (ge) m += ge.m || 0; });
+  return m;
+}
+const isUnitC = c => { const e = c && ent(c.k); return !!e && e.type === 'unit'; };
+// 카드 문구 표시: 기호를 아이콘·글자로
+function fxText(s) {
+  return esc(s || '').replace(/:rb_might:/g, '<span class="gl">' + esc(L3('위력', 'Might', '战力')) + '</span>')
+    .replace(/:rb_exhaust:/g, '<span class="gl">' + esc(L3('탈진', 'Exhaust', '横置')) + '</span>')
+    .replace(/:rb_energy_(\d+):/g, (m, n) => '<span class="gl">' + n + '</span>')
+    .replace(/:rb_rune_rainbow:/g, '<span class="gl">' + esc(t('anyPow')) + '</span>')
+    .replace(/:rb_rune_([a-z]+):/g, (m, d) => DOMAINS.includes(d) ? domIcon(d, 13) : '<span class="gl">' + d + '</span>')
+    .replace(/\[([A-Z][A-Za-z\- ]+?)\]/g, (m, w) => { const k = w.toLowerCase().replace(/[^a-z]/g, ''); return '<b>[' + esc(KW[k] ? kwName(k) : w) + ']</b>'; });
+}
+function costOf(e, acc) { let ce = e.e || 0, cp = e.p || 0; if (acc) { ce += 1; cp += 1; } return { e: ce, p: cp }; }
+function afford(P, ce, cp, doms) {
+  const pool = P.pool || { e: 0, p: {} };
+  const ok = d => !doms || !doms.length || doms.includes(d);
+  const runeD = r => { const re = E[r.k]; return re && re.dom[0] || 'any'; };
+  const he = (pool.e || 0) + P.runes.filter(r => !r.ex).length;
+  let hp = 0; for (const d in pool.p) if (d === 'any' || ok(d)) hp += pool.p[d];
+  hp += P.runes.filter(r => ok(runeD(r))).length;
+  return { ok: he >= ce && hp >= cp, he, hp };
+}
+
+// ---------- 상태 받기 ----------
+let LAST_I = 0, OVER_HIDDEN = false, KILLED = new Set(), LAST_SNAP = null;
+const lastI = s => (s.log && s.log.length) ? s.log[s.log.length - 1].i : 0;
 function onState(s) {
-  const prev = G && G.code === s.code ? publicIds(G) : null;
+  const same = G && G.code === s.code;
+  let fresh = [];
+  if (same) fresh = (s.log || []).filter(l => l.i > LAST_I);
+  LAST_I = Math.max(same ? LAST_I : 0, lastI(s));
+  PREV_G = same ? G : null;
+  KILLED = new Set(fresh.filter(l => l.e === 'kill' && l.id).map(l => l.id));
   if (G && G.phase === 'over' && s.phase !== 'over') OVER_HIDDEN = false;
   G = s;
+  if (TGT && G.phase !== 'play') endTarget(true);
   renderGame();
-  // 상대가 새로 놓거나 옮긴 카드를 잠깐 반짝
-  if (prev) publicIds(s).forEach((v, id) => { if (prev.get(id) !== v) { const el = document.querySelector('#board .cd[data-id="' + id + '"]'); if (el) el.classList.add('flash'); } });
+  if (PREV_G && fresh.length) effects(fresh, PREV_G);
 }
 
-function cardHtml(c, opts) {
-  opts = opts || {};
+// ---------- 그리기 ----------
+function cardHtml(c, o) {
+  o = o || {};
   const hidden = !c.k || (c.fd && c.o !== G.me);
   const mine = c.o === G.me && isPlayer();
+  const e = c.k ? ent(c.k) : null;
   const cls = ['cd'];
   if (c.ex) cls.push('ex');
   if (c.fd && mine) cls.push('mine-fd');
   if (!mine) cls.push('opp-card');
-  if (opts.sel) cls.push('sel');
-  const inner = hidden ? '<div class="back" style="position:absolute;inset:0"></div>' : '<img src="' + esc(cimg(c.k, opts.w || 240)) + '" alt="' + esc(cardName(c.k)) + '" loading="lazy">';
-  return '<div class="' + cls.join(' ') + '" data-id="' + c.id + '"' + (hidden ? '' : ' data-k="' + esc(c.k) + '"') + (opts.zone ? ' data-zone="' + opts.zone + '"' : '') + (opts.style ? ' style="' + opts.style + '"' : '') + '>' + inner +
-    (c.dmg ? '<span class="dmg num">' + c.dmg + '</span>' : '') + (c.buff ? '<span class="buff num">+' + c.buff + '</span>' : '') + '</div>';
+  if (o.sel) cls.push('sel');
+  if (c.st) cls.push('stun');
+  if (o.cls) cls.push(o.cls);
+  if (TGT && tgtOk(c, o.zone)) cls.push('tgt');
+  let face;
+  if (hidden) face = '<div class="back"></div>';
+  else if (e && e.gtok) { cls.push('gtok'); face = '<b>' + esc(nameOf(e)) + (e.type === 'unit' ? '<br>' + e.m : '') + '</b>'; }
+  else face = '<img src="' + esc(cimg(c.k, o.w || 240)) + '" alt="' + esc(cardName(c.k)) + '" loading="lazy" draggable="false">';
+  let b = '';
+  const board = o.zone === 'base' || /^field/.test(o.zone || '');
+  if (!hidden && board && e && e.type === 'unit') { const m = mightOf(c), base = e.m || 0; b += '<span class="mt num' + (m > base ? ' up' : m < base ? ' down' : '') + '">' + m + '</span>'; }
+  if (c.dmg) b += '<span class="dmg num">' + c.dmg + '</span>';
+  if (c.buff) b += '<span class="buff num">+' + c.buff + '</span>';
+  if (c.gear && c.gear.length) b += '<span class="gr num">+' + c.gear.length + '</span>';
+  if (c.st) b += '<span class="stn">' + esc(t('stunned')) + '</span>';
+  return '<div class="' + cls.join(' ') + '" data-id="' + c.id + '"' + (hidden ? '' : ' data-k="' + esc(c.k) + '"') + (o.zone ? ' data-zone="' + o.zone + '"' : '') + '><div class="cf">' + face + '</div>' + b + '</div>';
 }
-function runeHtml(c) {
-  const e = E[c.k]; const dm = e && e.dom[0];
-  return '<div class="rn' + (c.ex ? ' ex' : '') + '" data-id="' + c.id + '" data-k="' + esc(c.k) + '" data-zone="runes" title="' + esc(cardName(c.k)) + '">' + (dm ? '<img src="img/domains/' + dm + '.svg" alt="">' : '') + '</div>';
-}
-function pips(n) { let h = '<span class="pips">'; for (let i = 0; i < 8; i++) h += '<i class="' + (i < n ? 'on' : '') + '"></i>'; return h + '<b class="num">' + n + '</b></span>'; }
+function pips(n, s) { let h = '<span class="pips" data-pips="' + s + '">'; for (let i = 0; i < 8; i++) h += '<i class="' + (i < n ? 'on' : '') + '"></i>'; return h + '<b class="num">' + n + '</b></span>'; }
 function plHtml(P, s, side) {
   if (!P) return '<div class="pl ' + side + '"><div class="who"><div class="nm"><span class="dot"></span>' + esc(G.solo ? t('solo') : t('waiting')) + '</div></div></div>';
   const isTurn = G.phase === 'play' && G.turn === s && !G.solo;
-  const who = '<div class="who"><div class="nm"><span class="dot' + (P.conn ? ' on' : '') + '"></span>' + esc(P.name) + (isTurn ? ' <span class="turnflag">' + esc(t('turnTag')) + '</span>' : '') + '</div>' + pips(P.score) + '<div class="dn">' + esc(P.deckName || '') + '</div></div>';
+  const who = '<div class="who"><div class="nm"><span class="dot' + (P.conn ? ' on' : '') + '"></span>' + esc(P.name) + (isTurn ? ' <span class="turnflag">' + esc(t('turnTag')) + '</span>' : '') + '</div>' + pips(P.score, s) + '<div class="dn">' + esc(P.deckName || '') + (P.xp ? ' · XP ' + P.xp : '') + '</div></div>';
   const own = side === 'me';
   const lz = '<div class="zgrp"><span class="zl">' + esc(t('legend')) + ' · ' + esc(t('champ')) + '</span><div class="zone lzone" data-drop="champ" data-seat="' + s + '">' + P.legend.map(c => cardHtml(c, { zone: 'legend' })).join('') + P.champ.map(c => cardHtml(c, { zone: 'champ' })).join('') + '</div></div>';
   const base = '<div class="zgrp" style="flex:1;min-width:0"><span class="zl">' + esc(t('base')) + '</span><div class="zone base" data-drop="base" data-seat="' + s + '">' + P.base.map(c => cardHtml(c, { zone: 'base' })).join('') + '</div></div>';
-  const runes = '<div class="zgrp"><span class="zl">' + esc(t('runes')) + ' ' + P.runes.filter(r => !r.ex).length + '/' + P.runes.length + '</span><div class="zone runes" data-drop="runes" data-seat="' + s + '">' + P.runes.map(runeHtml).join('') + '</div></div>';
-  const top = (P.trash[P.trash.length - 1]);
-  const ban = (P.banish[P.banish.length - 1]);
+  const rs = P.runes.slice().sort((a, b) => (a.ex ? 1 : 0) - (b.ex ? 1 : 0));
+  const runes = '<div class="zgrp"><span class="zl">' + esc(t('runes')) + ' ' + P.runes.filter(r => !r.ex).length + '/' + P.runes.length + '</span><div class="zone runes" data-seat="' + s + '">' + rs.map(c => cardHtml(c, { zone: 'runes', w: 160 })).join('') + '</div></div>';
+  const top = P.trash[P.trash.length - 1], ban = P.banish[P.banish.length - 1];
   const piles = '<div class="zgrp"><span class="zl">&nbsp;</span><div class="piles">' +
     '<div class="pile" data-pile="main" data-seat="' + s + '" title="' + esc(t('deck')) + '"><div class="back"></div><span class="lbl">' + esc(t('deck')) + '</span><span class="cnt num">' + P.main + '</span></div>' +
     '<div class="pile" data-pile="runeDeck" data-seat="' + s + '" title="' + esc(t('runeDeck')) + '"><div class="back" style="filter:hue-rotate(160deg)"></div><span class="lbl">' + esc(t('runeDeck')) + '</span><span class="cnt num">' + P.runeDeck + '</span></div>' +
     '<div class="pile trash" data-pile="trash" data-seat="' + s + '" data-drop="trash" title="' + esc(t('trash')) + '"><div class="back"></div>' + (top ? '<img src="' + esc(cimg(top.k, 160)) + '" alt="" style="position:absolute;inset:0">' : '') + '<span class="lbl">' + esc(t('trash')) + '</span><span class="cnt num">' + P.trash.length + '</span></div>' +
     '<div class="pile banish" data-pile="banish" data-seat="' + s + '" data-drop="banish" title="' + esc(t('banish')) + '"><div class="back"></div>' + (ban ? '<img src="' + esc(cimg(ban.k, 160)) + '" alt="" style="position:absolute;inset:0;filter:grayscale(1)">' : '') + '<span class="lbl">' + esc(t('banish')) + '</span><span class="cnt num">' + P.banish.length + '</span></div>' +
     '</div></div>';
-  const oppHand = !(own && isPlayer()) ? '<div class="zgrp"><span class="zl">' + esc(t('hand')) + '</span><div class="opp-hand">' + Array.from({ length: Math.min(+P.hand || 0, 10) }, () => '<div class="back"></div>').join('') + '<b class="num">' + (+P.hand || 0) + '</b></div></div>' : '';
+  const oppHand = !(own && isPlayer()) ? '<div class="zgrp"><span class="zl">' + esc(t('hand')) + '</span><div class="opp-hand" data-ohand="' + s + '">' + Array.from({ length: Math.min(+P.hand || 0, 10) }, () => '<div class="back"></div>').join('') + '<b class="num">' + (+P.hand || 0) + '</b></div></div>' : '';
   return '<div class="pl ' + side + '">' + who + '<div class="zones">' + lz + base + runes + '</div><div class="zones">' + oppHand + piles + '</div></div>';
 }
 // 공식 이미지 중 세로로 저장된 전장 카드는 눕혀서 보여 준다
 const BF_ROT = {};
 function bfr(img) { if (img.naturalHeight > img.naturalWidth) { BF_ROT[img.dataset.k] = 1; img.parentNode.classList.add('rot'); } }
+function sideMight(F, s, f) {
+  const sd = G.sd && G.sd.f === f && G.sd.combat ? G.sd : G.cb && G.cb.f === f ? G.cb : null;
+  return F.units.filter(c => c.o === s && !c.fd && isUnitC(c) && !c.st).reduce((t2, c) => {
+    const e = ent(c.k); let m = mightOf(c);
+    if (sd && e && e.kw) m += c.o === sd.att ? (e.kw.assault || 0) : (e.kw.shield || 0);
+    return t2 + Math.max(0, m);
+  }, 0);
+}
 function fieldHtml(F, i) {
-  const me = isPlayer() ? G.me : 0;
+  const me = viewSeat(), op = 1 - me;
   const mineU = F.units.filter(c => c.o === me), oppU = F.units.filter(c => c.o !== me);
-  const owner = G.seats[F.bf.o];
-  // 전장 지배: 유닛이 한쪽에만 있으면 그쪽 표시 (참고용)
-  const ctl = mineU.length && !oppU.length ? 'me' : oppU.length && !mineU.length ? 'opp' : '';
-  return '<div class="field' + (ctl === 'me' ? ' mine-ctl' : ctl === 'opp' ? ' opp-ctl' : '') + '">' +
+  const sd = G.sd && G.sd.f === i ? G.sd : null, cb = G.cb && G.cb.f === i;
+  const cls = ['field'];
+  if (F.ctl === me) cls.push('mine-ctl'); else if (F.ctl >= 0) cls.push('opp-ctl');
+  if (sd) cls.push(sd.combat ? 'cmb' : 'sd'); else if (cb) cls.push('cmb'); else if (F.cont >= 0) cls.push('cont');
+  const badge = sd ? (sd.combat ? t('combat') : t('showdown')) + ' · ' + t('focusOf', { n: seatName(sd.focus) }) : cb ? t('combatCheck') : '';
+  const ctl = F.ctl < 0 ? '<span class="ctl none">' + esc(t('ctlNone')) + '</span>' : '<span class="ctl ' + (F.ctl === me ? 'me' : 'opp') + '">' + esc(F.ctl === me && isPlayer() ? t('ctlMe') : t('ctlOf', { n: seatName(F.ctl) })) + '</span>';
+  const mm = sideMight(F, me, i), mo = sideMight(F, op, i);
+  const mtot = (mineU.length || oppU.length) ? '<span class="mtot">' + (oppU.some(c => !c.fd) ? '<span class="opp num">' + mo + '</span>' : '') + (mineU.some(c => !c.fd) ? '<span class="me num">' + mm + '</span>' : '') + '</span>' : '';
+  const scd = G.phase === 'play' && [0, 1].some(x => ((G.scored || [])[x] || []).includes(i)) ? '<span class="scd">' + esc(t('scored')) + '</span>' : '';
+  return '<div class="' + cls.join(' ') + '" data-field="' + i + '">' + (badge ? '<span class="fbadge">' + esc(badge) + '</span>' : '') +
     '<div class="zone opp-side" data-drop="field' + i + '">' + oppU.map(c => cardHtml(c, { zone: 'field' + i })).join('') + '</div>' +
-    '<div class="bfcard' + (BF_ROT[F.bf.k] ? ' rot' : '') + '" data-k="' + esc(F.bf.k) + '" data-bf="' + i + '"><img src="' + esc(cimg(F.bf.k, 480)) + '" alt="' + esc(cardName(F.bf.k)) + '" data-k="' + esc(F.bf.k) + '" onload="bfr(this)">' + '<span class="ctl ' + (F.bf.o === me ? 'me' : 'opp') + '">' + esc(owner ? (F.bf.o === me && isPlayer() ? t('you') : owner.name) : '') + ' · ' + esc(t('field')) + ' ' + (i + 1) + '</span></div>' +
+    '<div class="bfcard' + (BF_ROT[F.bf.k] ? ' rot' : '') + '" data-k="' + esc(F.bf.k) + '" data-bf="' + i + '"><img src="' + esc(cimg(F.bf.k, 480)) + '" alt="' + esc(cardName(F.bf.k)) + '" data-k="' + esc(F.bf.k) + '" onload="bfr(this)">' + ctl + scd + mtot + '</div>' +
     '<div class="zone me-side" data-drop="field' + i + '">' + mineU.map(c => cardHtml(c, { zone: 'field' + i })).join('') + '</div></div>';
+}
+const PH = ['awaken', 'begin', 'channel', 'draw', 'main', 'end'];
+function hudHtml() {
+  if (G.phase !== 'play') return '';
+  const me = G.me, pl = isPlayer();
+  const myTurn = pl && (G.solo || G.turn === me);
+  const phases = '<div class="phases' + (G.turn === viewSeat() || G.solo ? '' : ' opp') + '" id="phases">' + PH.map(p => '<span data-ph="' + p + '"' + (p === 'main' ? ' class="on"' : '') + '>' + esc(t('PH_' + p)) + '</span>').join('') + '</div>';
+  let stat = '', prim = '';
+  const btn = (act, label) => '<button class="btn-gold prim" data-act="' + act + '">' + esc(label) + '<kbd>Space</kbd></button>';
+  if (G.cb) stat = t('S_cb');
+  else if (G.chain && G.chain.length) {
+    const top = G.chain[G.chain.length - 1];
+    if (pl && G.prio === me) { stat = t('S_chainMe', { k: esc(cardName(top.k)) }); prim = btn('pass', t('passResolve')); }
+    else stat = t('S_chainWait', { n: esc(seatName(G.prio)) });
+  } else if (G.sd) {
+    if (pl && G.sd.focus === me) { stat = t(G.sd.combat ? 'S_sdMeC' : 'S_sdMe'); prim = btn('pass', t('pass')); }
+    else stat = t('S_sdWait', { n: esc(seatName(G.sd.focus)) });
+  } else if (myTurn) { stat = t('S_main'); prim = btn('end', t('endTurn')); }
+  else stat = t('S_oppTurn', { n: esc(seatName(G.turn)) });
+  if (G.undoReq && G.undoReq.s === me) stat = esc(t('S_undoWait'));
+  let pool = '';
+  if (pl) {
+    const P = G.seats[me], pp = P.pool || { e: 0, p: {} };
+    if (pp.e) pool += '<span class="pc" title="' + esc(t('energy')) + '"><span class="num">' + esc(t('energy')) + ' ' + pp.e + '</span></span>';
+    for (const d in pp.p) if (pp.p[d]) pool += '<span class="pc" title="' + esc(t('power')) + '">' + (DOMAINS.includes(d) ? domIcon(d, 14) : esc(t('anyPow'))) + '<span class="num">' + pp.p[d] + '</span></span>';
+  }
+  const sec = pl && G.canUndo ? '<button class="icon-btn sm sec" data-act="undo">' + esc(t('undo')) + '</button>' : '';
+  const logBtn = '<button class="icon-btn sm mside" data-act="openSide" aria-label="' + esc(t('log')) + '"><svg class="ico"><use href="#i-log"/></svg></button>';
+  return '<div class="hud">' + phases + '<div class="stat">' + stat + '</div><div class="pool">' + pool + '</div>' + logBtn + sec + prim + '</div>';
+}
+function chainHtml() {
+  if (!G.chain || !G.chain.length) return '';
+  const n = G.chain.length;
+  return '<div class="chain"><span class="ch-t">' + esc(t('chain')) + ' ' + n + '</span><div class="ch-cards">' + G.chain.map((c, i) => cardHtml(c, { zone: 'chain', cls: i === n - 1 ? 'top' : '', w: 300 })).join('') + '</div><div class="ch-w">' + esc(t('prioOf', { n: seatName(G.prio) })) + '</div></div>';
+}
+let CBEDIT = null;
+function cbHtml() {
+  const cb = G.cb; if (!cb) { CBEDIT = null; return ''; }
+  const F = G.fields[cb.f]; if (!F) return '';
+  const key = cb.f + ':' + G.turnN + ':' + cb.att + ':' + cb.hits.map(h => h.join('=')).join(',');
+  if (!CBEDIT || CBEDIT.key !== key) CBEDIT = { key, hits: new Map(cb.hits) };
+  const pl = isPlayer();
+  const side = s => F.units.filter(c => c.o === s && !c.fd && isUnitC(c)).map(c => {
+    const n = CBEDIT.hits.get(c.id) || 0, mt = cb.mt[c.id] != null ? cb.mt[c.id] : mightOf(c);
+    const dies = n > 0 && (c.dmg || 0) + n >= Math.max(1, mt);
+    return '<div class="cu' + (dies ? ' dies' : '') + '">' + cardHtml(c, { zone: 'cb' }) + '<div class="nm">' + esc(cardName(c.k)) + '<small>' + esc(t('mightN', { n: mt })) + (dies ? ' · ' + esc(t('willDie')) : '') + '</small></div><div class="hit">' + (pl ? '<button data-hit="' + c.id + '" data-d="-1" aria-label="-1">−</button>' : '') + '<b class="num">' + n + '</b>' + (pl ? '<button data-hit="' + c.id + '" data-d="1" aria-label="+1">+</button>' : '') + '</div></div>';
+  }).join('');
+  return '<div class="cbox" id="cbox"><h3>' + esc(t('combat')) + ' <small>' + esc(cardName(F.bf.k)) + '</small></h3><div class="sides"><div><div class="sd-h">' + esc(t('attackerN', { n: seatName(cb.att) })) + '<b class="num">' + cb.ma + '</b></div>' + side(cb.att) + '</div><span class="vs">VS</span><div><div class="sd-h">' + esc(t('defenderN', { n: seatName(cb.def) })) + '<b class="num">' + cb.md + '</b></div>' + side(cb.def) + '</div></div><p class="note">' + esc(t('cbNote')) + '</p>' +
+    (pl ? '<div class="row-f" style="justify-content:flex-end"><button class="icon-btn" data-act="cbManual" style="height:40px">' + esc(t('cbManual')) + '</button><button class="btn-gold" data-act="cbApply">' + esc(t('cbApply')) + '</button></div>' : '') + '</div>';
+}
+function undoAskHtml() {
+  const R = G.undoReq; if (!R || !isPlayer() || R.s === G.me) return '';
+  return '<div class="undo-ask"><span>' + esc(t('undoAsk', { n: seatName(R.s) })) + '</span><button class="icon-btn sm" data-act="undoNo">' + esc(t('undoNo')) + '</button><button class="btn-gold sm" data-act="undoOk">' + esc(t('undoOk')) + '</button></div>';
 }
 function renderGame() {
   if (!G) return;
-  const me = isPlayer() ? G.me : 0, op = 1 - me;
+  const snap = snapRects();
+  LAST_SNAP = snap;
+  const keep = {}; document.querySelectorAll('#board .zone.base, #board .hand').forEach((z, i) => keep[i] = z.scrollLeft);
+  const me = viewSeat(), op = 1 - me;
   const P = G.seats[me], O = G.seats[op];
   let h = plHtml(G.solo ? null : O, op, 'opp');
-  h += '<div class="fields">' + (G.fields.length ? G.fields.map(fieldHtml).join('') : '<div class="field" style="grid-column:1/-1;display:grid;place-items:center;color:var(--text-3)">' + esc(t('waiting')) + '</div>') + '</div>';
+  h += '<div class="fields' + (G.fields.length === 1 ? ' one' : '') + '">' + (G.fields.length ? G.fields.map(fieldHtml).join('') : '<div class="field" style="grid-column:1/-1;display:grid;place-items:center;color:var(--text-3)">' + esc(t('waiting')) + '</div>') + '</div>';
+  h += hudHtml();
   h += plHtml(P, me, 'me');
   if (P && isPlayer() && Array.isArray(P.peek) && P.peek.length) h += '<div class="peekrow"><span class="zl">' + esc(t('peekRow')) + '</span>' + P.peek.map(c => cardHtml(c, { zone: 'main' })).join('') + '<button class="icon-btn sm" data-act="peekOff" style="margin-left:auto">' + esc(t('mPeekOff')) + '</button></div>';
   if (isPlayer() && P) h += '<div class="hand zone" data-drop="hand" data-seat="' + me + '">' + (Array.isArray(P.hand) ? P.hand.map(c => cardHtml(c, { zone: 'hand', w: 300 })).join('') : '') + '</div>';
-  h += overlayHtml();
+  h += chainHtml() + cbHtml() + undoAskHtml() + overlayHtml();
   $('board').innerHTML = h;
+  document.querySelectorAll('#board .zone.base, #board .hand').forEach((z, i) => { if (keep[i]) z.scrollLeft = keep[i]; });
+  document.body.classList.toggle('targeting', !!TGT);
+  document.body.classList.toggle('cb-open', !!G.cb);
   renderSide();
+  animate(snap);
+  if (SHEET && !findC(SHEET.id)) closeSheet();
 }
 function overlayHtml() {
   const me = G.me;
@@ -945,26 +1487,60 @@ function overlayHtml() {
 }
 const MULL = new Set();
 
+// ---------- 기록 ----------
 function logLine(l) {
   const me = G.me;
-  const who = s => s < 0 ? '' : '<span class="w ' + (s === me ? 'me' : 'opp') + '">' + esc(seatName(s)) + '</span>';
+  const who = s => s == null || s < 0 ? '' : '<span class="w ' + (s === me ? 'me' : 'opp') + '">' + esc(seatName(s)) + '</span>';
   const kk = k => k ? '<span class="k" data-k="' + esc(k) + '">' + esc(cardName(k)) + '</span>' : esc(t('aCard'));
-  const Z = z => esc(t('Z_' + z) !== 'Z_' + z ? t('Z_' + z) : z);
+  const Z = z => { const s = t('Z_' + z); return esc(s === 'Z_' + z ? z : s); };
   const v = { w: who(l.s), n: l.n };
   let cls = 'lg', txt = '';
   switch (l.e) {
     case 'start': txt = t('L_start', { f: who(l.first) }); cls += ' big'; break;
-    case 'play': txt = t('L_play', { w: who(l.turn) }); cls += ' big'; break;
+    case 'begin': txt = t('L_begin'); cls += ' big'; break;
+    case 'turn': txt = t('L_turn', { w: v.w, n: l.n }); cls += ' big'; break;
     case 'win': txt = t('L_win', v); cls += ' big'; break;
     case 'chat': txt = t('L_chat', { w: v.w, text: esc(l.text) }); cls += ' chat'; break;
-    case 'move': txt = t('L_move', { w: v.w, k: kk(l.k), from: Z(l.from), to: Z(l.to) }); break;
-    case 'startTurn': txt = t('L_startTurn', { w: v.w, ch: l.ch, dr: l.dr, x: l.extra ? esc(t('L_extra')) : '' }); cls += ' big'; break;
-    case 'endTurn': txt = t('L_endTurn', { w: v.w, nx: G.solo ? t('turnN', { n: l.n }) : who(l.next) }); break;
-    case 'exhaust': case 'ready': case 'unhide': case 'reveal': txt = t('L_' + l.e, { w: v.w, k: kk(l.k) }); break;
-    case 'dmg': case 'buff': txt = t('L_' + l.e, { w: v.w, k: kk(l.k), v: l.v }); break;
+    case 'startTurn': txt = t('L_startTurn', { w: v.w, ch: l.ch, dr: l.dr, x: l.extra ? esc(t('L_extra')) : '' }); cls += ' sys'; break;
+    case 'hold': case 'conquer': txt = t('L_' + l.e, { w: v.w, k: kk(l.k), v: l.v }); cls += ' big'; break;
+    case 'finalDraw': case 'endTurn': txt = t('L_' + l.e, v); if (l.e === 'endTurn') cls += ' sys'; break;
+    case 'burnout': txt = t('L_burnout', v); cls += ' big'; break;
+    case 'play': {
+      let where = l.to === 'chain' ? t('W_chain') : l.to === 'base' ? t('W_base') : /^field/.test(l.to || '') ? t('W_field', { n: +l.to.slice(5) + 1 }) : '';
+      if (l.acc) where += t('W_acc'); if (l.hid) where += t('W_hid');
+      txt = t('L_play', { w: v.w, k: kk(l.k), where: esc(where) }); break;
+    }
+    case 'pay': {
+      const parts = []; if (l.pe || l.pp) parts.push(t('P_pool', { n: (l.pe || 0) + (l.pp || 0) })); if (l.ex) parts.push(t('P_ex', { n: l.ex })); if (l.rc && l.rc.length) parts.push(t('P_rc', { n: l.rc.length }));
+      if (!parts.length) return ''; txt = t('L_pay', { w: v.w, parts: esc(parts.join(' · ')) }); cls += ' sys'; break;
+    }
+    case 'runeE': case 'runeP': txt = t('L_' + l.e, v); cls += ' sys'; break;
+    case 'hide': txt = t('L_hide', { w: v.w, f: l.f != null ? ' · ' + esc(t('Z_field' + l.f)) : '' }); break;
+    case 'go': txt = t('L_go', { w: v.w, ks: (l.ks || []).map(kk).join(', '), to: Z(l.to) }); break;
+    case 'showdown': txt = t(l.combat ? 'L_showdownC' : 'L_showdown', { w: v.w, k: kk(l.k) }); cls += ' big'; break;
+    case 'pass': txt = t(l.auto ? 'L_passAuto' : 'L_pass', v); cls += ' sys'; break;
+    case 'resolve': txt = t('L_resolve', { k: kk(l.k) }); break;
+    case 'combatReady': txt = t('L_combatReady', { k: kk(l.k) }); cls += ' sys'; break;
+    case 'combat': txt = t('L_combat', { ma: '<b>' + l.ma + '</b>', md: '<b>' + l.md + '</b>' }); cls += ' big'; break;
+    case 'kill': txt = t('L_kill', { k: kk(l.k) }); break;
+    case 'recall': txt = t('L_recall', { n: l.n }); break;
+    case 'ctl': txt = t('L_ctl', { w: v.w, k: kk(l.k) }); break;
+    case 'lose': txt = t('L_lose', { w: v.w, n: (l.f || 0) + 1 }); break;
+    case 'combatEnd': return '';
+    case 'combatManual': txt = t('L_combatManual', v); break;
+    case 'hiddenLost': txt = t('L_hiddenLost'); cls += ' sys'; break;
+    case 'equip': txt = t('L_equip', { w: v.w, k: kk(l.k), to: kk(l.to) }); break;
+    case 'fx': txt = t('L_fx', { w: v.w, k: kk(l.k), what: esc(t('FX_' + l.kind, { n: l.n })) }); break;
+    case 'token': txt = t('L_token', { w: v.w, k: kk(l.k), n: l.n }); break;
+    case 'mv': txt = t('L_mv', { w: v.w, k: kk(l.k), from: Z(l.from), to: Z(l.to) }); break;
+    case 'exhaust': case 'ready': case 'unhide': case 'reveal': case 'stun': case 'unstun': txt = t('L_' + l.e, { w: v.w, k: kk(l.k) }); break;
+    case 'dmg': case 'buff': case 'tm': txt = t('L_' + l.e, { w: v.w, k: kk(l.k), v: l.v }); break;
     case 'dice': txt = t('L_dice', { w: v.w, sides: l.sides, v: '<b>' + l.v + '</b>' }); break;
     case 'join': case 'leave': txt = t('L_' + l.e, v); cls += ' sys'; break;
-    default: txt = t('L_' + l.e, Object.assign({}, l, { w: v.w })); if (['host', 'sit', 'matched', 'shuffle', 'peek', 'readyAll'].includes(l.e)) cls += ' sys';
+    case 'setCtl': txt = t('L_setCtl', { w: v.w, n: (l.f || 0) + 1 }); break;
+    case 'xp': case 'score': txt = t('L_' + l.e, { w: v.w, v: l.v }); break;
+    case 'forced': txt = t('L_forced', v); cls += ' sys'; break;
+    default: txt = t('L_' + l.e, Object.assign({}, l, { w: v.w })); if (['host', 'sit', 'matched', 'shuffle', 'peek', 'undone', 'undoAsk', 'undoNo'].includes(l.e)) cls += ' sys';
   }
   return '<div class="' + cls + '">' + txt + '</div>';
 }
@@ -976,13 +1552,15 @@ function renderSide() {
   const logEl = $('logBox'); const atBottom = !logEl || logEl.scrollHeight - logEl.scrollTop - logEl.clientHeight < 40;
   const tag = G.solo ? t('solo') : G.quick ? t('quickTag') : t('friendTag');
   let h = '<div class="g-head"><span class="code">' + esc(G.code) + '</span><span class="tag">' + esc(G.env === 'kr' ? t('envKr') : t('envGlobal')) + '</span><span class="tag">' + esc(tag) + '</span>' + (G.spect ? '<span class="tag"><svg class="ico" style="width:13px;height:13px;vertical-align:-2px"><use href="#i-eye"/></svg> ' + G.spect + '</span>' : '') + (me < 0 ? '<span class="tag">' + esc(t('spectating')) + '</span>' : '') +
-    '<span class="sp"><button class="icon-btn sm mside" data-act="closeSide"><svg class="ico"><use href="#i-x"/></svg></button></span></div>';
+    '<span class="sp"><button class="icon-btn sm mside" data-act="closeSide" aria-label="close"><svg class="ico"><use href="#i-x"/></svg></button></span></div>';
   if (me >= 0 && G.phase === 'play') {
     const mine = G.solo || G.turn === me;
     h += '<div class="turnbox"><div class="t">' + esc(mine ? t('turnMine') : t('turnOpp', { n: seatName(G.turn) })) + '<small>' + esc(t('turnN', { n: G.turnN })) + '</small></div>';
-    if (mine) h += '<div class="btns"><button class="btn-gold sm" data-act="startTurn">' + esc(t('startTurn')) + '</button><button class="icon-btn sm" data-act="endTurn">' + esc(t('endTurn')) + '</button></div><div class="hint">' + esc(t('startHint', { c: (!G.solo && me !== G.first && !P.firstDone) ? 3 : 2 })) + ' ' + esc(t('endHint')) + '</div>';
-    h += '<div class="btns" style="align-items:center"><span class="scorebox"><span style="font-size:12.5px;color:var(--text-3)">' + esc(t('score')) + '</span><button class="icon-btn sm" data-act="score-">−</button><b class="num">' + P.score + '</b><button class="icon-btn sm" data-act="score+">+</button></span>' +
-      '<button class="icon-btn sm" data-act="dice6" title="d6"><svg class="ico"><use href="#i-dice"/></svg></button><button class="icon-btn sm" data-act="dice2">' + esc(t('coin')) + '</button><button class="icon-btn sm" data-act="readyAll">' + esc(t('mReadyAll')) + '</button></div></div>';
+    h += '<p class="phase-note">' + esc(t('phaseNote')) + '</p>';
+    h += '<label class="sw"><input type="checkbox" id="autoSw"' + (P.auto ? ' checked' : '') + '>' + esc(t('autoPass')) + '</label>';
+    h += '<div class="toolrow"><span class="scorebox"><span style="font-size:12px;color:var(--text-3)">' + esc(t('score')) + '</span><button class="icon-btn sm" data-act="score-" aria-label="-1">−</button><b class="num">' + P.score + '</b><button class="icon-btn sm" data-act="score+" aria-label="+1">+</button></span>' +
+      '<span class="scorebox"><span style="font-size:12px;color:var(--text-3)">' + esc(t('xp')) + '</span><button class="icon-btn sm" data-act="xp-" aria-label="-1">−</button><b class="num">' + (P.xp || 0) + '</b><button class="icon-btn sm" data-act="xp+" aria-label="+1">+</button></span></div>' +
+      '<div class="toolrow"><button class="icon-btn sm" data-act="token">' + esc(t('token')) + '</button><button class="icon-btn sm" data-act="dice6" title="d6"><svg class="ico"><use href="#i-dice"/></svg></button><button class="icon-btn sm" data-act="dice2">' + esc(t('coin')) + '</button>' + (G.canUndo ? '<button class="icon-btn sm" data-act="undo">' + esc(t('undo')) + '</button>' : '') + '</div></div>';
   }
   h += '<div class="logbox" id="logBox">' + (G.log || []).map(logLine).join('') + '</div>';
   h += '<div class="chatbar"><input class="input" id="chatIn" maxlength="200" placeholder="' + esc(t('chatPh')) + '" autocomplete="off"' + (me < 0 ? ' disabled' : '') + '><button class="icon-btn" data-act="chat" aria-label="send"' + (me < 0 ? ' disabled' : '') + '><svg class="ico"><use href="#i-send"/></svg></button></div>';
@@ -990,86 +1568,473 @@ function renderSide() {
   box.innerHTML = h;
   const ci = $('chatIn'); ci.value = keepChat; if (hadFocus) { ci.focus(); ci.setSelectionRange(ci.value.length, ci.value.length); }
   ci.onkeydown = ev => { if (ev.key === 'Enter' && !ev.isComposing) { ev.preventDefault(); sendChat(); } };
+  const sw = $('autoSw'); if (sw) sw.onchange = () => send({ t: 'auto', on: sw.checked });
   const lb = $('logBox'); if (atBottom) lb.scrollTop = lb.scrollHeight;
-  // 모바일: 기록 열기 버튼
-  if (!document.getElementById('sideFab')) {
-    const b = document.createElement('button'); b.id = 'sideFab'; b.className = 'btn-gold sm mside'; b.style.cssText = 'position:fixed;right:12px;bottom:118px;z-index:150;box-shadow:var(--shadow-2)';
-    b.innerHTML = '<svg class="ico"><use href="#i-log"/></svg>'; b.onclick = () => document.body.classList.add('side-open');
-    document.body.appendChild(b);
-  }
 }
 function sendChat() { const ci = $('chatIn'); const v = ci.value.trim(); if (!v) return; ci.value = ''; send({ t: 'chat', text: v }); }
 
-// ---------- 카드 메뉴 ----------
+// ---------- 움직임 (같은 카드는 원래 자리에서 새 자리로 미끄러진다) ----------
+function snapRects() {
+  const m = new Map();
+  document.querySelectorAll('#board .cd[data-id]').forEach(el => {
+    const r = el.getBoundingClientRect(); if (!r.width) return;
+    m.set(el.dataset.id, { r, ex: el.classList.contains('ex'), html: el.outerHTML, zone: el.dataset.zone, cw: getComputedStyle(el).getPropertyValue('--cw') });
+  });
+  return m;
+}
+const rectOf = sel => { const el = document.querySelector(sel); return el ? el.getBoundingClientRect() : null; };
+function locate(S, id) {
+  if (!S) return null;
+  for (let s = 0; s < 2; s++) {
+    const P = S.seats[s]; if (!P) continue;
+    for (const z of ['hand', 'base', 'runes', 'trash', 'banish', 'champ', 'legend']) { const a = P[z]; if (Array.isArray(a) && a.some(c => c.id === id)) return { zone: z, seat: s }; }
+  }
+  for (let f = 0; f < S.fields.length; f++) { const c = S.fields[f].units.find(x => x.id === id); if (c) return { zone: 'field' + f, seat: c.o }; }
+  const ch = (S.chain || []).find(c => c.id === id); if (ch) return { zone: 'chain', seat: ch.o };
+  return null;
+}
+function sourceRect(id, el) {
+  const z = el.dataset.zone; const now = locate(G, id); if (!now) return null;
+  const e = ent(el.dataset.k);
+  if (e && e.token) return null;
+  if (z === 'hand') return rectOf('[data-pile="main"][data-seat="' + now.seat + '"]');
+  if (z === 'runes') return rectOf('[data-pile="runeDeck"][data-seat="' + now.seat + '"]');
+  if (z === 'base' || /^field/.test(z) || z === 'chain') return now.seat === G.me ? rectOf('[data-pile="main"][data-seat="' + now.seat + '"]') : rectOf('[data-ohand="' + now.seat + '"]');
+  return null;
+}
+function destRect(id, p) {
+  const now = locate(G, id), was = locate(PREV_G, id);
+  const seat = now ? now.seat : was ? was.seat : 0;
+  if (now && (now.zone === 'trash' || now.zone === 'banish')) return rectOf('[data-pile="' + now.zone + '"][data-seat="' + seat + '"]');
+  if (now && now.zone === 'hand') return seat === G.me ? rectOf('#board .hand') : rectOf('[data-ohand="' + seat + '"]');
+  if (was && was.zone === 'runes') return rectOf('[data-pile="runeDeck"][data-seat="' + seat + '"]');
+  if (was && (was.zone === 'chain')) return rectOf('[data-pile="trash"][data-seat="' + seat + '"]');
+  if (was) return seat === G.me ? rectOf('[data-pile="main"][data-seat="' + seat + '"]') : rectOf('[data-ohand="' + seat + '"]');
+  return null;
+}
+const EASE_OUT = 'cubic-bezier(.16,1,.3,1)', EASE_SPRING = 'cubic-bezier(.34,1.45,.64,1)', EASE_IN = 'cubic-bezier(.55,0,.8,.2)';
+function animate(snap) {
+  if (REDUCED || !snap || !PREV_G) return;
+  const now = new Map();
+  document.querySelectorAll('#board .cd[data-id]').forEach(el => now.set(el.dataset.id, el));
+  now.forEach((el, id) => {
+    const p = snap.get(id); const r = el.getBoundingClientRect(); if (!r.width) return;
+    const ex = el.classList.contains('ex');
+    if (p) {
+      const dx = p.r.left + p.r.width / 2 - (r.left + r.width / 2), dy = p.r.top + p.r.height / 2 - (r.top + r.height / 2);
+      const s = p.ex === ex ? p.r.width / r.width : (p.ex ? p.r.height : p.r.width) / (ex ? r.height : r.width);
+      if (Math.abs(dx) + Math.abs(dy) > 3 || Math.abs(s - 1) > .06) el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')', zIndex: 40 }, { transform: 'none', zIndex: 40 }], { duration: 520, easing: EASE_OUT });
+      if (p.ex !== ex) { const cf = el.querySelector('.cf'); if (cf) cf.animate([{ transform: 'translate(-50%,-50%) rotate(' + (p.ex ? 90 : 0) + 'deg)' }, { transform: 'translate(-50%,-50%) rotate(' + (ex ? 90 : 0) + 'deg)' }], { duration: 420, easing: EASE_SPRING }); }
+    } else {
+      const src = sourceRect(id, el);
+      if (!src) { el.animate([{ opacity: 0, transform: 'scale(.6) rotate(-6deg)' }, { opacity: 1, transform: 'scale(1.08)', offset: .7 }, { opacity: 1, transform: 'none' }], { duration: 480, easing: EASE_OUT }); return; }
+      const dx = src.left + src.width / 2 - (r.left + r.width / 2), dy = src.top + src.height / 2 - (r.top + r.height / 2);
+      el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.55) rotate(-8deg)', opacity: .3, zIndex: 40 }, { transform: 'none', opacity: 1, zIndex: 40 }], { duration: 620, easing: EASE_OUT });
+    }
+  });
+  let delay = 0;
+  snap.forEach((p, id) => {
+    if (now.has(id) || p.zone === 'mull' || p.zone === 'cb') return;
+    flyGhost(p, destRect(id, p), KILLED.has(id), delay);
+    delay += 60;
+  });
+}
+function flyGhost(p, dst, killed, delay) {
+  const g = document.createElement('div'); g.className = 'gh';
+  g.style.cssText = 'left:' + p.r.left + 'px;top:' + p.r.top + 'px;width:' + p.r.width + 'px;height:' + p.r.height + 'px;' + (p.cw ? '--cw:' + p.cw : '');
+  g.innerHTML = p.html; document.body.appendChild(g);
+  const inner = g.firstElementChild; if (inner) { inner.style.margin = '0'; inner.classList.remove('tgt', 'sel'); }
+  let dx = 0, dy = 0;
+  if (dst) { dx = dst.left + dst.width / 2 - (p.r.left + p.r.width / 2); dy = dst.top + dst.height / 2 - (p.r.top + p.r.height / 2); }
+  const end = dst ? 'translate(' + dx + 'px,' + dy + 'px) scale(.4) rotate(10deg)' : 'scale(.7)';
+  let a;
+  if (killed) {
+    shards(p.r);
+    a = g.animate([
+      { transform: 'none', filter: 'none', opacity: 1 },
+      { transform: 'translateX(-5px) rotate(-4deg) scale(1.06)', filter: 'brightness(1.8) saturate(2) hue-rotate(-30deg)', opacity: 1, offset: .12 },
+      { transform: 'translateX(5px) rotate(3deg) scale(1.04)', filter: 'brightness(1.4) saturate(2) hue-rotate(-30deg)', opacity: 1, offset: .26 },
+      { transform: 'scale(1)', filter: 'grayscale(.6) brightness(.8)', opacity: .9, offset: .45 },
+      { transform: end, filter: 'grayscale(1) brightness(.5)', opacity: 0 }
+    ], { duration: 1100, delay, easing: 'ease-in-out', fill: 'backwards' });
+  } else a = g.animate([{ transform: 'none', opacity: 1 }, { transform: end, opacity: dst ? .15 : 0 }], { duration: 560, delay, easing: EASE_IN, fill: 'backwards' });
+  a.onfinish = a.oncancel = () => g.remove();
+}
+function shards(r) {
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < 9; i++) {
+    const s = document.createElement('i');
+    const ang = (i / 9) * Math.PI * 2 + (i % 2 ? .3 : -.2), dist = 38 + (i * 13) % 34;
+    s.style.cssText = 'position:fixed;z-index:715;pointer-events:none;left:' + cx + 'px;top:' + cy + 'px;width:' + (5 + i % 3 * 2) + 'px;height:' + (8 + i % 4 * 2) + 'px;background:' + (i % 3 ? '#ff8a73' : '#ffe08a') + ';border-radius:1px';
+    document.body.appendChild(s);
+    s.animate([{ transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 }, { transform: 'translate(calc(-50% + ' + Math.cos(ang) * dist + 'px), calc(-50% + ' + Math.sin(ang) * dist + 'px)) rotate(' + (120 + i * 40) + 'deg)', opacity: 0 }], { duration: 640 + i * 25, delay: 90, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' }).onfinish = () => s.remove();
+  }
+}
+function floatAt(r, text, good) {
+  if (!r) return;
+  const d = document.createElement('div'); d.className = 'flt' + (good ? ' good' : ''); d.textContent = text;
+  d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = (r.top + r.height / 3) + 'px';
+  document.body.appendChild(d);
+  if (REDUCED) { setTimeout(() => d.remove(), 900); return; }
+  d.animate([{ transform: 'translate(-50%,-30%) scale(.6)', opacity: 0 }, { transform: 'translate(-50%,-80%) scale(1.15)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-170%) scale(1)', opacity: 0 }], { duration: 1100, easing: EASE_OUT }).onfinish = () => d.remove();
+}
+const BQ = []; let bqBusy = false;
+function banner(text, sub, cls) { BQ.push([text, sub, cls]); if (!bqBusy) nextBanner(); }
+function nextBanner() {
+  const it = BQ.shift(); if (!it) { bqBusy = false; return; }
+  bqBusy = true;
+  const b = $('banner'); const d = document.createElement('div'); d.className = 'bn ' + (it[2] || '');
+  d.innerHTML = esc(it[0]) + (it[1] ? '<small>' + esc(it[1]) + '</small>' : ''); b.innerHTML = ''; b.appendChild(d);
+  if (REDUCED) { setTimeout(() => { d.remove(); nextBanner(); }, 1100); return; }
+  const a = d.animate([{ transform: 'translateX(-55vw) skewX(-12deg)', opacity: 0 }, { transform: 'translateX(0) skewX(-12deg)', opacity: 1, offset: .2 }, { transform: 'translateX(1.5vw) skewX(-12deg)', opacity: 1, offset: .76 }, { transform: 'translateX(55vw) skewX(-12deg)', opacity: 0 }], { duration: 1350, easing: 'cubic-bezier(.22,.9,.3,1)' });
+  setTimeout(nextBanner, 820);
+  a.onfinish = () => d.remove();
+}
+function phaseSweep() {
+  const box = $('phases'); if (!box || REDUCED) return;
+  const sp = [...box.querySelectorAll('span')];
+  sp.forEach(s => s.classList.remove('on'));
+  ['awaken', 'begin', 'channel', 'draw', 'main'].forEach((p, i) => setTimeout(() => {
+    const cur = document.querySelector('#phases [data-ph="' + p + '"]'); if (!cur) return;
+    document.querySelectorAll('#phases span').forEach(s => s.classList.remove('lit', 'on'));
+    cur.classList.add(p === 'main' ? 'on' : 'lit');
+  }, 150 + i * 230));
+}
+function burstPip(s, v) {
+  const box = document.querySelector('[data-pips="' + s + '"]'); if (!box || !v) return;
+  const pip = box.querySelectorAll('i')[Math.min(v, 8) - 1]; if (!pip) return;
+  pip.classList.remove('burst'); void pip.offsetWidth; pip.classList.add('burst');
+}
+function cardRect(id) { const el = document.querySelector('#board .cd[data-id="' + id + '"]'); if (el) return el.getBoundingClientRect(); const p = LAST_SNAP && LAST_SNAP.get(id); return p ? p.r : null; }
+function effects(fresh, prev) {
+  const me = G.me;
+  for (const l of fresh) {
+    switch (l.e) {
+      case 'turn': banner(l.s === viewSeat() && isPlayer() ? t('B_myTurn') : t('B_oppTurn', { n: seatName(l.s) }), t('turnN', { n: l.n }), l.s === viewSeat() ? '' : 'opp'); phaseSweep(); break;
+      case 'hold': case 'conquer': banner(t(l.e === 'hold' ? 'B_hold' : 'B_conquer'), seatName(l.s) + ' · ' + cardName(l.k), l.s === viewSeat() ? '' : 'opp'); burstPip(l.s, l.v); break;
+      case 'burnout': banner(t('B_burnout'), seatName(l.s), 'red'); if (l.v) burstPip(l.to, l.v); break;
+      case 'finalDraw': banner(t('B_finalDraw'), seatName(l.s)); break;
+      case 'showdown': banner(l.combat ? t('B_combat') : t('B_showdown'), cardName(l.k), l.combat ? 'red' : ''); break;
+      case 'combat': (l.hits || []).forEach(([id, n], i) => n && setTimeout(() => floatAt(cardRect(id), '-' + n), i * 90)); break;
+      case 'fx': if (l.id) { const r = cardRect(l.id); if (l.kind === 'dmg') floatAt(r, '-' + l.n); else if (l.kind === 'might') floatAt(r, (l.n > 0 ? '+' : '') + l.n, l.n > 0); else if (l.kind === 'buff') floatAt(r, '+1', true); else if (l.kind === 'heal') floatAt(r, '♥', true); } break;
+      case 'score': if (l.d > 0) burstPip(l.s, l.v); break;
+    }
+  }
+  if (isPlayer()) triggers(fresh);
+}
+
+// ---------- 효과 도우미 ----------
+const DOCKQ = []; let DOCK = null;
+const num = w => ({ a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5 }[String(w).toLowerCase()] || +w || 1);
+function tokenKeyFor(name, type, m) {
+  const nm = name.toLowerCase();
+  for (const k of TOKENS) { const e = E[k]; if (e && e.en.toLowerCase() === nm) return k; }
+  return 'gtok' + (type === 'gear' ? 'g' : 'u') + (+m || 0) + nm.replace(/[^a-z]/g, '').slice(0, 16);
+}
+// 카드 문구를 읽어 '결과 버튼'으로: 피해·뽑기·전개·처치·기절·버프·위력·준비·탈진·되돌리기·귀환·추방·회복·점수·예측·XP·추가·토큰
+function fxActions(e, item) {
+  const s = e.t || ''; const out = []; const seen = new Set();
+  const add = a => { const key = a.lab; if (seen.has(key) || out.length >= 9) return; seen.add(key); out.push(a); };
+  let m;
+  if ((m = /deal (\d+)(?: damage)? to (?:all|each)/i.exec(s))) add({ lab: t('fxDmgAll', { n: m[1] }), tgt: 'dmg', n: +m[1], multi: true });
+  else if ((m = /deal (\d+)/i.exec(s))) add({ lab: t('fxDmg', { n: m[1] }), tgt: 'dmg', n: +m[1] });
+  if ((m = /\bdraw (\d+|a|an|one|two|three)\b(?: cards?)?/i.exec(s))) add({ lab: t('fxDraw', { n: num(m[1]) }), send: { t: 'draw', n: num(m[1]) } });
+  if ((m = /channel (\d+|a|one|two) runes?( exhausted)?/i.exec(s))) add({ lab: t('fxChannel', { n: num(m[1]) }), send: { t: 'channel', n: num(m[1]), ex: !!m[2] } });
+  if (/\bkill (?:a|an|target|up to|that|it|another|all|each|any)\b/i.test(s)) add({ lab: t('fxKill'), tgt: 'kill', multi: /kill (?:all|each)/i.test(s) });
+  if (/\bstun\b/i.test(s)) add({ lab: t('fxStun'), tgt: 'stun' });
+  if (/\bbuff\b/i.test(s)) add({ lab: t('fxBuff'), tgt: 'buff', multi: /buff (?:all|each|your)/i.test(s) });
+  if ((m = /\+(\d+) :rb_might:/.exec(s))) add({ lab: t('fxMightP', { n: m[1] }), tgt: 'might', n: +m[1], multi: /(?:all|each|your) (?:other )?units/i.test(s) });
+  if ((m = /-(\d+) :rb_might:/.exec(s))) add({ lab: t('fxMightM', { n: m[1] }), tgt: 'might', n: -m[1] });
+  if (/\bready (?:a|an|me|it|that|your|up to|another|target)\b/i.test(s)) add({ lab: t('fxReady'), tgt: 'ready' });
+  if (/\bexhaust (?:a|an|that|target|up to)\b/i.test(s)) add({ lab: t('fxExhaust'), tgt: 'exhaust' });
+  if (/owner'?s hand/i.test(s)) add({ lab: t('fxBounce'), tgt: 'bounce' });
+  if (/\brecall\b/i.test(s)) add({ lab: t('fxRecall'), tgt: 'recall' });
+  if (/\bbanish\b/i.test(s) && !/\[Flow\]/i.test(s)) add({ lab: t('fxBanish'), tgt: 'banish' });
+  if (/\bheal\b/i.test(s)) add({ lab: t('fxHeal'), tgt: 'heal' });
+  if ((m = /\b(?:score|gain) (\d+) points?/i.exec(s))) add({ lab: t('fxScore', { n: m[1] }), send: { t: 'score', d: 1 }, rep: +m[1] });
+  if ((m = /(?:predict|look at the top)\s*(\d+)?/i.exec(s)) || (e.kw && (e.kw.vision || e.kw.predict))) add({ lab: t('fxPeek', { n: m && +m[1] || (e.kw && e.kw.predict) || 1 }), send: { t: 'peek', n: m && +m[1] || (e.kw && e.kw.predict) || 1 } });
+  if ((m = /gain (\d+) XP/i.exec(s)) || (e.kw && e.kw.hunt && (item.why === 'conquer' || item.why === 'hold'))) { const n = m ? +m[1] : e.kw.hunt || 1; add({ lab: t('fxXp', { n }), send: { t: 'xp', d: 1 }, rep: n }); }
+  if ((m = /\[Add\][^\n]*?:rb_energy_(\d+):/i.exec(s))) add({ lab: t('fxAddE', { n: m[1] }), send: { t: 'pool', d: 'e', n: 1 }, rep: +m[1] });
+  if (/\[Add\][^\n]*?(?:rune of any type|any domain|:rb_rune_rainbow:)/i.test(s)) add({ lab: t('fxAddP') + ' (' + t('anyPow') + ')', send: { t: 'pool', d: 'any', n: 1 } });
+  else if ((m = /\[Add\][^\n]*?:rb_rune_(fury|calm|mind|body|chaos|order):/i.exec(s))) add({ lab: t('fxAddP') + ' (' + domName(m[1]) + ')', send: { t: 'pool', d: m[1], n: 1 } });
+  const re = /play (an?|one|two|three|four|\d+)? ?(?:ready |exhausted )*(?:(\d+) :rb_might: )?([A-Z][A-Za-z ]+?) (unit|gear) tokens?/g;
+  while ((m = re.exec(s))) {
+    const n = m[1] ? num(m[1]) : 1, k = tokenKeyFor(m[3], m[4], m[2]);
+    const here = /here|to (?:a|that) battlefield/i.test(s.slice(m.index, m.index + m[0].length + 30)) && item.f != null;
+    add({ lab: t('fxToken', { k: cardName(k), n }), send: { t: 'token', k, n, to: here ? 'field' + item.f : 'base', ready: /play (?:an? |one |two |\d+ )?ready/i.test(m[0]) } });
+  }
+  if (e.type === 'gear' && e.kw && (e.kw.equip || e.kw.quickdraw) && item.id) add({ lab: t('fxEquip'), tgt: 'equip', id: item.id });
+  return out;
+}
+const NUMW = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, zero: 0, no: 0 };
+// 문구 속 쉬운 조건(손 장수·점수)만 확인해서, 분명히 안 맞으면 자동 도우미를 띄우지 않는다
+function condFails(e, adj) {
+  const P = G.seats[G.me]; const hand = (Array.isArray(P.hand) ? P.hand.length : 0) + (adj || 0); let m;
+  const n = w => NUMW[String(w).toLowerCase()] != null ? NUMW[String(w).toLowerCase()] : +w;
+  if ((m = /if you have (\w+) or fewer cards in (?:your )?hand/i.exec(e.t)) && !(hand <= n(m[1]))) return true;
+  if ((m = /if you have (\w+) or more cards in (?:your )?hand/i.exec(e.t)) && !(hand >= n(m[1]))) return true;
+  if (/if you have no cards in (?:your )?hand/i.test(e.t) && hand > 0) return true;
+  return false;
+}
+function pushHelper(item) {
+  if (!isPlayer()) return;
+  const e = ent(item.k); if (!e) return;
+  if (!item.force && condFails(e, item.handAdj)) return;
+  if (DOCKQ.concat(DOCK ? [DOCK] : []).some(x => x.k === item.k && x.why === item.why && x.id === item.id)) return;
+  item.acts = fxActions(e, item);
+  if (!item.acts.length && !item.force && !(e.kw && e.kw.legion)) return;
+  DOCKQ.push(item);
+  if (!DOCK) nextHelper();
+  else renderDock();
+}
+function nextHelper() { DOCK = DOCKQ.shift() || null; renderDock(); }
+function renderDock() {
+  const d = $('fxDock');
+  if (!DOCK || !G) { d.classList.remove('show'); return; }
+  const e = ent(DOCK.k);
+  const img = e && e.rep ? '<img src="' + esc(cimg(DOCK.k, 200)) + '" alt="" data-zoomk="' + esc(DOCK.k) + '">' : '';
+  let legion = '';
+  if (e && e.kw && e.kw.legion) legion = '<div class="kws"><span>' + esc((G.played || [0, 0])[G.me] > 1 ? t('fxLegion') : t('fxLegionNo')) + '</span></div>';
+  d.innerHTML = '<div class="fh">' + img + '<div class="tt"><small>' + esc(t('fxTitle')) + ' · ' + esc(t('W_' + DOCK.why)) + '</small><b>' + esc(cardName(DOCK.k)) + '</b></div></div>' +
+    (e && Object.keys(e.kw || {}).length ? '<div class="kws">' + kwChips(e) + '</div>' : '') + legion +
+    (e && e.t ? '<div class="ftext">' + fxText(e.t) + '</div>' : '') +
+    '<div class="fxbtns">' + DOCK.acts.map((a, i) => '<button data-fx="' + i + '">' + esc(a.lab) + '</button>').join('') +
+    '<button class="ghost2" data-fx="close">' + esc(DOCKQ.length ? t('fxNext', { n: DOCKQ.length }) : t('fxClose')) + '</button></div>' +
+    '<p class="phase-note" style="margin-top:8px">' + esc(t('fxHint')) + '</p>';
+  d.classList.add('show');
+}
+function runFx(a) {
+  if (a.send) { const n = a.rep || 1; for (let i = 0; i < Math.min(n, 5); i++) send(a.send); return; }
+  if (a.tgt) startTarget(a);
+}
+function triggers(fresh) {
+  const me = G.me;
+  const myBoard = () => { const P = G.seats[me]; return [...P.legend, ...P.base, ...G.fields.flatMap(F => F.units.filter(c => c.o === me && !c.fd))]; };
+  for (const l of fresh) {
+    if (l.e === 'play' && l.s === me && l.k && l.to !== 'chain') {
+      const e = ent(l.k); if (!e) continue;
+      if (/when you play (me|this)/i.test(e.t) || (e.kw && (e.kw.vision || e.kw.weaponmaster || e.kw.quickdraw || e.kw.legion || e.kw.deploy)) || /:rb_rune_|:rb_energy_/.test(e.t) && false)
+        pushHelper({ k: l.k, why: 'onPlay', id: l.id, f: /^field/.test(l.to || '') ? +l.to.slice(5) : null });
+    }
+    if (l.e === 'resolve' && l.o === me && l.k) pushHelper({ k: l.k, why: 'resolve', force: true });
+    if (l.e === 'kill' && l.o === me && l.k) { const e = ent(l.k); if (e && /\[Deathknell\]|when i die/i.test(e.t)) pushHelper({ k: l.k, why: 'deathknell' }); }
+    if ((l.e === 'conquer' || l.e === 'hold') && l.s === me && l.f != null) {
+      const F = G.fields[l.f]; if (!F) continue;
+      const re = l.e === 'conquer' ? /when (?:i|you) conquer/i : /when (?:i|you) hold/i;
+      F.units.filter(c => c.o === me && !c.fd).forEach(c => { const e = ent(c.k); if (e && (re.test(e.t) || (e.kw && e.kw.hunt))) pushHelper({ k: c.k, why: l.e, id: c.id, f: l.f }); });
+      if (re.test((ent(F.bf.k) || {}).t || '')) pushHelper({ k: F.bf.k, why: l.e, f: l.f });
+      G.seats[me].legend.forEach(c => { const e = ent(c.k); if (e && re.test(e.t)) pushHelper({ k: c.k, why: l.e, f: l.f }); });
+    }
+    if (l.e === 'showdown' && l.combat) {
+      const F = G.fields[l.f]; if (!F) continue;
+      const att = l.s === me;
+      F.units.filter(c => c.o === me && !c.fd).forEach(c => { const e = ent(c.k); if (e && ((att && (/when i attack/i.test(e.t) || (e.kw && e.kw.disarm))) || (!att && /when i defend/i.test(e.t)))) pushHelper({ k: c.k, why: att ? 'attack' : 'defend', id: c.id, f: l.f }); });
+    }
+    if (l.e === 'startTurn' && l.s === me) {
+      myBoard().forEach(c => { const e = ent(c.k); if (e && /(?:at the )?start of (?:your|each) (?:turn|beginning phase)/i.test(e.t)) pushHelper({ k: c.k, why: 'start', id: c.id, handAdj: -(l.dr || 0) }); });
+      G.fields.forEach((F, f) => { if (F.ctl === me) { const e = ent(F.bf.k); if (e && /(?:at the )?start of (?:your|each) (?:turn|beginning phase)/i.test(e.t)) pushHelper({ k: F.bf.k, why: 'start', f, handAdj: -(l.dr || 0) }); } });
+    }
+    if (l.e === 'endTurn' && l.s === me) myBoard().forEach(c => { const e = ent(c.k); if (e && /end of (?:your|the|each) turn/i.test(e.t)) pushHelper({ k: c.k, why: 'end', id: c.id }); });
+  }
+}
+
+// ---------- 대상 고르기 ----------
+let TGT = null;
+function startTarget(a) {
+  TGT = a; closeMenu(); closeSheet();
+  $('tgtBar').innerHTML = '<span>' + esc(t('tgtPick', { l: a.lab })) + '</span><button class="icon-btn sm" data-tgt="done">' + esc(a.multi ? t('done') : t('cancel')) + '</button>';
+  $('tgtBar').classList.add('show');
+  renderGame();
+}
+function endTarget(silent) { TGT = null; $('tgtBar').classList.remove('show'); document.body.classList.remove('targeting'); if (!silent) renderGame(); }
+function tgtOk(c, zone) {
+  if (!TGT || !zone) return false;
+  const e = ent(c.k); const board = zone === 'base' || /^field/.test(zone);
+  if (c.fd && c.o !== G.me) return ['kill', 'bounce', 'banish'].includes(TGT.kind || TGT.tgt) && board;
+  const kind = TGT.tgt;
+  if (['dmg', 'stun', 'buff', 'might', 'heal'].includes(kind)) return board && !!e && e.type === 'unit';
+  if (['kill', 'bounce', 'banish'].includes(kind)) return board;
+  if (kind === 'ready' || kind === 'exhaust') return board || zone === 'runes' || zone === 'legend';
+  if (kind === 'recall') return /^field/.test(zone);
+  if (kind === 'equip') return board && !!e && e.type === 'unit' && c.o === G.me && c.id !== TGT.id;
+  return false;
+}
+function applyTarget(id) {
+  const a = TGT; if (!a) return;
+  if (a.tgt === 'equip') send({ t: 'equip', id: a.id, to: id });
+  else send({ t: 'fx', kind: a.tgt, id, n: a.n || 1 });
+  if (!a.multi) endTarget();
+}
+
+// ---------- 카드 찾기 ----------
 function findC(id) {
   if (!G) return null;
   for (let s = 0; s < 2; s++) {
     const P = G.seats[s]; if (!P) continue;
     for (const z of ['hand', 'base', 'runes', 'trash', 'banish', 'champ', 'legend', 'peek']) { const arr = P[z]; if (Array.isArray(arr)) { const c = arr.find(x => x.id === id); if (c) return { c, zone: z === 'peek' ? 'main' : z, seat: s }; } }
+    for (const u of P.base) for (const g of u.gear || []) if (g.id === id) return { c: g, zone: 'att', seat: s, host: u };
   }
-  for (let f = 0; f < G.fields.length; f++) { const c = G.fields[f].units.find(x => x.id === id); if (c) return { c, zone: 'field' + f, seat: c.o }; }
+  for (let f = 0; f < G.fields.length; f++) {
+    const c = G.fields[f].units.find(x => x.id === id); if (c) return { c, zone: 'field' + f, seat: c.o };
+    for (const u of G.fields[f].units) for (const g of u.gear || []) if (g.id === id) return { c: g, zone: 'att', seat: g.o, host: u };
+  }
+  const ch = (G.chain || []).find(c => c.id === id); if (ch) return { c: ch, zone: 'chain', seat: ch.o };
   return null;
 }
+const zoneLabel = z => z === 'base' ? t('base') : /^field/.test(z) ? t('Z_' + z) : t('Z_' + z);
+
+// ---------- 손 카드: 사용 메뉴 (비용·사용할 곳) ----------
+let SHEET = null, POP_T0 = 0;
+function openSheet(f, anchor) {
+  const c = f.c, e = ent(c.k); if (!e) return;
+  const me = G.me, P = G.seats[me];
+  closeMenu();
+  const fromHidden = c.fd && /^field/.test(f.zone);
+  const cost = costOf(e);
+  const af = afford(P, cost.e, cost.p, e.dom);
+  const acts = [];
+  const A = (lab, a, o) => acts.push(Object.assign({ lab, a }, o || {}));
+  if (fromHidden) A(t('playHidden'), { t: 'play', id: c.id }, { sub: t('free'), cls: 'main' });
+  else if (e.type === 'unit') {
+    A(t('playBase'), { t: 'play', id: c.id, to: 'base' }, { cls: 'main' });
+    G.fields.forEach((F, i) => { const ok = F.ctl === me || (e.kw.ambush && F.units.some(u => u.o === me && !u.fd)); A(t('playField', { n: i + 1 }), { t: 'play', id: c.id, to: 'field' + i }, { sub: ok ? '' : t('notCtl'), cls: ok ? '' : 'dim' }); });
+    if (e.kw.accelerate) { const a2 = costOf(e, true), f2 = afford(P, a2.e, a2.p, e.dom); A(t('playAcc'), { t: 'play', id: c.id, to: 'base', acc: true }, { sub: t('accSub'), cls: f2.ok ? '' : 'dim' }); }
+  } else if (e.type === 'spell') A(t('playSpell'), { t: 'play', id: c.id }, { cls: 'main' });
+  else if (e.type === 'gear') {
+    A(t('playBase'), { t: 'play', id: c.id, to: 'base' }, { cls: 'main' });
+    if (e.kw.deploy) G.fields.forEach((F, i) => A(t('playField', { n: i + 1 }), { t: 'play', id: c.id, to: 'field' + i }));
+  }
+  if (e.kw.hidden && !fromHidden && (f.zone === 'hand' || f.zone === 'champ')) G.fields.forEach((F, i) => A(t('hideAt', { n: i + 1 }), { t: 'hide', id: c.id, to: 'field' + i }, { sub: t('hideSub'), cls: F.ctl === me ? '' : 'dim' }));
+  const man = [];
+  const M = (lab, a) => man.push({ lab, a });
+  if (!fromHidden && ['unit', 'spell', 'gear'].includes(e.type)) M(t('mFree'), { t: 'play', id: c.id, to: 'base', free: true, force: true });
+  if (f.zone === 'hand') { M(t('mTrash'), { t: 'mv', id: c.id, to: 'trash' }); M(t('mBanish'), { t: 'mv', id: c.id, to: 'banish' }); M(t('mTop'), { t: 'mv', id: c.id, to: 'mainTop' }); M(t('mBottom'), { t: 'mv', id: c.id, to: 'mainBottom' }); M(t('mReveal'), { t: 'reveal', id: c.id }); }
+  else if (f.zone === 'champ') { M(t('mHand'), { t: 'mv', id: c.id, to: 'hand' }); }
+  else if (fromHidden) { M(t('mHand'), { t: 'mv', id: c.id, to: 'hand' }); M(t('mTrash'), { t: 'mv', id: c.id, to: 'trash' }); }
+  const costHtml = '<span class="cost">' + (cost.e || !cost.p ? '<span class="en num">' + cost.e + '</span>' : '') + (cost.p ? Array.from({ length: cost.p }, () => e.dom.length === 1 ? domIcon(e.dom[0], 18) : '<span class="gl">' + esc(t('power')) + '</span>').join('') : '') + '</span>';
+  const typeName = { unit: L3('유닛', 'Unit', '单位'), spell: L3('주문', 'Spell', '法术'), gear: L3('도구', 'Gear', '装备') }[e.type] || '';
+  let h = '<div class="sh-top">' + (e.rep ? '<img src="' + esc(cimg(c.k, 300)) + '" alt="" data-zoomk="' + esc(c.k) + '">' : '') + '<div><b>' + esc(nameOf(e)) + '</b><small>' + esc(typeName) + (e.type === 'unit' ? ' · ' + esc(t('mightN', { n: e.m || 0 })) : '') + '</small>' + (fromHidden ? '' : costHtml + '<div class="afford ' + (af.ok ? 'ok' : 'no') + '">' + esc(af.ok ? t('canPay') : t('cantPay', { e: cost.e, p: cost.p, he: af.he, hp: af.hp })) + '</div>') + '</div></div>';
+  if (Object.keys(e.kw || {}).length) h += '<div class="kws">' + kwChips(e) + '</div>';
+  if (e.t) h += '<div class="ftext">' + fxText(e.t) + '</div>';
+  h += '<div class="sh-acts">' + acts.map((x, i) => '<button data-sa="' + i + '" class="' + (x.cls || '') + '">' + esc(x.lab) + (x.sub ? '<small>' + esc(x.sub) + '</small>' : '') + '</button>').join('') + '</div>';
+  if (man.length) h += '<div class="sh-sec">' + esc(t('manual')) + '</div><div class="sh-acts">' + man.map((x, i) => '<button data-sm="' + i + '">' + esc(x.lab) + '</button>').join('') + '</div>';
+  const sh = $('sheet'); sh.innerHTML = h; sh.classList.add('show'); POP_T0 = performance.now();
+  SHEET = { id: c.id };
+  placePop(sh, anchor);
+  sh.onclick = ev => {
+    const z = ev.target.closest('[data-zoomk]'); if (z) { zoom(z.dataset.zoomk); return; }
+    const b = ev.target.closest('button'); if (!b) return;
+    const x = b.dataset.sa != null ? acts[+b.dataset.sa] : b.dataset.sm != null ? man[+b.dataset.sm] : null; if (!x) return;
+    closeSheet(); send(x.a);
+  };
+}
+function closeSheet() { SHEET = null; const s = $('sheet'); if (s) s.classList.remove('show'); }
+function placePop(el, r) {
+  const small = innerWidth <= 600;
+  if (small) { el.style.left = '8px'; el.style.right = '8px'; el.style.width = 'auto'; el.style.top = 'auto'; el.style.bottom = '8px'; el.style.maxHeight = '70vh'; return; }
+  el.style.right = ''; el.style.bottom = ''; el.style.width = ''; el.style.maxHeight = '';
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let x = r.right + 10; if (x + w > innerWidth - 8) x = r.left - w - 10; if (x < 8) x = 8;
+  let y = Math.min(Math.max(8, r.top + r.height / 2 - h / 2), innerHeight - h - 8);
+  el.style.left = x + 'px'; el.style.top = y + 'px';
+}
+
+// ---------- 판 위 카드 메뉴 ----------
 function menuFor(f) {
   const c = f.c, own = f.seat === G.me, z = f.zone, items = [];
-  const nf = G.fields.length;
-  const mv = (to, label, extra) => items.push({ label, a: Object.assign({ t: 'move', id: c.id, to }, extra || {}) });
+  const e = ent(c.k);
+  const it = (label, a, extra) => items.push(Object.assign({ label, a }, extra || {}));
   const sep = () => items.push({ sep: true });
   if (!isPlayer()) return items;
+  const board = z === 'base' || /^field/.test(z);
   if (own) {
-    if (z === 'hand') {
-      mv('base', t('mBase'));
-      for (let i = 0; i < nf; i++) mv('field' + i, t('mField', { n: i + 1 }));
-      for (let i = 0; i < nf; i++) mv('field' + i, t('mFieldFd', { n: i + 1 }), { fd: true });
-      sep(); mv('trash', t('mTrash')); mv('banish', t('mBanish')); mv('mainTop', t('mTop')); mv('mainBottom', t('mBottom'));
-      sep(); items.push({ label: t('mReveal'), a: { t: 'reveal', id: c.id } });
-    } else if (z === 'runes') {
-      items.push({ label: c.ex ? t('mReady') : t('mTap'), a: { t: 'tap', id: c.id } });
-      mv('runeBottom', t('mRuneBottom')); mv('trash', t('mTrash'));
-    } else if (z === 'legend') {
-      items.push({ label: c.ex ? t('mReady') : t('mTap'), a: { t: 'tap', id: c.id } });
-    } else if (z === 'main') {
-      mv('hand', t('mHand')); mv('base', t('mBase')); for (let i = 0; i < nf; i++) mv('field' + i, t('mField', { n: i + 1 })); mv('trash', t('mTrash')); mv('mainBottom', t('mBottom'));
-    } else {
-      if (/^field|^base|^champ/.test(z)) { items.push({ label: c.ex ? t('mReady') : t('mTap'), a: { t: 'tap', id: c.id } }); items.push({ ctr: 'dmg' }); items.push({ ctr: 'buff' }); sep(); }
-      if (z !== 'base') mv('base', t('mBase'));
-      for (let i = 0; i < nf; i++) if (z !== 'field' + i) mv('field' + i, t('mField', { n: i + 1 }));
-      if (z !== 'hand') mv('hand', t('mHand'));
-      if (z !== 'champ' && E[c.k] && E[c.k].s === 'champion') mv('champ', t('mChampZ'));
-      if (/^field|^base/.test(z)) items.push({ label: t('mFlip'), a: { t: 'flip', id: c.id } });
-      sep();
-      if (z !== 'trash') mv('trash', t('mTrash'));
-      if (z !== 'banish') mv('banish', t('mBanish'));
-      mv('mainTop', t('mTop')); mv('mainBottom', t('mBottom'));
+    if (z === 'runes') {
+      if (!c.ex) it(t('runeE'), { t: 'rune', id: c.id, how: 'exhaust' });
+      it(t('runeP'), { t: 'rune', id: c.id, how: 'recycle' });
+      sep(); it(t('runeTap'), { t: 'tap', id: c.id });
+      return items;
     }
-  } else if (/^field|^base|^champ|^runes/.test(z)) {
-    items.push({ ctr: 'dmg' }); items.push({ ctr: 'buff' }); sep();
-    mv('trash', t('mKill'), {}); mv('hand', t('mBounce')); mv('banish', t('mOppBanish'));
+    if (z === 'legend') {
+      it(c.ex ? t('mReady') : t('mTap'), { t: 'tap', id: c.id });
+      if (e && e.t) it(t('useAbility'), null, { fn: () => pushHelper({ k: c.k, why: 'ability', id: c.id, force: true }) });
+      return items;
+    }
+    if (z === 'main') {
+      it(t('mHand'), { t: 'mv', id: c.id, to: 'hand' }); it(t('mBottom'), { t: 'mv', id: c.id, to: 'mainBottom' }); it(t('mTrash'), { t: 'mv', id: c.id, to: 'trash' });
+      return items;
+    }
+    if (z === 'att') {
+      it(t('detach', { k: cardName(c.k) }), { t: 'mv', id: c.id, to: 'base' }); it(t('mTrash'), { t: 'mv', id: c.id, to: 'trash' });
+      return items;
+    }
+    if (z === 'trash' || z === 'banish') {
+      it(t('mHand'), { t: 'mv', id: c.id, to: 'hand' }); it(t('mBase'), { t: 'mv', id: c.id, to: 'base' });
+      if (z !== 'banish') it(t('mBanish'), { t: 'mv', id: c.id, to: 'banish' });
+      if (z !== 'trash') it(t('mTrash'), { t: 'mv', id: c.id, to: 'trash' });
+      it(t('mTop'), { t: 'mv', id: c.id, to: 'mainTop' }); it(t('mBottom'), { t: 'mv', id: c.id, to: 'mainBottom' });
+      return items;
+    }
+    if (board && e && e.type === 'unit' && !c.fd) {
+      const dests = [];
+      if (z === 'base') G.fields.forEach((F, i) => dests.push('field' + i));
+      else { dests.push('base'); if (e.kw.ganking) G.fields.forEach((F, i) => { if ('field' + i !== z) dests.push('field' + i); }); }
+      const here = (z === 'base' ? G.seats[G.me].base : G.fields[+z.slice(5)].units).filter(u => u.o === G.me && !u.fd && !u.ex && !u.st && isUnitC(u));
+      dests.forEach(d => it(t('moveTo', { z: zoneLabel(d) }), { t: 'go', ids: [c.id], to: d }, { cls: c.ex || c.st ? 'dim' : '' }));
+      if (here.length > 1 && here.some(u => u.id === c.id)) dests.forEach(d => it(t('moveAll', { n: here.length, z: zoneLabel(d) }), { t: 'go', ids: here.map(u => u.id), to: d }));
+      sep();
+    }
+    if (board && e && e.type === 'gear' && !c.fd && e.kw && (e.kw.equip || e.kw.quickdraw)) it(t('equipTo'), null, { fn: () => startTarget({ lab: t('fxEquip'), tgt: 'equip', id: c.id }) });
+    if (c.fd && /^field/.test(z)) { it(t('playHidden'), { t: 'play', id: c.id }); sep(); }
+    if (e && e.t && !c.fd) it(t('useAbility'), null, { fn: () => pushHelper({ k: c.k, why: 'ability', id: c.id, force: true, f: /^field/.test(z) ? +z.slice(5) : null }) });
+    if (board || z === 'champ') it(c.ex ? t('mReady') : t('mTap'), { t: 'tap', id: c.id });
+    if (board && e && e.type === 'unit') { items.push({ ctr: 'dmg' }); items.push({ ctr: 'buff' }); items.push({ ctr: 'tm' }); it(c.st ? t('mUnstun') : t('mStun'), { t: 'stun', id: c.id }); }
+    (c.gear || []).forEach(g => it(t('detach', { k: cardName(g.k) }), { t: 'mv', id: g.id, to: 'base' }));
+    sep();
+    if (/^field/.test(z)) it(t('mRecallFx'), { t: 'fx', kind: 'recall', id: c.id });
+    if (board) it(t('mKillFx'), { t: 'fx', kind: 'kill', id: c.id }, { cls: 'red' });
+    it(t('mHand'), { t: 'mv', id: c.id, to: 'hand' });
+    if (board) it(t('mBanishFx'), { t: 'fx', kind: 'banish', id: c.id });
+    if (z !== 'champ' && e && e.s === 'champion') it(t('mChampZ'), { t: 'mv', id: c.id, to: 'champ' });
+    if (board) it(t('mFlip'), { t: 'flip', id: c.id });
+    it(t('mTop'), { t: 'mv', id: c.id, to: 'mainTop' }); it(t('mBottom'), { t: 'mv', id: c.id, to: 'mainBottom' });
+  } else if (board || z === 'champ' || z === 'legend' || z === 'runes') {
+    if (board && (!c.fd) && e && e.type === 'unit') { items.push({ ctr: 'dmg' }); items.push({ ctr: 'buff' }); items.push({ ctr: 'tm' }); it(c.st ? t('mUnstun') : t('mStun'), { t: 'stun', id: c.id }); sep(); }
+    if (board) {
+      it(t('mKillFx'), { t: 'fx', kind: 'kill', id: c.id }, { cls: 'red' });
+      it(t('mBounceFx'), { t: 'fx', kind: 'bounce', id: c.id });
+      it(t('mBanishFx'), { t: 'fx', kind: 'banish', id: c.id });
+      if (/^field/.test(z)) it(t('mRecallFx'), { t: 'fx', kind: 'recall', id: c.id });
+      it(c.ex ? t('fxReady') : t('fxExhaust'), { t: 'fx', kind: c.ex ? 'ready' : 'exhaust', id: c.id });
+    }
   }
   return items;
 }
 function openMenu(x, y, f) {
   const m = $('menu');
+  closeSheet();
   const items = menuFor(f);
   const c = f.c;
-  let h = '<div class="mh">' + esc(c.k && !(c.fd && c.o !== G.me) ? cardName(c.k) : t('aCard')) + '</div>';
-  if (c.k && !(c.fd && c.o !== G.me)) h += '<button data-zoom="' + esc(c.k) + '">' + esc(t('mZoom')) + '</button><div class="sepm"></div>';
+  const shown = c.k && !(c.fd && c.o !== G.me);
+  let h = '<div class="mh">' + esc(shown ? cardName(c.k) : t('aCard')) + '</div>';
+  if (shown && ent(c.k) && ent(c.k).rep) h += '<button data-zoom="' + esc(c.k) + '">' + esc(t('mZoom')) + '</button><div class="sepm"></div>';
   items.forEach((it, i) => {
     if (it.sep) h += '<div class="sepm"></div>';
-    else if (it.ctr) h += '<div class="ctrrow"><span>' + esc(t(it.ctr === 'dmg' ? 'mDmg' : 'mBuff')) + ' <b class="num">' + (c[it.ctr] || 0) + '</b></span><button data-ctr="' + it.ctr + '" data-d="-1">−</button><button data-ctr="' + it.ctr + '" data-d="1">+</button></div>';
-    else h += '<button data-i="' + i + '" class="' + (/mKill/.test(it.label) ? 'red' : '') + '">' + esc(it.label) + '</button>';
+    else if (it.ctr) h += '<div class="ctrrow"><span>' + esc(t(it.ctr === 'dmg' ? 'mDmg' : it.ctr === 'buff' ? 'mBuff' : 'mTm')) + ' <b class="num">' + (c[it.ctr] || 0) + '</b></span><button data-ctr="' + it.ctr + '" data-d="-1" aria-label="-1">−</button><button data-ctr="' + it.ctr + '" data-d="1" aria-label="+1">+</button></div>';
+    else h += '<button data-i="' + i + '" class="' + (it.cls || '') + '">' + esc(it.label) + '</button>';
   });
-  if (h.indexOf('data-') < 0 && !items.length && !(c.k)) return;
+  h = h.replace(/<div class="sepm"><\/div>(?=<div class="sepm"><\/div>)/g, '').replace(/<div class="sepm"><\/div>$/, '');
   m.innerHTML = h;
-  m.classList.add('show');
+  m.classList.add('show'); POP_T0 = performance.now();
   const r = m.getBoundingClientRect();
   m.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';
   m.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px';
   m.onclick = ev => {
     const b = ev.target.closest('button'); if (!b) return;
     if (b.dataset.zoom) { closeMenu(); zoom(b.dataset.zoom); return; }
-    if (b.dataset.ctr) { send({ t: 'ctr', id: c.id, kind: b.dataset.ctr, d: +b.dataset.d }); c[b.dataset.ctr] = Math.max(0, (c[b.dataset.ctr] || 0) + +b.dataset.d); b.parentNode.querySelector('b').textContent = c[b.dataset.ctr]; return; }
-    const it = items[+b.dataset.i]; closeMenu(); if (it && it.a) send(it.a);
+    if (b.dataset.ctr) { const k = b.dataset.ctr; send({ t: 'ctr', id: c.id, kind: k, d: +b.dataset.d }); c[k] = k === 'tm' ? (c[k] || 0) + +b.dataset.d : Math.max(0, (c[k] || 0) + +b.dataset.d); b.parentNode.querySelector('b').textContent = c[k] || 0; return; }
+    const it = items[+b.dataset.i]; closeMenu();
+    if (!it) return;
+    if (it.fn) it.fn(); else if (it.a) send(it.a);
   };
 }
 function pileMenu(x, y, pile, seat) {
@@ -1080,66 +2045,95 @@ function pileMenu(x, y, pile, seat) {
   const m = $('menu');
   let items;
   if (pile === 'main') items = [[t('mDraw'), { t: 'draw', n: 1 }], [t('mDraw2'), { t: 'draw', n: 2 }], [t('mShuffle'), { t: 'shuffle' }], ...[1, 2, 3, 5].map(n => [t('mPeek', { n }), { t: 'peek', n }])];
-  else items = [[t('mChannel'), { t: 'channel', n: 1 }]];
+  else items = [[t('mChannel'), { t: 'channel', n: 1 }], [t('mChannelEx'), { t: 'channel', n: 1, ex: true }]];
   m.innerHTML = '<div class="mh">' + esc(t(pile === 'main' ? 'deck' : 'runeDeck')) + ' · ' + (pile === 'main' ? P.main : P.runeDeck) + '</div>' + items.map((it, i) => '<button data-i="' + i + '">' + esc(it[0]) + '</button>').join('');
-  m.classList.add('show');
+  m.classList.add('show'); POP_T0 = performance.now();
   const r = m.getBoundingClientRect();
   m.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';
   m.style.top = Math.max(8, Math.min(y - r.height, innerHeight - r.height - 8)) + 'px';
   m.onclick = ev => { const b = ev.target.closest('button[data-i]'); if (!b) return; closeMenu(); send(items[+b.dataset.i][1]); };
+}
+function bfMenu(x, y, i) {
+  const F = G.fields[i]; if (!F) return;
+  const m = $('menu'); const me = G.me;
+  const items = [[t('mZoom'), () => zoom(F.bf.k)]];
+  const e = ent(F.bf.k);
+  if (isPlayer() && e && e.t) items.push([t('useAbility'), () => pushHelper({ k: F.bf.k, why: 'ability', force: true, f: i })]);
+  if (isPlayer()) { items.push([t('mSetCtl') + ' · ' + t('ctlToMe'), () => send({ t: 'setCtl', f: i, s: me })]); if (!G.solo) items.push([t('mSetCtl') + ' · ' + t('ctlToOpp'), () => send({ t: 'setCtl', f: i, s: 1 - me })]); items.push([t('mSetCtl') + ' · ' + t('ctlClear'), () => send({ t: 'setCtl', f: i, s: -1 })]); }
+  m.innerHTML = '<div class="mh">' + esc(cardName(F.bf.k)) + '</div>' + items.map((it, j) => '<button data-i="' + j + '">' + esc(it[0]) + '</button>').join('');
+  m.classList.add('show'); POP_T0 = performance.now();
+  const r = m.getBoundingClientRect();
+  m.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';
+  m.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px';
+  m.onclick = ev => { const b = ev.target.closest('button[data-i]'); if (!b) return; closeMenu(); items[+b.dataset.i][1](); };
+}
+function tokenMenu(anchor) {
+  const m = $('menu');
+  const list = TOKENS.map(k => [cardName(k) + (E[k].type === 'unit' ? ' · ' + t('mightN', { n: E[k].m || 0 }) : ''), k])
+    .concat([['gtoku3mech', 3], ['gtoku2sandsoldier', 2], ['gtokg0bomb', 0]].map(([k]) => [cardName(k) + (gtokEntry(k).type === 'unit' ? ' · ' + t('mightN', { n: gtokEntry(k).m }) : ''), k]))
+    .concat([0, 1, 2, 3, 4, 5].map(n => [t('tokenUnit', { n }), 'gtoku' + n + 'token']));
+  m.innerHTML = '<div class="mh">' + esc(t('token')) + '</div>' + list.map((it, j) => '<button data-i="' + j + '">' + esc(it[0]) + '</button>').join('');
+  m.classList.add('show'); POP_T0 = performance.now();
+  const r = m.getBoundingClientRect();
+  m.style.left = Math.max(8, Math.min(anchor.left, innerWidth - r.width - 8)) + 'px';
+  m.style.top = Math.max(8, Math.min(anchor.bottom + 6, innerHeight - r.height - 8)) + 'px';
+  m.onclick = ev => { const b = ev.target.closest('button[data-i]'); if (!b) return; closeMenu(); send({ t: 'token', k: list[+b.dataset.i][1], n: 1, to: 'base' }); };
 }
 function closeMenu() { $('menu').classList.remove('show'); }
 function openZone(seat, zone) {
   const P = G.seats[seat]; if (!P) return;
   const list = P[zone] || [];
   const box = $('zbox');
-  box.innerHTML = '<h3>' + esc(P.name) + ' · ' + esc(t(zone)) + ' <span class="num" style="color:var(--text-3);margin-left:8px">' + list.length + '</span><button class="icon-btn sm" data-close="1"><svg class="ico"><use href="#i-x"/></svg></button></h3><div class="zgrid">' + list.slice().reverse().map(c => cardHtml(c, { zone, w: 300 })).join('') + '</div>';
+  box.innerHTML = '<h3>' + esc(P.name) + ' · ' + esc(t(zone)) + ' <span class="num" style="color:var(--text-3);margin-left:8px">' + list.length + '</span><button class="icon-btn sm" data-close="1" aria-label="close"><svg class="ico"><use href="#i-x"/></svg></button></h3><div class="zgrid">' + list.slice().reverse().map(c => cardHtml(c, { zone, w: 300 })).join('') + '</div>';
   $('zmodal').classList.add('show');
   box.onclick = ev => {
     if (ev.target.closest('[data-close]')) { $('zmodal').classList.remove('show'); return; }
     const cd = ev.target.closest('.cd'); if (!cd) return;
     const f = findC(cd.dataset.id); if (!f) return;
     const r = cd.getBoundingClientRect();
-    if (f.seat === G.me) openMenu(r.right + 6, r.top, f); else zoom(f.c.k);
+    if (f.seat === G.me && isPlayer()) { $('zmodal').classList.remove('show'); openMenu(r.right + 6, r.top, f); } else zoom(f.c.k);
   };
 }
 function zoom(k) {
-  const e = E[k]; if (!e) return;
+  const e = ent(k); if (!e) return;
   const box = $('zbox');
-  box.innerHTML = '<h3>' + esc(nameOf(e)) + '<button class="icon-btn sm" data-close="1"><svg class="ico"><use href="#i-x"/></svg></button></h3><img src="' + esc(thumb(cardImg(e.rep), 800)) + '" alt="" style="display:block;margin:0 auto;max-width:100%;max-height:72vh;border-radius:14px">';
+  box.innerHTML = '<h3>' + esc(nameOf(e)) + '<button class="icon-btn sm" data-close="1" aria-label="close"><svg class="ico"><use href="#i-x"/></svg></button></h3>' + (e.rep ? '<img src="' + esc(thumb(cardImg(e.rep), 800)) + '" alt="" style="display:block;margin:0 auto 12px;max-width:100%;max-height:62vh;border-radius:14px">' : '') + (Object.keys(e.kw || {}).length ? '<div class="kws" style="justify-content:center">' + kwChips(e) + '</div>' : '') + (e.t ? '<div class="ftext" style="max-width:560px;margin:0 auto">' + fxText(e.t) + '</div>' : '');
   $('zmodal').classList.add('show');
   box.onclick = ev => { if (ev.target.closest('[data-close]')) $('zmodal').classList.remove('show'); };
 }
 
-// ---------- 끌어서 옮기기 ----------
+// ---------- 끌어서 사용·이동 ----------
 let drag = null;
 function bindBoard() {
   const board = $('board');
+  document.addEventListener('click', ev => {
+    if (performance.now() - POP_T0 < 400 && ev.target.closest && ev.target.closest('#sheet, #menu')) { ev.stopPropagation(); ev.preventDefault(); }
+  }, true);
   board.addEventListener('pointerdown', ev => {
-    if (ev.button !== 0) return;
-    const el = ev.target.closest('.cd, .rn');
+    if (ev.button !== 0 || TGT) return;
+    const el = ev.target.closest('.cd');
     if (!el || !G || !isPlayer()) return;
     const z = el.dataset.zone;
-    if (z === 'mull') return;
+    if (z === 'mull' || z === 'chain' || z === 'cb' || z === 'runes') return;
     const f = findC(el.dataset.id); if (!f) return;
     drag = { el, f, x: ev.clientX, y: ev.clientY, moved: false, id: ev.pointerId };
   });
   window.addEventListener('pointermove', ev => {
     if (!drag || ev.pointerId !== drag.id) return;
     const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
-    if (!drag.moved && Math.hypot(dx, dy) < 7) return;
+    if (!drag.moved && Math.hypot(dx, dy) < 8) return;
     if (!drag.moved) {
-      if (drag.f.seat !== G.me) { drag = null; return; }   // 상대 카드는 메뉴로만
+      if (drag.f.seat !== G.me) { drag = null; return; }
       drag.moved = true;
       const g = document.createElement('div'); g.className = 'ghost';
       const k = drag.el.dataset.k;
-      g.innerHTML = k ? '<img src="' + esc(cimg(k, 200)) + '" alt="">' : '<div class="back" style="aspect-ratio:744/1039"></div>';
+      g.innerHTML = k && cimg(k, 200) ? '<img src="' + esc(cimg(k, 200)) + '" alt="">' : '<div class="back" style="aspect-ratio:744/1039"></div>';
       document.body.appendChild(g); drag.g = g; drag.el.style.opacity = '.35';
-      closeMenu(); hidePeek();
+      closeMenu(); closeSheet(); hidePeek();
     }
     drag.g.style.left = ev.clientX + 'px'; drag.g.style.top = ev.clientY + 'px';
     document.querySelectorAll('.drop-ok').forEach(x => x.classList.remove('drop-ok'));
-    const t2 = dropTarget(ev.clientX, ev.clientY); if (t2) t2.classList.add('drop-ok');
+    const t2 = dropTarget(ev.clientX, ev.clientY, drag.f); if (t2) t2.classList.add('drop-ok');
   });
   window.addEventListener('pointerup', ev => {
     if (!drag || ev.pointerId !== drag.id) return;
@@ -1147,45 +2141,69 @@ function bindBoard() {
     document.querySelectorAll('.drop-ok').forEach(x => x.classList.remove('drop-ok'));
     if (d.moved) {
       d.g.remove(); d.el.style.opacity = '';
-      const tg = dropTarget(ev.clientX, ev.clientY); if (!tg) return;
-      let to = tg.dataset.drop;
-      if (to === 'champ' && !(E[d.f.c.k] && E[d.f.c.k].type === 'unit')) return;
-      if (d.f.zone === to) return;
-      if (to && (tg.dataset.seat == null || +tg.dataset.seat === G.me || /^field/.test(to))) send({ t: 'move', id: d.f.c.id, to });
+      const tg = dropTarget(ev.clientX, ev.clientY, d.f); if (!tg) return;
+      dropAct(d.f, tg);
       return;
     }
-    // 그냥 누름 → 메뉴
     const r = d.el.getBoundingClientRect();
-    openMenu(r.right + 6, r.top, d.f);
+    if ((d.f.zone === 'hand' || d.f.zone === 'champ' || (d.f.c.fd && /^field/.test(d.f.zone))) && d.f.seat === G.me) openSheet(d.f, r);
+    else openMenu(r.right + 6, r.top, d.f);
   });
   board.addEventListener('contextmenu', ev => {
-    const el = ev.target.closest('.cd, .rn'); if (!el || !isPlayer()) return;
+    const el = ev.target.closest('.cd'); if (!el || !isPlayer()) return;
     ev.preventDefault();
     const f = findC(el.dataset.id); if (!f) return;
     if (f.seat === G.me && /^field|^base|^champ|^runes|^legend/.test(f.zone)) send({ t: 'tap', id: f.c.id });
   });
   board.addEventListener('click', ev => {
+    if (TGT) {
+      const cd = ev.target.closest('.cd.tgt'); if (cd) { applyTarget(cd.dataset.id); return; }
+      const bA = ev.target.closest('[data-act]'); if (bA) doAct(bA);
+      return;
+    }
+    const hit = ev.target.closest('[data-hit]');
+    if (hit && CBEDIT) { const id = hit.dataset.hit; CBEDIT.hits.set(id, Math.max(0, (CBEDIT.hits.get(id) || 0) + +hit.dataset.d)); renderGame(); return; }
     const pile = ev.target.closest('[data-pile]');
     if (pile) { const r = pile.getBoundingClientRect(); pileMenu(r.left, r.top - 6, pile.dataset.pile, +pile.dataset.seat); return; }
-    const bf = ev.target.closest('.bfcard'); if (bf) { zoom(bf.dataset.k); return; }
-    const b = ev.target.closest('[data-act]'); if (b) doAct(b);
+    const bf = ev.target.closest('.bfcard'); if (bf) { const r = bf.getBoundingClientRect(); bfMenu(r.left + 10, r.bottom - 10, +bf.dataset.bf); return; }
+    const b = ev.target.closest('[data-act]'); if (b) { doAct(b); return; }
     const cd = ev.target.closest('.cd');
-    if (cd && cd.dataset.zone === 'mull') { const id = cd.dataset.id; if (MULL.has(id)) MULL.delete(id); else if (MULL.size < 2) MULL.add(id); renderGame(); }
+    if (cd && cd.dataset.zone === 'mull') { const id = cd.dataset.id; if (MULL.has(id)) MULL.delete(id); else if (MULL.size < 2) MULL.add(id); renderGame(); return; }
+    if (cd && (cd.dataset.zone === 'chain' || cd.dataset.zone === 'cb') && cd.dataset.k) { zoom(cd.dataset.k); return; }
+    if (cd && cd.dataset.zone === 'runes' && isPlayer()) { const f = findC(cd.dataset.id); if (f) { const r = cd.getBoundingClientRect(); if (f.seat === G.me) openMenu(r.right + 6, r.top, f); else zoom(f.c.k); } return; }
     if (cd && !isPlayer() && cd.dataset.k) zoom(cd.dataset.k);
   });
   $('side').addEventListener('click', ev => { const b = ev.target.closest('[data-act]'); if (b) doAct(b); });
-  document.addEventListener('pointerdown', ev => { if (!ev.target.closest('#menu') && !ev.target.closest('.cd, .rn, [data-pile]')) closeMenu(); });
-  // 길게 누르기 = 지치게/세우기 (터치)
+  document.addEventListener('pointerdown', ev => {
+    if (!ev.target.closest('#menu') && !ev.target.closest('.cd, [data-pile], .bfcard, [data-act="token"]')) closeMenu();
+    if (!ev.target.closest('#sheet') && !ev.target.closest('.cd') && !ev.target.closest('#askBox')) closeSheet();
+  });
+  $('fxDock').addEventListener('click', ev => {
+    const z = ev.target.closest('[data-zoomk]'); if (z) { zoom(z.dataset.zoomk); return; }
+    const b = ev.target.closest('[data-fx]'); if (!b || !DOCK) return;
+    if (b.dataset.fx === 'close') { nextHelper(); return; }
+    const a = DOCK.acts[+b.dataset.fx]; if (a) runFx(a);
+  });
+  $('tgtBar').addEventListener('click', ev => { if (ev.target.closest('[data-tgt]')) endTarget(); });
+  document.addEventListener('keydown', ev => {
+    if (!G || !ROOM || ev.isComposing) return;
+    const tag = (ev.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    if (ev.key === 'Escape') { if (TGT) endTarget(); closeMenu(); closeSheet(); $('zmodal').classList.remove('show'); $('askBox').classList.remove('show'); return; }
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') { ev.preventDefault(); send({ t: 'undo' }); return; }
+    if (ev.code === 'Space' || ev.key === ' ') { const p = document.querySelector('#board .hud .prim'); if (p) { ev.preventDefault(); doAct(p); } }
+  });
+  // 길게 누르기 = 탈진/준비 (터치)
   let lp = null;
-  board.addEventListener('touchstart', ev => { const el = ev.target.closest('.cd, .rn'); if (!el) return; lp = setTimeout(() => { const f = findC(el.dataset.id); if (f && f.seat === G.me && /^field|^base|^champ|^runes|^legend/.test(f.zone)) { send({ t: 'tap', id: f.c.id }); if (navigator.vibrate) navigator.vibrate(15); drag = null; } }, 520); }, { passive: true });
+  board.addEventListener('touchstart', ev => { const el = ev.target.closest('.cd'); if (!el || TGT) return; lp = setTimeout(() => { const f = findC(el.dataset.id); if (f && f.seat === G.me && /^field|^base|^champ|^legend/.test(f.zone)) { send({ t: 'tap', id: f.c.id }); if (navigator.vibrate) navigator.vibrate(15); drag = null; } }, 520); }, { passive: true });
   ['touchend', 'touchmove', 'touchcancel'].forEach(n => board.addEventListener(n, () => clearTimeout(lp), { passive: true }));
-  // 미리보기
+  // 미리보기 (마우스)
   const fine = matchMedia('(pointer: fine)').matches;
   document.addEventListener('mouseover', ev => {
     if (!fine || drag) return;
     const el = ev.target.closest('[data-k]');
-    if (!el || el.closest('#menu')) { hidePeek(); return; }
-    const e = E[el.dataset.k]; if (!e) { hidePeek(); return; }
+    if (!el || el.closest('#menu') || el.closest('#sheet') || el.closest('#fxDock')) { hidePeek(); return; }
+    const e = ent(el.dataset.k); if (!e || !e.rep) { hidePeek(); return; }
     const pk = $('peekBig');
     const wide = e.type === 'battlefield' && !BF_ROT[e.key];
     pk.classList.toggle('wide', wide);
@@ -1197,31 +2215,65 @@ function bindBoard() {
   });
 }
 function hidePeek() { $('peekBig').classList.remove('show'); }
-function dropTarget(x, y) {
+function dropTarget(x, y, f) {
   const el = document.elementFromPoint(x, y); if (!el) return null;
+  const e = f && ent(f.c.k);
+  // 도구를 내 유닛 위에 놓으면 장착
+  const cd = el.closest('#board .cd');
+  if (cd && e && e.type === 'gear' && /^base|^field/.test(f.zone) && cd.dataset.id !== f.c.id) { const g = findC(cd.dataset.id); if (g && g.seat === G.me && isUnitC(g.c) && /^base|^field/.test(g.zone)) return cd; }
   const z = el.closest('[data-drop]'); if (!z) return null;
-  if (z.dataset.seat != null && +z.dataset.seat !== G.me) return null;
+  if (z.dataset.seat != null && +z.dataset.seat !== G.me && !/^field/.test(z.dataset.drop)) return null;
   return z;
+}
+function dropAct(f, tg) {
+  const c = f.c, e = ent(c.k), z = f.zone;
+  if (tg.classList.contains('cd')) { send({ t: 'equip', id: c.id, to: tg.dataset.id }); return; }
+  const to = tg.dataset.drop;
+  if (!to || to === z) return;
+  const fromHand = z === 'hand' || z === 'champ';
+  if (fromHand) {
+    if (to === 'trash' || to === 'banish' || to === 'hand') { send({ t: 'mv', id: c.id, to }); return; }
+    if (to === 'champ') { send({ t: 'mv', id: c.id, to }); return; }
+    if (e && e.type === 'spell') { send({ t: 'play', id: c.id }); return; }
+    send({ t: 'play', id: c.id, to }); return;
+  }
+  if (z === 'main') { send({ t: 'mv', id: c.id, to }); return; }
+  if (/^base|^field/.test(z)) {
+    if (to === 'trash') { send({ t: 'fx', kind: 'kill', id: c.id }); return; }
+    if (to === 'banish') { send({ t: 'fx', kind: 'banish', id: c.id }); return; }
+    if (to === 'hand' || to === 'champ') { send({ t: 'mv', id: c.id, to }); return; }
+    if (e && e.type === 'unit' && !c.fd) { send({ t: 'go', ids: [c.id], to }); return; }
+    send({ t: 'mv', id: c.id, to }); return;
+  }
+  send({ t: 'mv', id: c.id, to });
 }
 function doAct(b) {
   const a = b.dataset.act;
   if (a === 'copyLink') { copyText(b.dataset.link).then(() => toast(t('copied'))); return; }
+  if (a === 'openSide') { document.body.classList.add('side-open'); if (window.RBBack) RBBack.open('side', () => document.body.classList.remove('side-open')); return; }
   if (a === 'leave') { if (G && G.phase !== 'over' && G.phase !== 'waiting' && !G.solo && isPlayer() && !confirm(t('leaveQ'))) return; if (ROOM) api('leave', { code: ROOM }).catch(() => {}); exitRoom(); return; }
   if (a === 'concede') { if (confirm(t('concedeQ'))) send({ t: 'concede' }); return; }
   if (a === 'mull') { send({ t: 'mull', ids: [...MULL] }); MULL.clear(); return; }
   if (a === 'keep') { MULL.clear(); send({ t: 'mull', ids: [] }); return; }
   if (a === 'rematch') { send({ t: 'rematch' }); return; }
   if (a === 'hideOver') { OVER_HIDDEN = true; const o = $('overOv'); if (o) o.classList.remove('show'); return; }
-  if (a === 'startTurn') return send({ t: 'startTurn' });
-  if (a === 'endTurn') return send({ t: 'endTurn' });
+  if (a === 'end') return send({ t: 'end' });
+  if (a === 'pass') return send({ t: 'pass' });
+  if (a === 'undo') return send({ t: 'undo' });
+  if (a === 'undoOk') return send({ t: 'undoAns', ok: true });
+  if (a === 'undoNo') return send({ t: 'undoAns', ok: false });
+  if (a === 'cbApply') { const hits = CBEDIT ? [...CBEDIT.hits.entries()] : null; return send({ t: 'combat', how: 'apply', hits }); }
+  if (a === 'cbManual') return send({ t: 'combat', how: 'manual' });
   if (a === 'score+') return send({ t: 'score', d: 1 });
   if (a === 'score-') return send({ t: 'score', d: -1 });
+  if (a === 'xp+') return send({ t: 'xp', d: 1 });
+  if (a === 'xp-') return send({ t: 'xp', d: -1 });
+  if (a === 'token') { tokenMenu(b.getBoundingClientRect()); return; }
   if (a === 'dice6') return send({ t: 'dice', sides: 6 });
   if (a === 'dice2') return send({ t: 'dice', sides: 2 });
-  if (a === 'readyAll') return send({ t: 'readyAll' });
   if (a === 'peekOff') return send({ t: 'peek', n: 0 });
   if (a === 'chat') return sendChat();
-  if (a === 'closeSide') { document.body.classList.remove('side-open'); return; }
+  if (a === 'closeSide') { document.body.classList.remove('side-open'); if (window.RBBack) RBBack.closed('side'); return; }
 }
 function copyText(s) {
   if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(s);
@@ -1236,7 +2288,7 @@ function checkResume() {
 }
 function bindLobby() {
   $('envSeg').onclick = ev => { const b = ev.target.closest('button[data-env]'); if (!b) return; lobbyEnv = b.dataset.env; localStorage.setItem('rb_battle_env', lobbyEnv); renderDeckList(); refreshStats(); };
-  $('deckList').onclick = ev => { const b = ev.target.closest('.dopt'); if (!b) return; selDeck = b.dataset.id; localStorage.setItem('rb_battle_deck', selDeck); renderDeckList(); };
+  $('deckList').onclick = ev => { const b = ev.target.closest('.dopt'); if (!b) return; selDeck = b.dataset.id; localStorage.setItem('rb_battle_deck', selDeck); $('bfPick').dataset.open = ''; renderDeckList(); };
   $('nameIn').oninput = ev => localStorage.setItem(NAME_KEY, ev.target.value.trim());
   $('quickBtn').onclick = quickMatch;
   $('cancelQ').onclick = () => { qActive = false; api('unqueue').catch(() => {}); stopQueue(); };
@@ -1261,12 +2313,14 @@ async function getJSON(urls) { for (const u of urls) { try { const r = await fet
   $('nameIn').value = nick || '';
   const envPref = localStorage.getItem('rb_battle_env'); if (envPref === 'kr' || envPref === 'global') lobbyEnv = envPref;
   const RAW = 'https://raw.githubusercontent.com/0xwhalelabs/riftbound-collection/master/data/';
-  const [cardsDoc, infoDoc, rules] = await Promise.all([getJSON(['data/cards.json']), getJSON([RAW + 'deckinfo.json', 'data/deckinfo.json']), getJSON([RAW + 'rules.json', 'data/rules.json'])]);
+  const [cardsDoc, infoDoc, rules, binfoDoc] = await Promise.all([getJSON(['data/cards.json']), getJSON([RAW + 'deckinfo.json', 'data/deckinfo.json']), getJSON([RAW + 'rules.json', 'data/rules.json']), getJSON(['data/battleinfo.json', RAW + 'battleinfo.json'])]);
   if (!cardsDoc || !infoDoc || !rules) { $('deckList').innerHTML = '<div class="lb-empty">Data failed to load. Please refresh.</div>'; return; }
   RULES = rules;
   buildEntries(cardsDoc.cards, infoDoc.cards);
+  const binfo = (binfoDoc && binfoDoc.cards) || {};
+  mergeBattleInfo(binfo); buildTokens(cardsDoc.cards, infoDoc.cards, binfo);
   loadDecks();
-  bindLobby(); bindBoard();
+  bindLobby(); bindBoard(); bindBfPick();
   renderDeckList(); refreshStats(); checkResume();
   setInterval(() => { if (!ROOM) refreshStats(); }, 15000);
   // 로그인했으면 계정에 저장된 덱도 불러온다

@@ -85,8 +85,97 @@ def build(items, items_kr=()):
     return out
 
 
+KW_RE = re.compile(r"^\[([A-Z][A-Za-z\-]+(?: [A-Z][a-z]+)?)(?: (\d+))?\]\s*")
+GLYPH_RE = re.compile(r":rb_(energy_(\d+)|rune_([a-z]+)|might|exhaust):")
+
+
+def plain_text(it):
+    """카드 능력 문구 (영문) -> 줄바꿈만 남긴 글자"""
+    body = (((it.get("text") or {}).get("richText") or {}).get("body")) or ""
+    s = re.sub(r"<br\s*/?>", "\n", body)
+    s = re.sub(r"</p>\s*<p>", "\n", s)
+    s = re.sub(r"<[^>]+>", "", s)
+    import html as _html
+    return _html.unescape(s).strip()
+
+
+def glyph_cost(s):
+    """':rb_energy_1::rb_rune_chaos:' -> [에너지, 힘] (rainbow 도 힘 1)"""
+    e = p = 0
+    for m in GLYPH_RE.finditer(s):
+        if m.group(2):
+            e += int(m.group(2))
+        elif m.group(3):
+            p += 1
+    return [e, p]
+
+
+def battle_info(it):
+    """대결 규칙 엔진용: 카드 자신의 키워드(각 줄 맨 앞) + 장착 비용 + 짧은 능력 문구"""
+    text = plain_text(it)
+    kw = {}
+    eq = None
+    for line in text.split("\n"):
+        line = line.strip()
+        while True:
+            m = KW_RE.match(line)
+            if not m:
+                break
+            name = m.group(1).lower().replace(" ", "").replace("-", "")
+            rest = line[m.end():]
+            if name == "equip":
+                cost = re.match(r"((?::rb_[a-z_0-9]+:)+)", rest)
+                if cost:
+                    eq = glyph_cost(cost.group(1))
+                    rest = rest[cost.end():].lstrip()
+            kw[name] = int(m.group(2)) if m.group(2) else 1
+            rest = re.sub(r"^\([^)]*\)\s*", "", rest)   # 설명 괄호는 뺀다
+            if rest.startswith("[>]"):
+                break
+            line = rest
+    short = re.sub(r"\s*\((?:[^()]|\([^)]*\))*\)", "", text)   # 설명 괄호 제거로 크기 줄이기
+    short = re.sub(r"[ \t]+", " ", short).strip()
+    out = {}
+    if kw:
+        out["kw"] = kw
+    if eq:
+        out["eq"] = eq
+    if short:
+        out["t"] = short[:600]
+    return out
+
+
+BATTLE_OUT = os.path.join(ROOT, "data", "battleinfo.json")
+
+
+def write_battle(items):
+    info = {}
+    for it in items:
+        code = normalize_code(it.get("publicCode") or it["id"])
+        b = battle_info(it)
+        if b:
+            info[code] = b
+    old = None
+    if os.path.exists(BATTLE_OUT):
+        with open(BATTLE_OUT, encoding="utf-8") as f:
+            old = json.load(f)
+    if old:
+        for k, v in old.get("cards", {}).items():
+            info.setdefault(k, v)
+    if old and old.get("cards") == info:
+        print("battleinfo unchanged (%d)" % len(info))
+        return
+    with open(BATTLE_OUT, "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"count": len(info), "cards": info}, f, ensure_ascii=False, separators=(",", ":"))
+    print("battleinfo written: %d cards" % len(info))
+
+
 def main():
     items = fetch_items("en-us")
+    try:
+        write_battle(items)
+    except Exception as e:  # 대결용 정보가 실패해도 덱 정보는 만든다
+        print("battleinfo failed:", e)
     try:
         items_kr = fetch_items("ko-kr")
     except Exception as e:  # 한글 갤러리가 안 열려도 영문 정보는 만든다
