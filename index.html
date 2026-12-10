@@ -320,10 +320,25 @@ html.native-cursor #whale-pointer{opacity:0}
 #sunbtn.drag{cursor:grabbing;border-color:rgba(255,255,255,.95)}
 #sunbtn.hint{animation:sunhint 2.2s cubic-bezier(.45,0,.2,1) infinite}
 @keyframes sunhint{0%,100%{transform:translate(-50%,-50%) scale(1) rotate(0deg)}50%{transform:translate(-50%,-50%) scale(1.13) rotate(40deg)}}
-#todchip{position:absolute;z-index:31;right:20px;bottom:64px;display:flex;align-items:center;gap:.55em;font-size:12.5px;font-weight:700;color:var(--cream);background:rgba(11,28,61,.78);padding:.5em .95em .5em .7em;border-radius:999px;pointer-events:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-variant-numeric:tabular-nums;will-change:opacity}
-#todchip i{width:1.05em;height:1.05em;border-radius:50%;background:#ffd95e;box-shadow:0 0 .5em #ffd95e;transition:background .4s,box-shadow .4s}
-#todchip.night i{background:#e9eef5;box-shadow:0 0 .5em #a9c4ff}
-@media (max-aspect-ratio:115/100){#todchip{right:auto;left:14px;bottom:60px}}
+#stage .lw>img:not(.wordmark){z-index:-10}
+#stage [data-id=s5] .tone-dark h2 em{color:var(--navy);background:var(--green);padding:0 .14em;border-radius:.14em}
+#stage .glow{z-index:-20}
+#ripples{position:absolute;left:0;top:50%;width:100%;height:50%;pointer-events:none}
+#raftgrab{position:absolute;z-index:29;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+#raftgrab.drag{cursor:grabbing}
+#wxfx{position:absolute;inset:0;width:100%;height:100%;z-index:24;pointer-events:none}
+#skyctl{position:absolute;z-index:46;right:20px;bottom:62px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;font-family:"Pretendard","Noto Sans KR",sans-serif}
+#todbtn,#wx{background:rgba(11,28,61,.8);color:var(--cream);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#todbtn{display:flex;align-items:center;gap:.55em;padding:.56em .95em .56em .7em;border:0;cursor:pointer;font:inherit;font-variant-numeric:tabular-nums;white-space:nowrap;transition:background .2s}
+#todbtn:hover{background:rgba(11,28,61,.96)}
+#todbtn i{width:1.05em;height:1.05em;border-radius:50%;background:#ffd95e;box-shadow:0 0 .5em #ffd95e;transition:background .4s,box-shadow .4s}
+#todbtn.night i{background:#e9eef5;box-shadow:0 0 .5em #a9c4ff}
+#wx{display:flex;padding:3px;gap:2px}
+#wx button{border:0;background:none;color:rgba(255,248,234,.72);font:inherit;padding:.4em .82em;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+#wx button:hover{color:#fff}
+#wx button.on{background:var(--green);color:var(--navy)}
+#todbtn:focus-visible,#wx button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media (max-aspect-ratio:115/100){#skyctl{right:auto;left:14px;bottom:58px;flex-direction:column;align-items:flex-start;gap:6px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){#sunbtn.hint{animation:none}}
 html[lang^=zh] #stage .copy h2,html[lang^=zh] #stage .ptag,html[lang^=zh] #coverline{font-family:"Paperlogy","Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}
 @media (max-aspect-ratio:115/100){
@@ -376,16 +391,16 @@ html[lang^=zh] #stage .copy h2,html[lang^=zh] #stage .ptag,html[lang^=zh] #cover
   </div>
 </nav>
 
-<!-- HERO: 2.5D 스크롤 이야기 (층 그림은 /img/landing, 조립 스크립트 _landing_mock/gen/integrate.py) -->
+<!-- HERO: 2.5D 스크롤 이야기 (층 그림은 /img/landing, 원본 _landing_mock/gen/hero, 조립 gen/build_hero.py) -->
 <section id="hero">
 <div id="stage">
   <!-- 1 표지: 새벽 강 -->
   <section class="scene" data-id="s1" data-tone="dark">
-    <div class="lw l-scene"><img alt="" data-tod="0" src="/img/landing/layers/s1_scene-2560.webp" srcset="/img/landing/layers/s1_scene-1280.webp 1280w, /img/landing/layers/s1_scene-2560.webp 2560w" sizes="120vw"><img class="tod" alt="" data-tod="1" data-src="/img/landing/layers/s1_scene_noon-2560.webp" data-srcset="/img/landing/layers/s1_scene_noon-1280.webp 1280w, /img/landing/layers/s1_scene_noon-2560.webp 2560w" sizes="120vw"><img class="tod" alt="" data-tod="2" data-src="/img/landing/layers/s1_scene_sunset-2560.webp" data-srcset="/img/landing/layers/s1_scene_sunset-1280.webp 1280w, /img/landing/layers/s1_scene_sunset-2560.webp 2560w" sizes="120vw"><img class="tod" alt="" data-tod="3" data-src="/img/landing/layers/s1_scene_night-2560.webp" data-srcset="/img/landing/layers/s1_scene_night-1280.webp 1280w, /img/landing/layers/s1_scene_night-2560.webp 2560w" sizes="120vw"><div id="skyglow"></div><div id="skymask"><div id="sun"></div><div id="moon"></div></div><button id="sunbtn" type="button" aria-label="해를 끌어 시간 바꾸기"></button><img class="wordmark" alt="WHALE 민물고래" src="/img/landing/whale-logo-navy.webp"></div>
-    <div class="lw l-mid"><img data-tod="0" alt="뗏목을 탄 민물고래와 포로" src="/img/landing/layers/s1_mid-2560.webp" srcset="/img/landing/layers/s1_mid-1280.webp 1280w, /img/landing/layers/s1_mid-2560.webp 2560w" sizes="120vw"><img class="tod" alt="" data-tod="1" data-src="/img/landing/layers/s1_mid_noon-2560.webp" data-srcset="/img/landing/layers/s1_mid_noon-1280.webp 1280w, /img/landing/layers/s1_mid_noon-2560.webp 2560w" sizes="120vw"><img class="tod" alt="" data-tod="2" data-src="/img/landing/layers/s1_mid_sunset-2560.webp" data-srcset="/img/landing/layers/s1_mid_sunset-1280.webp 1280w, /img/landing/layers/s1_mid_sunset-2560.webp 2560w" sizes="120vw"><img class="tod" alt="" data-tod="3" data-src="/img/landing/layers/s1_mid_night-2560.webp" data-srcset="/img/landing/layers/s1_mid_night-1280.webp 1280w, /img/landing/layers/s1_mid_night-2560.webp 2560w" sizes="120vw"></div>
+    <div class="lw l-scene"><img alt="" data-tod="0" src="/img/landing/layers/s1_scene-2560.webp" srcset="/img/landing/layers/s1_scene-1280.webp 1280w, /img/landing/layers/s1_scene-2560.webp 2560w" sizes="120vw"><canvas id="ripples"></canvas><div id="skyglow"></div><div id="skymask"><div id="sun"></div><div id="moon"></div></div><button id="sunbtn" type="button" aria-label="해를 끌어 시간 바꾸기"></button><img class="wordmark" alt="WHALE 민물고래" src="/img/landing/whale-logo-navy.webp"></div>
+    <div class="lw l-mid"><img data-tod="0" alt="뗏목을 탄 민물고래와 포로" src="/img/landing/layers/s1_mid-2560.webp" srcset="/img/landing/layers/s1_mid-1280.webp 1280w, /img/landing/layers/s1_mid-2560.webp 2560w" sizes="120vw"></div>
     <div class="lw l-near"><img alt="" src="/img/landing/layers/s1_near-2560.webp" srcset="/img/landing/layers/s1_near-1280.webp 1280w, /img/landing/layers/s1_near-2560.webp 2560w" sizes="120vw"></div>
     <div id="coverline"><b>리프트바운드 한국 소식통</b>소식부터 도감, 대결까지 민물고래</div>
-    <div id="todchip"><i></i><span></span></div>
+    <div id="raftgrab" aria-hidden="true"></div>
     <div id="coverbtns">
       <a class="btn b-main" href="https://www.youtube.com/@riftbound-whale" target="_blank" rel="noopener">유튜브 구독</a>
       <a class="btn b-sub" href="/collection">카드 도감</a>
@@ -452,14 +467,18 @@ html[lang^=zh] #stage .copy h2,html[lang^=zh] #stage .ptag,html[lang^=zh] #cover
       <div class="btns"><a class="btn b-main" href="https://www.youtube.com/@riftbound-whale" target="_blank" rel="noopener">유튜브 구독</a><a class="btn b-sub" href="https://www.instagram.com/riftbound_whale/" target="_blank" rel="noopener">인스타그램 팔로우</a></div>
     </div>
   </section>
+  <canvas id="wxfx" aria-hidden="true"></canvas>
   <a id="skiplinks" href="#links">링크 모음 ↓</a>
+  <div id="skyctl">
+    <div id="wx" role="group" aria-label="날씨"><button type="button" data-w="0" class="on">맑음</button><button type="button" data-w="1">비</button><button type="button" data-w="2">눈</button></div>
+    <button id="todbtn" type="button"><i></i><span></span></button>
+  </div>
   <div class="grain"></div>
-</div>
 </div>
 </section>
 
 <script>
-/* ===== HERO: 2.5D 스크롤 이야기 ===== 층 그림: Google Nano Banana 3 (AI 생성 팬아트) · 조립: _landing_mock/gen/integrate.py */
+/* ===== HERO: 2.5D 스크롤 이야기 ===== 층 그림: Google Nano Banana 3 (AI 생성 팬아트) · 원본: _landing_mock/gen/hero · 조립: gen/build_hero.py */
 (function(){
 "use strict";
 var hero = document.getElementById("hero"), stage = document.getElementById("stage");
@@ -476,16 +495,36 @@ var CFG = {
   s5:{fx:.50, pfx:.50, bb:[0,.224,1,1],       midScale:.78, org:"50% 100%", pk:1.45, py:1.0}
 };
 var T0 = .70, OV = 1.10, N = 5, WM_TOP = .12, WM_W = .46, WM_AR = 3.45;
+// every scene exists in four lights (dawn, noon, sunset, night); B = the light its first drawing was made in
+var LP = "/img/landing/layers/", SLOT = ["dawn", "noon", "sunset", "night", "rain", "snow"];
+var B = {s1:0, s2:1, s3:1, s4:2, s5:3};
+var TONE = {s2:[0,0,0,1], s3:[1,1,1,1], s4:[0,0,0,1], s5:[0,0,0,1]};      // copy colour per light: 1 = cream text
+var NF = [[1,1,0,0], [1.08,1.12,0,0], [.9,1.18,.28,-8], [.36,.75,0,18]];   // near layer per light: brightness, saturate, sepia, hue
+var WF = [[.93,1,.1,0], [1,1,0,0], [.84,1.05,.22,-6], [.52,.9,0,10]];      // the cover's rain / snow plates (drawn as an overcast day) per light
+var GL = [[255,208,170,.62], [255,248,214,.55], [255,150,72,.72], [150,186,255,.42]];   // sun / moon glow per light
+var FIRE = [.35, .2, .6, 1];                                               // campfire glow per light
 var scenes = [].slice.call(stage.querySelectorAll(".scene")).map(function(el){
-  return {el:el, id:el.dataset.id, cfg:CFG[el.dataset.id],
+  var s = {el:el, id:el.dataset.id, cfg:CFG[el.dataset.id],
     scene:el.querySelector(".l-scene"), mid:el.querySelector(".l-mid"), near:el.querySelector(".l-near"),
-    cards:el.querySelector(".l-cards"), copy:el.querySelector(".copy"), loaded:false};
+    cards:el.querySelector(".l-cards"), copy:el.querySelector(".copy"), loaded:false,
+    b0:B[el.dataset.id], pl:[], ml:[], ready:[], asked:[], key:"", fire:1};
+  s.pl[s.b0] = s.scene.querySelector("img:not(.wordmark)"); s.ml[s.b0] = s.mid.querySelector("img");
+  s.pl[s.b0].style.zIndex = s.ml[s.b0].style.zIndex = s.b0 - 10;
+  s.ready[s.b0] = s.asked[s.b0] = true;
+  s.nearImg = s.near.querySelector("img");
+  return s;
 });
 scenes[0].loaded = true;
+var S1 = scenes[0];
 var cardEls = [].slice.call(stage.querySelectorAll(".fcard"));
 var coverline = document.getElementById("coverline"), coverbtns = document.getElementById("coverbtns");
 var wordmark = stage.querySelector(".wordmark"), glow = stage.querySelector(".glow"), rays = stage.querySelector(".rays");
-var VW = 1, VH = 1, PORTRAIT = false, px = 0, py = 0, tpx = 0, tpy = 0, lastI = -1;
+var sun = document.getElementById("sun"), moon = document.getElementById("moon"), skyglow = document.getElementById("skyglow"),
+    sunbtn = document.getElementById("sunbtn"), todbtn = document.getElementById("todbtn"), todT = todbtn.querySelector("span"),
+    wxBtns = [].slice.call(document.querySelectorAll("#wx button")), raftgrab = document.getElementById("raftgrab"),
+    rpC = document.getElementById("ripples"), fxC = document.getElementById("wxfx");
+var VW = 1, VH = 1, PORTRAIT = false, px = 0, py = 0, tpx = 0, tpy = 0, lastI = -1, lastNow = 0, LK = 0;
+var R = {left:0, top:0, width:1, height:1};       // the cover plate on the screen
 
 function clamp(v,a,b){return v<a?a:v>b?b:v}
 function sineIO(t){return .5-.5*Math.cos(Math.PI*t)}
@@ -493,6 +532,8 @@ function expoOut(t){return t>=1?1:1-Math.pow(2,-10*t)}
 function cubicIO(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
 function backOut(t){var c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}
 function box(el, x, y, w, h){ el.style.left = x+"px"; el.style.top = y+"px"; el.style.width = w+"px"; el.style.height = h+"px"; }
+function mix4(A, k, k2, w){ return A[k].map(function(v, n){ return v + (A[k2][n] - v) * w; }); }
+var seed = 20261210; function rnd(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
 
 // scenes 2-5 load only when the reader gets near them
 function ensure(k){
@@ -502,10 +543,255 @@ function ensure(k){
     im.src = im.dataset.src;
   });
 }
+// one more light (or weather) of a scene: plate + characters, shown only once both are decoded
+function need(s, k){
+  if (s.asked[k]) return; s.asked[k] = true;
+  var n = 2, done = function(){ if (--n === 0){ s.ready[k] = true; s.key = ""; if (s === S1) coverReady(); } };
+  [["scene", s.scene, s.pl], ["mid", s.mid, s.ml]].forEach(function(a){
+    var im = new Image(), u = LP + s.id + "_" + a[0] + "_" + SLOT[k];
+    im.alt = ""; im.className = "tod"; im.style.zIndex = k - 10; im.style.opacity = 0;
+    im.sizes = "120vw"; im.srcset = u + "-1280.webp 1280w, " + u + "-2560.webp 2560w"; im.src = u + "-2560.webp";
+    a[2][k] = im; a[1].appendChild(im);
+    (im.decode ? im.decode() : Promise.resolve()).then(done, function(){});
+  });
+}
 
+// ================= sky: one clock for all five scenes =================
+// tau: 0 dawn, 60 noon, 120 sunset, 240 night, 360 dawn again.  theta: where the sun is on its ellipse (deg, 90 = top)
+var TA = [0, 60, 120, 240, 360], TH = [145, 90, 38, -90, -215];
+var tau = 0, anim = null, touched = false, sunDrag = null, O = {cx:.5, cy:.6, rx:.3, ry:.4};
+var wxSel = 0, rain = 0, snow = 0, skyKey = "", SEG = {k:0, k2:1, w:0}, onCover = true, started = false;
+function lerpSeg(x, X, Y){ for (var k = 0; k < X.length - 1; k++){ var a = X[k], b = X[k+1]; if ((x - a) * (x - b) <= 0) return Y[k] + (Y[k+1] - Y[k]) * (x - a) / (b - a); } return Y[0]; }
+function thetaOf(t){ return lerpSeg(t, TA, TH); }
+function tauOf(th){ th = ((th - 145) % 360 + 360) % 360; if (th > 0) th -= 360; return lerpSeg(th + 145, TH, TA); }
+function clockOf(t){ return t <= 60 ? 6 + t / 10 : t <= 120 ? 12 + (t - 60) / 10 : t <= 240 ? 18 + (t - 120) / 20 : (t - 240) / 20; }
+function tauOfClock(h){ return h >= 6 && h < 12 ? (h - 6) * 10 : h >= 12 && h < 18 ? 60 + (h - 12) * 10 : h >= 18 ? 120 + (h - 18) * 20 : 240 + h * 20; }
+function orbit(th){ var r = th * Math.PI / 180; return [O.cx + O.rx * Math.cos(r), O.cy - O.ry * Math.sin(r), Math.sin(r)]; }
+function norm(t){ t = (t % 360 + 360) % 360; return t >= 360 ? 0 : t; }
+
+function label(){
+  var h = clockOf(tau), m = Math.round((h % 1) * 6) * 10, H = Math.floor(h); if (m === 60){ m = 0; H += 1; } H %= 24;
+  var pm = H >= 12, h12 = H % 12 || 12, mm = (m < 10 ? "0" : "") + m;
+  var t = LK === 1 ? h12 + ":" + mm + (pm ? " PM" : " AM") : LK === 2 ? (pm ? "下午 " : "上午 ") + h12 + ":" + mm : (pm ? "오후 " : "오전 ") + h12 + ":" + mm;
+  todT.textContent = t + (!touched && onCover ? " · " + ["해를 끌어 보세요", "Drag the sun", "拖动太阳试试"][LK] : "");
+  todbtn.setAttribute("aria-label", ["시간 바꾸기, 지금 ", "Change the time of day, now ", "切换时间，现在 "][LK] + t);
+  todbtn.classList.toggle("night", orbit(thetaOf(tau))[2] < 0);
+  sunbtn.setAttribute("aria-label", ["해를 끌어 시간 바꾸기", "Drag the sun to change the time of day", "拖动太阳改变时间"][LK]);
+  sunbtn.setAttribute("aria-valuetext", t);
+}
+function glideTo(to){
+  var by = norm(to) - tau; if (by > 180) by -= 360; if (by < -180) by += 360;
+  if (Math.abs(by) < .5) return;
+  if (REDUCED){ tau = norm(to); render(); return; }
+  anim = {t0:performance.now(), from:tau, by:by, dur:1300 + Math.abs(by) * 9};
+}
+function coverReady(){          // first visit: glide from dawn to the visitor's own clock
+  if (started || !(S1.ready[1] && S1.ready[2] && S1.ready[3])) return;
+  started = true;
+  if (touched) return;
+  var d = new Date(); glideTo(tauOfClock(d.getHours() + d.getMinutes() / 60));
+}
+function skyTick(dt){
+  if (anim){
+    var a = clamp((performance.now() - anim.t0) / anim.dur, 0, 1);
+    tau = norm(anim.from + anim.by * cubicIO(a));
+    if (a >= 1) anim = null;
+  }
+  var st = REDUCED ? 1 : dt / .9;
+  rain = clamp(rain + (wxSel === 1 ? st : -st), 0, 1); snow = clamp(snow + (wxSel === 2 ? st : -st), 0, 1);
+  var key = tau.toFixed(2) + "|" + rain.toFixed(3) + "|" + snow.toFixed(3) + (PORTRAIT ? "p" : "") + (sunDrag ? "d" : "");
+  if (key === skyKey) return;
+  skyKey = key;
+  var k = 0; while (k < 3 && tau >= TA[k + 1]) k++;
+  var u = (tau - TA[k]) / (TA[k + 1] - TA[k]), w = clamp((u - .16) / .68, 0, 1);
+  SEG = {k:k, k2:(k + 1) % 4, w:w * w * (3 - 2 * w)};
+  label();
+}
+function fstr(f){ return "brightness(" + f[0].toFixed(3) + ") saturate(" + f[1].toFixed(3) + ") sepia(" + f[2].toFixed(3) + ") hue-rotate(" + f[3].toFixed(1) + "deg)"; }
+function paintSky(s){
+  if (s.key === skyKey) return; s.key = skyKey;
+  var k = SEG.k, k2 = SEG.k2, w = SEG.w, cover = s === S1, cloud = Math.max(rain, snow);
+  need(s, k); if (w > 0) need(s, k2);
+  // plates + characters: the lower one solid, the upper one faded in over it
+  var lo = Math.min(k, k2), hi = Math.max(k, k2), wh = hi === k2 ? w : 1 - w, o = [0, 0, 0, 0], rd = s.ready;
+  if (rd[lo] && rd[hi]){ if (wh >= .999) o[hi] = 1; else { o[lo] = 1; o[hi] = wh; } }
+  else if (rd[lo] || rd[hi]) o[rd[lo] ? lo : hi] = 1;
+  else o[s.b0] = 1;
+  for (var n = 0; n < 4; n++){ if (s.pl[n]) s.pl[n].style.opacity = o[n]; if (s.ml[n]) s.ml[n].style.opacity = o[n]; }
+  // near layer: tinted from the light it was drawn in
+  var f = mix4(NF, k, k2, w), fb = NF[s.b0];
+  var rel = [Math.min(f[0] / fb[0], 1.7), f[1] / fb[1], Math.max(0, f[2] - fb[2]), f[3] - fb[3]];
+  if (s.nearImg) s.nearImg.style.filter = (Math.abs(rel[0] - 1) + Math.abs(rel[1] - 1) + rel[2] + Math.abs(rel[3])) < .01 ? "" : fstr(rel);
+  // weather grade
+  var g = cloud < .005 ? "" : "brightness(" + (1 - .15 * rain + .03 * snow).toFixed(3) + ") saturate(" + (1 - .34 * rain - .3 * snow).toFixed(3) + ") contrast(" + (1 - .06 * rain - .05 * snow).toFixed(3) + ")";
+  s.near.style.filter = g;
+  if (!cover){ s.scene.style.filter = g; s.mid.style.filter = g; }
+  if (TONE[s.id] && s.copy){
+    var light = (w > .5 ? TONE[s.id][k2] : TONE[s.id][k]) === 1;
+    s.copy.classList.toggle("tone-light", light); s.copy.classList.toggle("tone-dark", !light);
+  }
+  if (s.id === "s5") s.fire = FIRE[k] + (FIRE[k2] - FIRE[k]) * w;
+  if (s.id === "s3" && rays) rays.style.opacity = .5 * (1 - .7 * (k === 2 ? w : k === 3 ? 1 - w : 0)) * (1 - .6 * cloud);
+  if (!cover) return;
+  // ---- cover only: weather plates, sun and moon, logo colour ----
+  var wf = cloud > .005 ? fstr(mix4(WF, k, k2, w)) : "", nt = k === 2 ? w : k === 3 ? 1 - w : 0;     // at night the night plate shows through the weather
+  [[4, rain], [5, snow]].forEach(function(a){
+    [s.pl[a[0]], s.ml[a[0]]].forEach(function(im){ if (im){ im.style.opacity = s.ready[a[0]] ? a[1] * (1 - .42 * nt) : 0; im.style.filter = wf; } });
+  });
+  var th = thetaOf(tau), ps = orbit(th), pm = orbit(th + 180), up = ps[2] >= 0, veil = 1 - .9 * cloud;
+  sun.style.left = (ps[0] * 100) + "%"; sun.style.top = (ps[1] * 100) + "%"; sun.style.opacity = clamp((ps[2] + .22) / .25, 0, 1) * veil;
+  moon.style.left = (pm[0] * 100) + "%"; moon.style.top = (pm[1] * 100) + "%"; moon.style.opacity = clamp((pm[2] + .22) / .25, 0, 1) * veil;
+  var pb = (sunDrag ? sunDrag.body : up ? 0 : 1) ? pm : ps;
+  sunbtn.style.left = (pb[0] * 100) + "%"; sunbtn.style.top = (pb[1] * 100) + "%";
+  var c = mix4(GL, k, k2, w), pg = up ? ps : pm;
+  var rgb = Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]), al = c[3] * clamp((up ? ps[2] : pm[2]) / .3, 0, 1) * (1 - .75 * cloud);
+  skyglow.style.background = "radial-gradient(circle at " + (pg[0] * 100).toFixed(2) + "% " + (pg[1] * 100).toFixed(2) + "%, rgba(" + rgb + "," + al.toFixed(3) + ") 0, rgba(" + rgb + "," + (al * .38).toFixed(3) + ") 9%, rgba(" + rgb + ",0) 36%)";
+  var wn = k === 2 ? w : k === 3 ? 1 - w : 0; wn = clamp((wn - .2) / .26, 0, 1); wn = wn * wn * (3 - 2 * wn);
+  wordmark.style.filter = wn > .01 ? "invert(" + wn.toFixed(3) + ") drop-shadow(0 .2vw 1.2vw rgba(4,10,30," + (.45 * wn).toFixed(3) + "))" : "";   // navy -> cream on the night sky
+  coverline.style.color = wn > .5 ? "var(--cream)" : "";
+  NIGHT = wn;
+}
+var NIGHT = 0;
+
+// sun / moon handle
+function sunAngle(e){
+  var r = S1.scene.getBoundingClientRect();
+  var x = ((e.clientX - r.left) / r.width - O.cx) / O.rx, y = (O.cy - (e.clientY - r.top) / r.height) / O.ry;
+  return Math.atan2(y, x) * 180 / Math.PI;
+}
+function touch(){ anim = null; touched = true; sunbtn.classList.remove("hint"); }
+sunbtn.addEventListener("pointerdown", function(e){
+  e.preventDefault(); touch();
+  sunDrag = {body: orbit(thetaOf(tau))[2] >= 0 ? 0 : 1};
+  try { sunbtn.setPointerCapture(e.pointerId); } catch(_){}
+  sunbtn.classList.add("drag");
+});
+sunbtn.addEventListener("pointermove", function(e){
+  if (!sunDrag) return;
+  tau = norm(tauOf(sunAngle(e) + (sunDrag.body ? 180 : 0)));
+  if (REDUCED) render();
+});
+function sunEnd(){ if (!sunDrag) return; sunDrag = null; sunbtn.classList.remove("drag"); if (REDUCED) render(); }
+["pointerup", "pointercancel", "lostpointercapture"].forEach(function(n){ sunbtn.addEventListener(n, sunEnd); });
+sunbtn.addEventListener("keydown", function(e){
+  var d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 10 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -10 : 0;
+  if (!d) return;
+  e.preventDefault(); touch(); tau = norm(tau + d); if (REDUCED) render();
+});
+sunbtn.classList.add("hint");
+// the clock pill: next light on each press (works on every scene)
+todbtn.addEventListener("click", function(){
+  var cur = anim ? norm(anim.from + anim.by) : tau, nx = 360;
+  for (var n = 0; n < 4; n++) if (TA[n] > cur + 1){ nx = TA[n]; break; }
+  touch(); glideTo(nx);
+});
+function setWx(n){
+  wxSel = n;
+  wxBtns.forEach(function(b){ var on = +b.dataset.w === n; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+  if (n) need(S1, n + 3);
+  if (REDUCED) render();
+}
+wxBtns.forEach(function(b){ b.addEventListener("click", function(){ setWx(+b.dataset.w); }); });
+
+// ================= the raft: drag it along the river, the water answers =================
+var raft = {x:0, v:0, to:0, max:100, drag:null, cx:.5, cy:.9, hw:.19, trail:0, idle:0};
+var rings = [], rpX = null, lastHover = null, rainAcc = 0;
+function ring(x, y, size, str, life){ if (rings.length > 90) rings.shift(); rings.push({x:x, y:y, t0:performance.now() / 1000, size:size, str:str, life:life || 2.2}); }
+function onWater(x, y){ return y > .575 && y < 1 && Math.abs(x - .5) < .1 + (y - .575) * 1.15; }
+function plateXY(e){ var r = S1.scene.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
+raftgrab.addEventListener("pointerdown", function(e){
+  raft.drag = {x0:e.clientX, r0:raft.to};
+  try { raftgrab.setPointerCapture(e.pointerId); } catch(_){}
+  raftgrab.classList.add("drag");
+});
+raftgrab.addEventListener("pointermove", function(e){
+  if (!raft.drag) return;
+  raft.to = clamp(raft.drag.r0 + e.clientX - raft.drag.x0, -raft.max, raft.max);
+  if (REDUCED){ raft.x = raft.to; render(); }
+});
+function raftEnd(){ raft.drag = null; raftgrab.classList.remove("drag"); }
+["pointerup", "pointercancel", "lostpointercapture"].forEach(function(n){ raftgrab.addEventListener(n, raftEnd); });
+// a tap on open water drops a ripple there
+S1.el.addEventListener("pointerdown", function(e){
+  if (e.target !== S1.el) return;
+  var p = plateXY(e); if (onWater(p[0], p[1])){ ring(p[0], p[1], .075, .95, 2.6); ring(p[0], p[1], .04, .7, 1.7); }
+});
+function raftTick(dt, time){
+  if (REDUCED){ raft.x = raft.to; return 0; }
+  raft.v += ((raft.to - raft.x) * 38 - raft.v * 8.5) * dt; raft.x += raft.v * dt;
+  var sp = Math.abs(raft.v), dir = raft.v > 0 ? 1 : -1, cx = raft.cx + raft.x / R.width;
+  raft.trail += sp * dt;
+  if (raft.trail > 44 && sp > 30){            // wake: rings left behind the stern, a bow splash ahead
+    raft.trail = 0;
+    ring(cx - dir * raft.hw * (.95 + rnd() * .35), raft.cy - .035 + rnd() * .05, .06 + Math.min(sp, 900) * .00006, 1, 2.1);
+    if (sp > 220) ring(cx + dir * raft.hw * (1.05 + rnd() * .1), raft.cy - .02, .04, .9, 1.3);
+  }
+  raft.idle += dt;
+  if (raft.idle > 1.5){ raft.idle = 0; ring(cx + (rnd() < .5 ? -1 : 1) * raft.hw * (.9 + rnd() * .25), raft.cy - .03 + rnd() * .03, .085, .42, 3.2); }
+  return -clamp(raft.v * .011, -5, 5) + Math.sin(time * 1.3) * .5;      // lean: the leading edge lifts
+}
+function drawRings(time, dt){
+  var W = rpC.width, H = rpC.height;
+  if (!rpX) rpX = rpC.getContext("2d");
+  if (rain > .25){                            // rain pits the river
+    rainAcc += dt * 26 * rain * (PORTRAIT ? .5 : 1);
+    while (rainAcc > 1){ rainAcc -= 1; var y = .6 + rnd() * .4, x = .5 + (rnd() - .5) * 2 * (.1 + (y - .575) * 1.15); if (x > .01 && x < .99) ring(x, y, .012 + rnd() * .012, .6, .8); }
+  }
+  rpX.clearRect(0, 0, W, H);
+  if (!rings.length) return;
+  var dim = 1 - .45 * NIGHT;
+  for (var n = rings.length - 1; n >= 0; n--){
+    var g = rings[n], a = (time - g.t0) / g.life;
+    if (a >= 1){ rings.splice(n, 1); continue; }
+    var persp = .4 + 1.25 * clamp((g.y - .55) / .45, 0, 1), e = 1 - Math.pow(1 - a, 2.2);
+    var r = g.size * persp * (.12 + .88 * e) * W, cx = g.x * W, cy = (g.y - .5) * 2 * H, al = g.str * Math.pow(1 - a, 1.4) * dim;
+    for (var q = 0; q < 2; q++){
+      var rr = r * (q ? .58 : 1); if (rr < 1) continue;
+      rpX.lineWidth = Math.max(.8, (2.4 - 1.5 * a) * persp * (q ? .7 : 1) * W / 1000);
+      rpX.strokeStyle = "rgba(12,52,84," + (al * .38).toFixed(3) + ")";
+      rpX.beginPath(); rpX.ellipse(cx, cy + rpX.lineWidth * 1.3, rr, rr * .27, 0, 0, 6.2832); rpX.stroke();
+      rpX.strokeStyle = "rgba(255,255,255," + (al * (q ? .6 : 1)).toFixed(3) + ")";
+      rpX.beginPath(); rpX.ellipse(cx, cy, rr, rr * .27, 0, 0, 6.2832); rpX.stroke();
+    }
+  }
+}
+
+// ================= weather in the air: rain streaks / snowflakes =================
+var fxX = null, drops = [], fxClean = true;
+for (var di = 0; di < 150; di++) drops.push([rnd(), rnd(), .45 + rnd() * .55, rnd() * 6.28, rnd()]);
+function drawWeather(time, alpha){
+  var W = fxC.width, H = fxC.height;
+  if (!fxX) fxX = fxC.getContext("2d");
+  var ar = rain * alpha, as = snow * alpha;
+  if (ar < .01 && as < .01){ if (!fxClean){ fxX.clearRect(0, 0, W, H); fxClean = true; } return; }
+  fxClean = false; fxX.clearRect(0, 0, W, H);
+  var n = PORTRAIT ? 70 : 150, sc = W / 1400, i, d, z, x, y;
+  if (ar >= .01){
+    fxX.lineCap = "round";
+    for (var b = 0; b < 3; b++){                // three depths, one path each
+      fxX.beginPath(); fxX.strokeStyle = "rgba(214,232,255," + (ar * (.16 + b * .12)).toFixed(3) + ")"; fxX.lineWidth = (1 + b * .55) * sc;
+      for (i = b; i < n; i += 3){
+        d = drops[i]; z = d[2];
+        y = ((d[1] + time * (1.15 + z * .9)) % 1.15 - .1) * H; x = ((d[0] + time * .18 * z + d[1] * .2) % 1.2 - .1) * W;
+        var L = (26 + 46 * z) * sc; fxX.moveTo(x, y); fxX.lineTo(x - L * .2, y - L);
+      }
+      fxX.stroke();
+    }
+  }
+  if (as >= .01){
+    fxX.fillStyle = "rgba(255,255,255," + (as * .86).toFixed(3) + ")"; fxX.beginPath();
+    for (i = 0; i < n; i++){
+      d = drops[i]; z = d[2];
+      y = ((d[1] + time * (.055 + z * .075)) % 1.1 - .05) * H; x = ((d[0] + Math.sin(time * (.5 + d[4]) + d[3]) * .018 + time * .012 * z) % 1.1 - .05) * W;
+      var rr = (1.1 + 3.1 * z * z) * sc; fxX.moveTo(x + rr, y); fxX.arc(x, y, rr, 0, 6.2832);
+    }
+    fxX.fill();
+  }
+}
+
+// ================= layout + per-frame =================
 function layout(){
   VW = stage.clientWidth; VH = stage.clientHeight; PORTRAIT = VW / VH < 1.15;
-  var R = null;
   scenes.forEach(function(s, k){
     var c = s.cfg;
     var bw = Math.max(VW, VH * 16/9) * OV, bh = bw * 9/16;
@@ -517,13 +803,14 @@ function layout(){
     if (!PORTRAIT){
       box(s.mid, cx, cy, bw, bh); box(s.near, cx, cy, bw, bh);
       s.mid.style.transformOrigin = c.org; s.near.style.display = "";
-      s.base = c.midScale;
+      s.base = c.midScale; s.mb = null;
     } else {
       // characters get their own box: fit the bbox to the viewport width, sit on the bottom edge
       var b = c.bb, bbW = b[2]-b[0], bbH = b[3]-b[1];
       var w = Math.min(VW * c.pk / bbW, VH * .50 / (bbH * 9/16));
       var h = w * 9/16;
-      box(s.mid, VW/2 - (b[0] + bbW/2) * w, VH * c.py - b[3] * h, w, h);
+      s.mb = {l:VW/2 - (b[0] + bbW/2) * w, t:VH * c.py - b[3] * h, w:w, h:h};
+      box(s.mid, s.mb.l, s.mb.t, w, h);
       s.mid.style.transformOrigin = ((b[0]+bbW/2)*100)+"% "+(b[3]*100)+"%";
       s.near.style.display = "none"; s.base = 1;
       if (s.cards){ var cw = VW * 2.3; box(s.cards, VW*.5 - cw*.62, VH*.36, cw, cw*9/16); }
@@ -544,7 +831,17 @@ function layout(){
     coverline.style.whiteSpace = ""; coverline.style.width = ""; coverline.style.textAlign = "";
     coverbtns.style.bottom = ""; coverbtns.style.left = ""; coverbtns.style.top = ""; coverbtns.style.justifyContent = "";
   }
-  if (TOD) TOD.layout(R);
+  // the sun's ellipse is laid out on the screen, then kept in plate coordinates so it rides the parallax with the picture
+  var e = PORTRAIT ? {x:.5 * VW, y:.565 * VH, rx:.36 * VW, ry:.14 * VH} : {x:.5 * VW, y:.60 * VH, rx:.41 * VW, ry:.46 * VH};
+  O = {cx:(e.x - R.left) / R.width, cy:(e.y - R.top) / R.height, rx:e.rx / R.width, ry:e.ry / R.height};
+  // the raft: where its waterline is on the plate, and the handle over the whale
+  var sc = S1.cfg.midScale, m = S1.mb || {l:R.left + R.width * (.5 - .5 * sc), t:R.top + R.height * (1 - sc), w:R.width * sc, h:R.height * sc};
+  raft.cx = (m.l + .5 * m.w - R.left) / R.width; raft.cy = (m.t + .86 * m.h - R.top) / R.height; raft.hw = .27 * m.w / R.width;
+  raft.max = PORTRAIT ? VW * .11 : VW * .22; raft.to = clamp(raft.to, -raft.max, raft.max);
+  box(raftgrab, m.l + .22 * m.w, m.t + .2 * m.h, .6 * m.w, Math.max(40, VH - (m.t + .2 * m.h)));
+  var rw = Math.min(1100, Math.round(R.width * .6)); rpC.width = rw; rpC.height = Math.round(rw * R.height * .5 / R.width);
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5); fxC.width = Math.round(VW * dpr); fxC.height = Math.round(VH * dpr); fxClean = false;
+  skyKey = ""; scenes.forEach(function(s){ s.key = ""; });
   render();
 }
 
@@ -555,7 +852,8 @@ function progress(){
 }
 
 function render(){
-  var p = progress(), time = REDUCED ? 0 : performance.now() / 1000;
+  var now = performance.now(), dt = clamp((now - lastNow) / 1000, 0, .05); lastNow = now;
+  var p = progress(), time = REDUCED ? 0 : now / 1000;
   var f = p * (N - (1 - T0));                  // the last scene ends on its hold
   var i = Math.min(N - 1, Math.floor(f)), u = f - i;
   var t = i < N - 1 ? clamp((u - T0) / (1 - T0), 0, 1) : 0;
@@ -564,6 +862,9 @@ function render(){
   px += (tpx - px) * .08; py += (tpy - py) * .08;
   var mpx = (PORTRAIT || REDUCED) ? 0 : px, mpy = (PORTRAIT || REDUCED) ? 0 : py;
   var H = VH;
+  var cov = i === 0 && t < .5; if (cov !== onCover){ onCover = cov; skyKey = ""; }
+  skyTick(dt);
+  var tilt = raftTick(dt, time);
 
   scenes.forEach(function(s, k){
     var vis = k === i || (k === i + 1 && t > 0);
@@ -575,9 +876,10 @@ function render(){
     var out = incoming ? 0 : te, inn = incoming ? 1 - te : 0;
     s.el.style.transform = incoming ? "translate3d(0," + (inn * 100) + "%,0)" : "none";
     s.el.style.zIndex = incoming ? 2 : 1;
+    paintSky(s);
     var bob = Math.sin(time * 1.1 + k) * (s.id === "s3" ? .012 : .004) * H;
     s.scene.style.transform = "translate3d(" + (-mpx * 6) + "px," + (-d * .02 * H - out * .30 * H - mpy * 4) + "px,0) scale(" + (1.04 + .04 * uu) + ")";
-    s.mid.style.transform = "translate3d(" + (-mpx * 16) + "px," + (-d * .05 * H - out * .62 * H + inn * .34 * H - mpy * 9 + bob) + "px,0) scale(" + (s.base * (1.0 + .03 * uu)) + ")";
+    s.mid.style.transform = "translate3d(" + (-mpx * 16 + (k ? 0 : raft.x)) + "px," + (-d * .05 * H - out * .62 * H + inn * .34 * H - mpy * 9 + bob) + "px,0) " + (k ? "" : "rotate(" + tilt.toFixed(3) + "deg) ") + "scale(" + (s.base * (1.0 + .03 * uu)) + ")";
     if (!PORTRAIT) s.near.style.transform = "translate3d(" + (-mpx * 34) + "px," + (-d * .09 * H - out * .90 * H + inn * .72 * H - mpy * 18) + "px,0) scale(1.12)";
     if (s.cards){
       s.cards.style.transform = "translate3d(" + (-mpx * 24) + "px," + (-d * .07 * H - out * .75 * H + inn * .5 * H) + "px,0)";
@@ -589,7 +891,7 @@ function render(){
         c.style.opacity = incoming ? 0 : clamp(a * 2, 0, 1);
       });
     }
-    if (s.id === "s5" && glow) glow.style.opacity = .8 + .2 * Math.sin(time * 7.3) * Math.sin(time * 3.1);
+    if (s.id === "s5" && glow) glow.style.opacity = (.8 + .2 * Math.sin(time * 7.3) * Math.sin(time * 3.1)) * s.fire;
     if (s.id === "s3" && rays) rays.style.transform = "translate3d(" + (Math.sin(time * .25) * 2) + "%,0,0)";
     var a2 = incoming ? 0 : clamp((uu - .05) / .28, 0, 1), e2 = expoOut(a2);
     if (s.copy){
@@ -600,143 +902,22 @@ function render(){
       s.copy.style.opacity = e2 * (1 - clamp(out * 1.6, 0, 1));
       s.copy.style.pointerEvents = e2 > .6 && out < .3 ? "auto" : "none";
     }
-    if (s.id === "s1"){
-      var o1 = 1 - clamp(out * 1.8, 0, 1);
+    if (k === 0){
+      var o1 = 1 - clamp(out * 1.8, 0, 1), live = o1 > .6 ? "auto" : "none";
       wordmark.style.transform = "translate3d(0," + (d * .03 * H) + "px,0)";
       coverline.style.transform = (PORTRAIT ? "translate3d(" + (VW*.07 - VW*.5) + "px," : "translate(-50%,0) translate3d(0,") + (-out * .5 * H) + "px,0)";
       coverline.style.opacity = o1;
       coverbtns.style.transform = (PORTRAIT ? "" : "translate(-50%,0) ") + "translate3d(0," + (-out * .8 * H) + "px,0)";
       coverbtns.style.opacity = o1;
       coverbtns.style.pointerEvents = o1 > .5 ? "auto" : "none";
-      if (TOD) TOD.frame(o1);
+      sunbtn.style.pointerEvents = live; raftgrab.style.pointerEvents = live;
+      raftgrab.style.transform = "translate3d(" + raft.x + "px,0,0)";
+      drawRings(time, dt);
     }
   });
+  // no rain under the lake
+  drawWeather(time, i === 2 ? te : i === 1 ? 1 - te : 1);
 }
-
-// ---- time of day on the cover: drag the sun (or the moon). Four relit plates, blended by where the sun is ----
-var LK = 0;
-var TOD = (function(){
-  var s1 = scenes[0], btn = document.getElementById("sunbtn");
-  if (!btn) return null;
-  var sun = document.getElementById("sun"), moon = document.getElementById("moon"), glowEl = document.getElementById("skyglow"),
-      chip = document.getElementById("todchip"), chipT = chip.querySelector("span");
-  var plates = [].slice.call(s1.scene.querySelectorAll("img[data-tod]")), mids = [].slice.call(s1.mid.querySelectorAll("img[data-tod]"));
-  var nearImg = s1.near.querySelector("img");
-  var ready = [true, false, false, false], allReady = false;
-  // tau: 0 dawn, 60 noon, 120 sunset, 240 night, 360 dawn again.  theta: where the sun is on its ellipse (deg, 90 = top)
-  var TA = [0, 60, 120, 240, 360], TH = [145, 90, 38, -90, -215];
-  var GL = [[255,208,170,.62], [255,248,214,.55], [255,150,72,.72], [150,186,255,.42]];       // glow colour per plate
-  var NF = [[1,1,0,0], [1.08,1.12,0,0], [.9,1.18,.28,-8], [.36,.75,0,18]];                     // near layer: brightness, saturate, sepia, hue
-  var tau = 0, shown = -1, O = {cx:.5, cy:.6, rx:.3, ry:.4}, drag = null, touched = false, intro = null, lastO = -1;
-
-  function lerpSeg(x, X, Y){ for (var k = 0; k < X.length - 1; k++){ var a = X[k], b = X[k+1]; if ((x - a) * (x - b) <= 0) return Y[k] + (Y[k+1] - Y[k]) * (x - a) / (b - a); } return Y[0]; }
-  function thetaOf(t){ return lerpSeg(t, TA, TH); }
-  function tauOf(th){ th = ((th - 145) % 360 + 360) % 360; if (th > 0) th -= 360; return lerpSeg(th + 145, TH, TA); }   // theta into (-215, 145]
-  function clockOf(t){ return t <= 60 ? 6 + t / 10 : t <= 120 ? 12 + (t - 60) / 10 : t <= 240 ? 18 + (t - 120) / 20 : (t - 240) / 20; }
-  function tauOfClock(h){ return h >= 6 && h < 12 ? (h - 6) * 10 : h >= 12 && h < 18 ? 60 + (h - 12) * 10 : h >= 18 ? 120 + (h - 18) * 20 : 240 + h * 20; }
-  function pos(th){ var r = th * Math.PI / 180; return [O.cx + O.rx * Math.cos(r), O.cy - O.ry * Math.sin(r), Math.sin(r)]; }
-  function stack(list, a, b, w){
-    var lo = Math.min(a, b), hi = Math.max(a, b), wh = hi === b ? w : 1 - w;
-    if (!ready[hi]) wh = 0;
-    if (!ready[lo]) { lo = 0; if (hi === 0) wh = 0; }
-    list.forEach(function(im, k){ im.style.opacity = k === hi && hi !== lo ? wh : k === lo ? (wh >= .999 && hi !== lo ? 0 : 1) : 0; });
-  }
-  function label(){
-    var h = clockOf(tau), m = Math.round((h % 1) * 6) * 10, H = Math.floor(h); if (m === 60){ m = 0; H += 1; } H %= 24;
-    var pm = H >= 12, h12 = H % 12 || 12, mm = (m < 10 ? "0" : "") + m;
-    var t = LK === 1 ? h12 + ":" + mm + (pm ? " PM" : " AM") : LK === 2 ? (pm ? "下午 " : "上午 ") + h12 + ":" + mm : (pm ? "오후 " : "오전 ") + h12 + ":" + mm;
-    if (!touched) t += " · " + ["해를 끌어 보세요", "Drag the sun", "拖动太阳试试"][LK];
-    chipT.textContent = t;
-    btn.setAttribute("aria-label", ["해를 끌어 시간 바꾸기", "Drag the sun to change the time of day", "拖动太阳改变时间"][LK]);
-    btn.setAttribute("aria-valuetext", t);
-  }
-  function paint(){
-    var k = 0; while (k < 3 && tau >= TA[k + 1]) k++;
-    var u = (tau - TA[k]) / (TA[k + 1] - TA[k]), w = clamp((u - .16) / .68, 0, 1); w = w * w * (3 - 2 * w);
-    var k2 = (k + 1) % 4;
-    stack(plates, k, k2, w); stack(mids, k, k2, w);
-    var th = thetaOf(tau), ps = pos(th), pm = pos(th + 180), up = ps[2] >= 0;
-    sun.style.left = (ps[0] * 100) + "%"; sun.style.top = (ps[1] * 100) + "%"; sun.style.opacity = clamp((ps[2] + .22) / .25, 0, 1);
-    moon.style.left = (pm[0] * 100) + "%"; moon.style.top = (pm[1] * 100) + "%"; moon.style.opacity = clamp((pm[2] + .22) / .25, 0, 1);
-    var body = drag ? drag.body : up ? 0 : 1, pb = body ? pm : ps;
-    btn.style.left = (pb[0] * 100) + "%"; btn.style.top = (pb[1] * 100) + "%";
-    var c = [0, 1, 2, 3].map(function(n){ return GL[k][n] + (GL[k2][n] - GL[k][n]) * w; }), pg = up ? ps : pm;
-    var rgb = Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]), al = c[3] * clamp((up ? ps[2] : pm[2]) / .3, 0, 1);
-    glowEl.style.background = "radial-gradient(circle at " + (pg[0] * 100).toFixed(2) + "% " + (pg[1] * 100).toFixed(2) + "%, rgba(" + rgb + "," + al.toFixed(3) + ") 0, rgba(" + rgb + "," + (al * .38).toFixed(3) + ") 9%, rgba(" + rgb + ",0) 36%)";
-    var f = [0, 1, 2, 3].map(function(n){ return NF[k][n] + (NF[k2][n] - NF[k][n]) * w; });
-    if (nearImg) nearImg.style.filter = (k === 0 && w === 0) ? "" : "brightness(" + f[0].toFixed(3) + ") saturate(" + f[1].toFixed(3) + ") sepia(" + f[2].toFixed(3) + ") hue-rotate(" + f[3].toFixed(1) + "deg)";
-    var wn = k === 2 ? w : k === 3 ? 1 - w : 0; wn = clamp((wn - .2) / .26, 0, 1); wn = wn * wn * (3 - 2 * wn); var dark = wn > .5;
-    wordmark.style.filter = wn > .01 ? "invert(" + wn.toFixed(3) + ") drop-shadow(0 .2vw 1.2vw rgba(4,10,30," + (.45 * wn).toFixed(3) + "))" : "";       // navy -> cream on the night sky
-    coverline.style.color = dark ? "var(--cream)" : "";
-    chip.classList.toggle("night", !up);
-    label();
-  }
-  function load(){
-    var left = 3;
-    [1, 2, 3].forEach(function(k){
-      var two = [plates[k], mids[k]], n = 2;
-      two.forEach(function(im){
-        if (im.dataset.srcset) im.srcset = im.dataset.srcset;
-        im.src = im.dataset.src;
-        var done = function(){ if (--n === 0){ ready[k] = true; shown = -1; if (--left === 0){ allReady = true; start(); } } };
-        (im.decode ? im.decode() : Promise.resolve()).then(done, done);
-      });
-    });
-  }
-  function start(){          // glide from dawn to the visitor's own clock, the short way round
-    if (touched) return;
-    var d = new Date(), to = tauOfClock(d.getHours() + d.getMinutes() / 60), by = to > 180 ? to - 360 : to;
-    if (Math.abs(by) < 4) return;
-    if (REDUCED){ tau = to; shown = -1; return; }
-    intro = {t0: performance.now(), by: by, dur: 1500 + Math.abs(by) * 9};
-  }
-  function fromPointer(e){
-    var r = s1.scene.getBoundingClientRect();
-    var x = ((e.clientX - r.left) / r.width - O.cx) / O.rx, y = (O.cy - (e.clientY - r.top) / r.height) / O.ry;
-    return Math.atan2(y, x) * 180 / Math.PI;
-  }
-  btn.addEventListener("pointerdown", function(e){
-    e.preventDefault(); intro = null;
-    var up = pos(thetaOf(tau))[2] >= 0;
-    drag = {body: up ? 0 : 1}; touched = true;
-    try { btn.setPointerCapture(e.pointerId); } catch(_){}
-    btn.classList.add("drag"); btn.classList.remove("hint");
-  });
-  btn.addEventListener("pointermove", function(e){
-    if (!drag) return;
-    tau = tauOf(fromPointer(e) + (drag.body ? 180 : 0)); if (tau >= 360) tau = 0;
-  });
-  function end(){ if (!drag) return; drag = null; btn.classList.remove("drag"); shown = -1; }
-  btn.addEventListener("pointerup", end); btn.addEventListener("pointercancel", end); btn.addEventListener("lostpointercapture", end);
-  btn.addEventListener("keydown", function(e){
-    var d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 10 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -10 : 0;
-    if (!d) return;
-    e.preventDefault(); intro = null; touched = true; btn.classList.remove("hint");
-    tau = ((tau + d) % 360 + 360) % 360;
-  });
-  btn.classList.add("hint");
-  if (document.readyState === "complete") setTimeout(load, 400); else addEventListener("load", function(){ setTimeout(load, 400); });
-  return {
-    layout: function(R){
-      // the ellipse is laid out on the screen, then stored in plate coordinates so it rides the parallax with the picture
-      var c = PORTRAIT ? {x:.5 * VW, y:.565 * VH, rx:.36 * VW, ry:.14 * VH} : {x:.5 * VW, y:.60 * VH, rx:.41 * VW, ry:.46 * VH};
-      O = {cx:(c.x - R.left) / R.width, cy:(c.y - R.top) / R.height, rx:c.rx / R.width, ry:c.ry / R.height};
-      shown = -1;
-    },
-    frame: function(o1){
-      if (intro){
-        var a = clamp((performance.now() - intro.t0) / intro.dur, 0, 1);
-        tau = ((intro.by * cubicIO(a)) % 360 + 360) % 360;
-        if (a >= 1) intro = null;
-      }
-      if (tau !== shown){ shown = tau; paint(); }
-      if (o1 !== lastO){ lastO = o1; chip.style.opacity = o1; btn.style.pointerEvents = o1 > .6 ? "auto" : "none"; }
-    },
-    lang: function(){ label(); },
-    set: function(t){ intro = null; touched = true; btn.classList.remove("hint"); tau = t; shown = -1; }
-  };
-})();
-window.__heroTod = TOD;
 
 // ---- languages: the page's own KO / EN / 中文 switch calls window.__heroLang ----
 var T = [
@@ -761,13 +942,17 @@ var T = [
  ["[data-id=s5] p", "유튜브와 인스타그램에서 매일 리프트바운드 이야기를 나눠요.", "We talk Riftbound every day on YouTube and Instagram.", "每天在 YouTube 和 Instagram 聊符文战场。"],
  ["[data-id=s5] .btn:nth-of-type(1)", "유튜브 구독", "Subscribe on YouTube", "订阅 YouTube"],
  ["[data-id=s5] .btn:nth-of-type(2)", "인스타그램 팔로우", "Follow on Instagram", "关注 Instagram"],
- ["#skiplinks", "링크 모음 ↓", "All links ↓", "链接合集 ↓"]
+ ["#skiplinks", "링크 모음 ↓", "All links ↓", "链接合集 ↓"],
+ ["#wx button:nth-child(1)", "맑음", "Clear", "晴"],
+ ["#wx button:nth-child(2)", "비", "Rain", "雨"],
+ ["#wx button:nth-child(3)", "눈", "Snow", "雪"]
 ];
 var zhFont = false;
 window.__heroLang = function(l){
   var k = ["ko", "en", "zh"].indexOf(l); if (k < 0) k = 0;
   T.forEach(function(r){ var el = stage.querySelector(r[0]); if (el) el.innerHTML = r[k + 1]; });
-  LK = k; if (TOD) TOD.lang();
+  LK = k; skyKey = "";
+  document.getElementById("wx").setAttribute("aria-label", ["날씨", "Weather", "天气"][k]);
   if (k === 2 && !zhFont){            // a heavy Chinese face only when Chinese is chosen
     zhFont = true;
     var lk = document.createElement("link"); lk.rel = "stylesheet";
@@ -776,14 +961,28 @@ window.__heroLang = function(l){
   }
   layout();
 };
+window.__heroSky = {                 // test hooks
+  set: function(t){ touch(); tau = norm(t); if (REDUCED) render(); },
+  wx: function(n){ setWx(n); },
+  raft: function(x){ raft.to = clamp(x * raft.max, -raft.max, raft.max); },
+  state: function(){ return {tau:tau, rain:rain, snow:snow, raft:raft.x, rings:rings.length, ready:scenes.map(function(s){ return s.ready.map(function(v){ return v ? 1 : 0; }).join(""); })}; }
+};
 
 addEventListener("resize", layout);
 addEventListener("scroll", function(){ if (REDUCED) render(); }, {passive:true});
-if (matchMedia("(pointer: fine)").matches) addEventListener("pointermove", function(e){ tpx = e.clientX / innerWidth - .5; tpy = e.clientY / innerHeight - .5; }, {passive:true});
+if (matchMedia("(pointer: fine)").matches) addEventListener("pointermove", function(e){
+  tpx = e.clientX / innerWidth - .5; tpy = e.clientY / innerHeight - .5;
+  if (!onCover || REDUCED) return;            // the pointer leaves a faint trail on the river
+  var p = plateXY(e);
+  if (lastHover && Math.abs(p[0] - lastHover[0]) + Math.abs(p[1] - lastHover[1]) < .03) return;
+  lastHover = p; if (onWater(p[0], p[1]) && !raft.drag) ring(p[0], p[1], .03, .42, 1.5);
+}, {passive:true});
 function loop(){ if (window.scrollY < hero.offsetTop + hero.offsetHeight) render(); requestAnimationFrame(loop); }
 var l0 = "ko"; try { l0 = Q.get("lang") || localStorage.getItem("rb_hub_lang") || "ko"; } catch(e){}
 window.__heroLang(l0);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+function preloadCover(){ setTimeout(function(){ need(S1, 1); need(S1, 2); need(S1, 3); }, 400); }
+if (document.readyState === "complete") preloadCover(); else addEventListener("load", preloadCover);
 if (!REDUCED) requestAnimationFrame(loop);
 })();
 </script>
